@@ -102,6 +102,10 @@ export class RiskRegisterManageComponent {
     return id;
   }
 
+  getNewRiskId():string{
+      let newId = this.riskRegistersService.riskRegisterList.length + 1;
+      return `R${newId.toString().padStart(3, '0')}-ICT`;
+  }
 
   setRiskData (){
     let formData = this.riskRegistersService.riskRegisterList.find((o: any) => o.id.toString() == this.getId().toString());

@@ -30,7 +30,7 @@
 }
 .tile-card ::ng-deep .details i{
     color: var(--primary);
-    font-size: 50px;
+    font-size: 60px;
 }
 .tile-card:hover ::ng-deep .details .label{
   color: var(--primary);
