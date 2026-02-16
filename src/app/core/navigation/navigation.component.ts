@@ -48,6 +48,11 @@ export class NavigationComponent {
     this.userService.switchRole(role);
     // this.router.navigate(['/dashboard']);
   }
+  
+  logout(){
+    this.userService.clearUserData();
+    this.router.navigate(['/auth']);
+  }
   // Notification methods
   viewNotification(notification: any): void {
 

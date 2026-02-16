@@ -20,6 +20,9 @@ export class userService {
 
     return null;
   }
+  clearUserData(): void {
+    localStorage.removeItem('user');
+  }
 
 
   switchRole(role: string): void {

@@ -35,7 +35,7 @@ export class AppComponent {
 
   redirectToLogin() {
     // Logic to redirect to login page
-    if(!this.userService.isRiskChampion()) {
+    if(!this.userService.isRiskChampion() && !this.userService.isExecutive()){ 
       this.router.navigate(['/auth']);
     }
   }

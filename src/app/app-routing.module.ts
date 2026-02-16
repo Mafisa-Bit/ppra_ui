@@ -12,6 +12,7 @@ import { SelectRiskTypeComponent } from './pages/create-risk/select-risk-type/se
 const routes: Routes = [
   { path: 'auth', component: AuthComponent },
   { path: 'dashboard', component: DashboardContainerComponent },
+  { path: '', component: DashboardContainerComponent },
   { path: 'planning/annual-performance-plans', component: AnnualPerformancePlanListComponent },
   { path: 'planning/annual-performance-plans/manage', component: AnnualPerformancePlanManageComponent },
   { path: 'risk-and-assurance/risk-registers', component: RiskRegisterListComponent },

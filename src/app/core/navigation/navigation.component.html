@@ -36,7 +36,7 @@
         <mat-menu #AccountMenu="matMenu" xPosition="before" class="account-menu">
             <a mat-menu-item class="myitem" matRipple matRippleColor="rgb(0 0 0 / 8%)" (click)="switchRole('Risk Champion')"><p>Switch To Risk Champion</p></a>
             <a mat-menu-item class="myitem" matRipple matRippleColor="rgb(0 0 0 / 8%)" (click)="switchRole('Executive')"><p>Switch To Executive</p></a>
-            <a mat-menu-item class="myitem" matRipple matRippleColor="rgb(0 0 0 / 8%)" routerLink="/auth"><p>Logout</p></a>
+            <a mat-menu-item class="myitem" matRipple matRippleColor="rgb(0 0 0 / 8%)" (click)="logout()"><p>Logout</p></a>
         </mat-menu>
         </div>
     </div>
