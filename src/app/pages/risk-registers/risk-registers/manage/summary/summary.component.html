@@ -244,17 +244,17 @@
         <button mat-flat-button color="secondary" class="mybtn" type="button" (click)="goBack()">Back </button>
 
         <ng-container *ngIf="userService.isRiskChampion()">
-            <button mat-flat-button color="primary" class="mybtn" type="button" (click)="submitRisk()">Submit</button> 
+            <button mat-flat-button color="primary" class="mybtn" type="button" (click)="submitRisk()">{{riskRegistersService.riskRegisterData && riskRegistersService.riskRegisterData['id'] ? 'Update' : 'Submit'}} Risk</button> 
         </ng-container>
         <ng-container *ngIf="userService.isExecutive()">
-            <button mat-flat-button color="primary" [matMenuTriggerFor]="manageDropDown" matTooltipPosition="above">
+            <button mat-flat-button color="primary" [matMenuTriggerFor]="manageDropDown" matTooltipPosition="above" type="button">
                 Approve/Decline <mat-icon iconPositionEnd>arrow_drop_down</mat-icon>
             </button>
             <mat-menu #manageDropDown="matMenu" xPosition="before">
-                <button mat-menu-item class="myitem" (click)="approveRisk()" matRipple matRippleColor="rgb(0 0 0 / 8%)">
+                <button mat-menu-item class="myitem" (click)="approveRisk()" matRipple matRippleColor="rgb(0 0 0 / 8%)" type="button">
                     <p>Approve</p>
                 </button>
-                <button mat-menu-item class="myitem" (click)="declineRisk()" matRipple matRippleColor="rgb(0 0 0 / 8%)">
+                <button mat-menu-item class="myitem" (click)="declineRisk()" matRipple matRippleColor="rgb(0 0 0 / 8%)" type="button">
                     <p>Decline</p>
                 </button>
             </mat-menu>
