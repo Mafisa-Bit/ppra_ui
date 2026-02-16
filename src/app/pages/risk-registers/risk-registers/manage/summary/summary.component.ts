@@ -1,0 +1,230 @@
+import { CommonModule, Location } from '@angular/common';
+import { Component, EventEmitter, Output, DoCheck } from '@angular/core';
+import {
+  FormBuilder,
+  FormControl,
+  FormGroup,
+  Validators,
+  FormArray,
+  ReactiveFormsModule,
+} from '@angular/forms';
+import { MatButtonModule } from '@angular/material/button';
+import { MatCheckboxModule } from '@angular/material/checkbox';
+import { MatNativeDateModule } from '@angular/material/core';
+import { MatDatepickerModule } from '@angular/material/datepicker';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatIconModule } from '@angular/material/icon';
+import { MatInputModule } from '@angular/material/input';
+import { MatMenuModule } from '@angular/material/menu';
+import { MatRadioModule } from '@angular/material/radio';
+import { MatSelectModule } from '@angular/material/select';
+import { MatTableModule } from '@angular/material/table';
+import { MatTooltipModule } from '@angular/material/tooltip';
+import { Router } from '@angular/router';
+import { dateUtilsService } from 'src/app/services/dateUtils/dateUtils.service';
+import { fileUtilsService } from 'src/app/services/fileUtils/fileUtils.service';
+import { modalService } from 'src/app/services/modal/modal.service';
+import { riskRegistersService } from 'src/app/services/pages/risk-registers/risk-registers.service';
+import { userService } from 'src/app/services/user/user.service';
+
+export const MY_FORMATS = {
+  parse: {
+    dateInput: 'YYYY-MM-DD',
+  },
+  display: {
+    dateInput: 'DD/MM/YYYY',
+    monthYearLabel: 'YYYY',
+    dateA11yLabel: 'LL',
+    monthYearA11yLabel: 'YYYY',
+  },
+};
+
+@Component({
+  selector: 'app-summary',
+  standalone: true,
+  imports: [
+    CommonModule,
+    ReactiveFormsModule,
+    MatIconModule,
+    MatSelectModule,
+    MatRadioModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatDatepickerModule,
+    MatNativeDateModule,
+    MatButtonModule,
+    MatCheckboxModule,
+    MatTableModule,
+    MatTooltipModule,
+    MatMenuModule
+  ],
+  templateUrl: './summary.component.html',
+  styleUrls: ['./summary.component.css']
+})
+export class SummaryComponent implements DoCheck {
+
+  @Output() nextTab = new EventEmitter<void>();
+  @Output() previousTab = new EventEmitter<void>();
+
+  constructor(
+    private FormBuilder: FormBuilder,
+    private modal: modalService,
+    private router: Router,
+    private location: Location,
+    public userService: userService,
+    public riskRegistersService: riskRegistersService,
+    public fileUtilsService: fileUtilsService,
+    public dateUtilsService: dateUtilsService
+  ) {}
+
+  data: any = null;
+  isDisabled: boolean = false;
+
+
+  // Control Table
+  displayedControlListColumns: string[] = [
+    'control', 
+    'type', 
+    'frequency',
+    'owner',
+    'effectiveness',
+    'residualRisk',
+  ];
+  controlListDataSource:any = [];
+
+
+   // Action Plan Table
+  displayedActionPlanColumns: string[] = [
+    'milestone', 
+    'raci', 
+    'startDate',
+    'dueDate',
+    'completionRate',
+    'supportingDocument',
+  ];
+
+  actionPlanListDataSource:any = [];
+
+
+  formatRaciTooltip(raciList: any[]): string {
+    if (!raciList || raciList.length === 0) {
+      return 'No RACI assigned';
+    }
+    return raciList.map((raci, index) => 
+      `${index + 1}. ${raci.type}: ${raci.owner}`
+    ).join('\n');
+  }
+
+  getAssessmentTotalScore(){
+    const likelihood = this.data['assessmentDetails'] && this.data['assessmentDetails']['likelihood'] !== '' ? this.data['assessmentDetails']['likelihood'] : 0;
+    const impact = this.data['assessmentDetails'] && this.data['assessmentDetails']['impact'] !== '' ? this.data['assessmentDetails']['impact'] : 0;
+    return Number(likelihood) * Number(impact);
+  }
+
+
+  approveRisk(){
+    let updatedData = this.riskRegistersService.riskRegisterData;
+      let dialogRef =  this.modal.openFeedbackModal('The risk has been successfully approved.', 'fa-light fa-circle-check text-primary');
+      dialogRef.afterClosed().subscribe((r: any) => {
+        let index = this.riskRegistersService.riskRegisterList.findIndex((item: any) => item.id === updatedData.id);
+        if(index !== -1){
+          updatedData['status'] = 'Approved';
+          this.riskRegistersService.riskRegisterList[index] = updatedData;
+          console.log('Updated Risk Register List: ', this.riskRegistersService.riskRegisterList);
+        }
+        this.router.navigate(['/risk-and-assurance/risk-registers']);
+        this.riskRegistersService.clearData()
+      });
+  }
+
+  declineRisk(){
+    let updatedData = this.riskRegistersService.riskRegisterData;
+    let dialogRef = this.modal.openFeedbackModal('The risk has been successfully declined.', 'fa-light fa-circle-check text-primary');
+    dialogRef.afterClosed().subscribe((r: any) => {
+      let index = this.riskRegistersService.riskRegisterList.findIndex((item: any) => item.id === updatedData.id);
+      if(index !== -1){
+        updatedData['status'] = 'Declined';
+        this.riskRegistersService.riskRegisterList[index] = updatedData;
+        console.log('Updated Risk Register List: ', this.riskRegistersService.riskRegisterList);
+      }
+      this.router.navigate(['/risk-and-assurance/risk-registers']);
+      this.riskRegistersService.clearData()
+    });
+  }
+
+  goBack(){
+    this.previousTab.emit();
+  }
+
+  submitRisk() {
+    console.log('Risk Register Data: ', this.riskRegistersService.riskRegisterData);
+
+    if(this.riskRegistersService.riskRegisterData && this.riskRegistersService.riskRegisterData['id']){
+      this.updateRisk();
+      return;
+    }
+
+      let newData = this.riskRegistersService.riskRegisterData;
+      let newId = this.riskRegistersService.riskRegisterList.length + 1;
+      newData['id'] = newId;
+      newData['riskId'] = `R${newId.toString().padStart(3, '0')}-ICT`;
+      newData['dateCreated'] = this.dateUtilsService.getCurrentDate();
+      newData['status'] = 'Submitted';
+      
+      let dialogRef =  this.modal.openFeedbackModal('The risk has been successfully created and registered in the system. <br/><br/> <b class="text-primary">Risk ID: '+ newData['riskId'] +'</b>', 'fa-light fa-circle-check text-primary');
+      dialogRef.afterClosed().subscribe((r: any) => {
+        this.riskRegistersService.riskRegisterList = [...this.riskRegistersService.riskRegisterList, newData];
+        console.log('Updated Risk Register List: ', this.riskRegistersService.riskRegisterList);
+        this.router.navigate(['/risk-and-assurance/risk-registers']);
+        this.riskRegistersService.clearData()
+      });
+
+  }
+
+  updateRisk() {
+      let updatedData = this.riskRegistersService.riskRegisterData;
+      let dialogRef =  this.modal.openFeedbackModal('The risk has been successfully updated.', 'fa-light fa-circle-check text-primary');
+      dialogRef.afterClosed().subscribe((r: any) => {
+        let index = this.riskRegistersService.riskRegisterList.findIndex((item: any) => item.id === updatedData.id);
+        if(index !== -1){
+          this.riskRegistersService.riskRegisterList[index] = updatedData;
+          console.log('Updated Risk Register List: ', this.riskRegistersService.riskRegisterList);
+        }
+        this.router.navigate(['/risk-and-assurance/risk-registers']);
+        this.riskRegistersService.clearData()
+      });
+  }
+
+  
+
+
+
+  setData() {
+    if(this.riskRegistersService.riskRegisterData){
+      this.data = this.riskRegistersService.riskRegisterData;
+
+      if(this.data['controlDetails'] && this.data['controlDetails']['controlList']){
+        // Create new array reference to trigger change detection
+        this.controlListDataSource = [...this.data['controlDetails']['controlList']];
+      } else {
+        this.controlListDataSource = [];
+      }
+
+      if(this.data['actionPlanDetails'] && this.data['actionPlanDetails']['actionPlanList']){
+        // Create new array reference to trigger change detection
+        this.actionPlanListDataSource = [...this.data['actionPlanDetails']['actionPlanList']];
+      } else {
+        this.actionPlanListDataSource = [];
+      }
+    }
+  }
+
+  ngOnInit(): void {
+    this.setData()
+  }
+
+  ngDoCheck(): void {
+    // Refresh data when service data changes
+    this.setData();
+  }
+}

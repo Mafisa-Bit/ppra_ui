@@ -1,0 +1,6 @@
+.myfeedback .contain .btns button:last-child{
+    margin-left: 15px;
+}
+.myfeedback {
+    width: 80%;
+}

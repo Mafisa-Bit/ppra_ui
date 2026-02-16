@@ -1,0 +1,32 @@
+.myfooter{
+    position: fixed;
+    bottom: 0px;
+    width: 100%;
+    z-index: 9;
+    pointer-events: none;
+    border-top: 1px solid var(--border);
+    background-color: #e9eef0;
+}
+.myfooter .mycontainer{
+    padding-bottom: 10px;
+    padding-top: 10px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+}
+.myfooter .mywrapper{
+    padding: 0 70px;
+    padding-left: 30px;
+}
+.myfooter .mycontainer .mywrapper p{
+    margin: 0px;
+    font-size: 12px;
+}
+@media (max-width:1600px) {
+    .myfooter .mycontainer{
+        height: 47px;
+    }
+    .myfooter .mywrapper{
+        padding-left: 30px;
+    }
+}

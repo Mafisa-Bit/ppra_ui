@@ -1,0 +1,50 @@
+<div class="side-menu" [ngClass]="isMenuToggled ? 'active' : ''">
+    <div class="header">
+      <div class="logo">
+        <img src="assets/images/logo-white.png" />
+      </div>
+        <div class="background">
+          <img src="assets/images/login-background.jpg"/>
+      </div>
+    </div>
+    <div class="mywrapper">
+      <div class="contain">
+
+        <div class="menu">
+
+           <!-- Section -->
+          <p class="subtitle">Dashboard</p>
+          <hr/>
+          <a routerLink="/dashboard"  matRipple matRippleColor="rgb(0 0 0 / 10%)" [ngClass]="routerService.getUrlPath().includes('/dashboard') || routerService.getUrlPath() === '/' ? 'active' : ''"><p>Home</p></a>
+          <hr/>
+
+           <!-- Section -->
+          <p class="subtitle mt-5">Planning</p>
+          <hr/>
+          <a routerLink="/planning/strategic-plan"  matRipple matRippleColor="rgb(0 0 0 / 10%)" [ngClass]="routerService.getUrlPath().includes('/planning/strategic-plan') ? 'active' : ''"><p>Strategic Plan</p></a>
+          <a routerLink="/planning/annual-performance-plans"  matRipple matRippleColor="rgb(0 0 0 / 10%)" [ngClass]="routerService.getUrlPath().includes('/planning/annual-performance-plans') ? 'active' : ''"><p>Annual Performance Plan </p></a>
+          <hr/>
+
+          <!-- Section -->
+          <p class="subtitle mt-5">Risk and Assurance</p>
+          <hr/>
+          <a routerLink="/risk-and-assurance/risk-registers"  matRipple matRippleColor="rgb(0 0 0 / 10%)" [ngClass]="routerService.getUrlPath().includes('/risk-and-assurance/risk-registers') ? 'active' : ''"><p>Risk Registers</p></a>
+          <a routerLink="/risk-and-assurance/incidents"  matRipple matRippleColor="rgb(0 0 0 / 10%)" [ngClass]="routerService.getUrlPath().includes('/risk-and-assurance/incidents') ? 'active' : ''"><p>Incidents</p></a>
+          <a routerLink="/risk-and-assurance/emerging-risks"  matRipple matRippleColor="rgb(0 0 0 / 10%)" [ngClass]="routerService.getUrlPath().includes('/risk-and-assurance/emerging-risks') ? 'active' : ''"><p>Emerging Risks</p></a>
+          <hr/>
+
+           <!-- Section -->
+          <p class="subtitle mt-5">Governance</p>
+          <hr/>
+          <a routerLink="/governance/reports"  matRipple matRippleColor="rgb(0 0 0 / 10%)" [ngClass]="routerService.getUrlPath().includes('/governance/reports') ? 'active' : ''"><p>Reports</p></a>
+          <a routerLink="/governance/approvals"  matRipple matRippleColor="rgb(0 0 0 / 10%)" [ngClass]="routerService.getUrlPath().includes('/governance/approvals') ? 'active' : ''"><p>Approvals</p></a>
+          <hr/>
+ 
+    
+
+        </div>
+      </div>
+    </div>
+    <div class="background" (click)="toggleSideMenu()" matRipple matRippleColor="rgb(0 0 0 / 10%)"></div>
+  </div>
+  

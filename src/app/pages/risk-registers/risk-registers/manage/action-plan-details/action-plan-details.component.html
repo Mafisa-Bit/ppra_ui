@@ -1,0 +1,102 @@
+<form class="myform"> 
+    <div class="row mt-15">
+        <div class="col-12 col-lg-12">
+            <div class="htitle line mb-3 mt-7">
+                <div class="lft">
+                    <p class="text-primary"><b>Action Plans ({{actionPlanList.length}})</b></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-lg-12">
+            <!-- Material Table -->
+            <table mat-table [dataSource]="actionPlanList" class="mat-elevation-8" matSort>
+                
+                <ng-container matColumnDef="milestone">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header>Milestone</th>
+                    <td mat-cell *matCellDef="let r"> {{r.milestone}} </td>
+                </ng-container>
+
+                <ng-container matColumnDef="raci">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header>RACI</th>
+                    <td mat-cell *matCellDef="let r">
+                        <!-- Display RACI -->
+                         <a 
+                            [matTooltip]="formatRaciTooltip(r.raciList)" 
+                            matTooltipClass="raci-tooltip"
+                            class="text-primary"
+                            style="cursor: pointer; white-space: nowrap;">
+                            Includes: {{r.raciList ? r.raciList.length : 0}} RACI
+                         </a>
+                    </td>
+                </ng-container>
+
+                <ng-container matColumnDef="startDate">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header>Start Date</th>
+                    <td mat-cell *matCellDef="let r"> {{ dateUtilsService.getStandardDateFormat(r.startDate) }} </td>
+                </ng-container>
+                <ng-container matColumnDef="dueDate">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header>Due Date</th>
+                    <td mat-cell *matCellDef="let r"> {{ dateUtilsService.getStandardDateFormat(r.dueDate) }} </td>
+                </ng-container>
+                <ng-container matColumnDef="completionRate">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header>Completion Rate</th>
+                    <td mat-cell *matCellDef="let r"> {{r.completionRate}} </td>
+                </ng-container>
+                <ng-container matColumnDef="supportingDocument">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header>Supporting Document</th>
+                    <td mat-cell *matCellDef="let r"> 
+                        
+                        <p *ngIf="!r.file">No file</p>  
+                        <a [matMenuTriggerFor]="fileDropDown" class="text-primary" *ngIf="r.file">{{r.file ? r.file.name : ''}}</a> 
+                            
+                        <mat-menu #fileDropDown="matMenu" xPosition="before">
+                            <button mat-menu-item class="myitem" matRipple matRippleColor="rgb(0 0 0 / 8%)" (click)="fileUtilsService.openFileInNewWindow(r.file, r.file.name)">
+                                <p>View File</p>
+                            </button>
+                            <button mat-menu-item class="myitem" matRipple matRippleColor="rgb(0 0 0 / 8%)" (click)="fileUtilsService.downloadFile(r.file, r.file.name)">
+                                <p>Download File</p>
+                            </button>
+                        </mat-menu>
+                    </td>
+                </ng-container>
+
+                <ng-container matColumnDef="actions">   
+                    <th mat-header-cell *matHeaderCellDef> Actions </th>
+                    <td mat-cell *matCellDef="let r; let i = index">
+                        <div class="action-buttons">
+                            <button mat-stroked-button color="" (click)="updateItem(i)" type="button" matTooltip="Manage Details" matTooltipPosition="above">
+                                Manage
+                            </button>
+                        </div>
+                    </td>
+                </ng-container>
+
+                <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+                <!-- No data row -->
+                <tr class="mat-row" *matNoDataRow>
+                    <td class="mat-cell" [attr.colspan]="displayedColumns.length">
+                        <div class="no-data-container">
+                            <mat-icon class="no-data-icon">inbox</mat-icon>
+                            <p class="no-data-text">No action plans found</p>
+                            <p class="no-data-subtext">Could be that you have not added any action plans yet.</p>
+                        </div>
+                    </td>
+                </tr>
+                
+            </table>
+        </div>
+        <div class="col-12 col-lg-12 mt-3" *ngIf="!isDisabled">
+            <button mat-stroked-button class="addmore mb-20" color="" type="button" (click)="addNewItem()" *ngIf="actionPlanList.length < 10">
+                <i class="fa-regular fa-circle-plus text-primary"></i>Add {{ actionPlanList.length > 0 ? 'another' : '' }} action plan
+            </button>
+        </div>
+    </div>
+
+    <div class="pagination-buttons">
+        <button mat-flat-button color="secondary" class="mybtn" type="button" (click)="goBack()">Back </button>
+        <button mat-flat-button color="primary" class="mybtn" type="button" (click)="goNext()">Next</button> 
+    </div>
+</form>

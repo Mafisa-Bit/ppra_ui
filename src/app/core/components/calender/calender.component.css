@@ -1,0 +1,235 @@
+/* Calendar Management Styles */
+
+
+.calendar-controls {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.calendar-controls ::ng-deep .mat-icon{
+    color: var(--text);
+    fill: var(--text);
+}
+.calendar-controls button {
+  /* background-color: var(--gray); */
+}
+.calendar-controls .prev-nxt-btn{
+    width: 40px;
+    min-width: 40px;
+    padding: 0px;
+}
+.calendar-controls ::ng-deep .prev-nxt-btn .mat-icon{
+  margin: 0px;
+}
+.calendar-month {
+  font-weight: 500;
+  margin: 0 16px;
+}
+
+.today-btn {
+  font-weight: 500;
+}
+
+
+.calendar-grid {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+  background: #fff;
+  margin-top: 15px;
+}
+
+
+.calendar-row {
+  display: flex;
+  min-height: 90px;
+}
+
+
+.calendar-days {
+    background: #fafbfc;
+    font-weight: 700;
+    color: var(--text);
+    font-size: 1.08rem;
+    border-bottom: 1px solid var(--border);
+    letter-spacing: 0.01em;
+}
+
+
+.calendar-cell {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 90px;
+    border: 1px solid #dddddd;
+    padding: 18px 10px 10px 10px;
+    background: #fff;
+    color: var(--text);
+    position: relative;
+    transition: background 0.18s, box-shadow 0.18s;
+    vertical-align: top;
+}
+
+
+.calendar-date-cell {
+  background: #fff;
+  transition: background 0.2s;
+}
+
+
+.calendar-date-cell:hover {
+  background:#e9eef0;
+  cursor: pointer;
+  z-index: 2;
+}
+
+
+.date-label {
+  color: var(--text);
+  margin-bottom: 10px;
+  margin-top: 0px;
+}
+
+.events-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+
+
+.event-block {
+  padding: 7px;
+  font-size: 11px;
+  font-weight: 500;
+  margin-bottom: 4px;
+  border-radius: 3px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  border: 1px solid #f0f0f0;
+  max-width: 100%;
+  background: #fff;
+  transition: box-shadow 0.18s, border 0.18s;
+}
+.event-block:hover {
+  box-shadow: 0 2px 8px rgba(25, 118, 210, 0.10);
+  border: 1px solid var(--primary);
+}
+
+
+.event-block .event-title {
+  font-weight: 700;
+  font-size: 1.15em;
+  margin-bottom: 2px;
+  letter-spacing: 0.01em;
+}
+.event-block .event-time {
+  font-size: 1.1em;
+  opacity: 0.85;
+  margin-top: 0px;
+  font-weight: 500;
+}
+
+/* Pastel backgrounds and colored text for event types */
+
+.event-block.type-event {
+  background: var(--primary);
+  color: #fff;
+}
+.event-block.type-birthday {
+  background: var(--secondary);
+  color: #fff;
+}
+
+/* Today highlight */
+
+.calendar-date-cell.today {
+  background: var(--secondary)!important;
+  box-shadow: 0 1px 8px rgba(25, 118, 210, 0.08);
+  z-index: 3;
+}
+.calendar-date-cell.today .date-label{
+    color: #fff;
+    font-weight: 600;
+}
+/* Subtle fade for empty days */
+.calendar-cell:not(.calendar-date-cell) {
+  background-color: #e9eef0;
+  opacity: 0.7;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Modal Styles */
+.add-event-modal {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+.add-event-modal > div, .add-event-modal form {
+  background: #fff;
+  border-radius: 12px;
+  padding: 32px 32px 24px 32px;
+  min-width: 340px;
+  box-shadow: 0 4px 32px rgba(0,0,0,0.12);
+}
+.add-event-modal h3 {
+  margin-top: 0;
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #1976d2;
+}
+.add-event-modal label {
+  display: block;
+  margin-top: 12px;
+  font-weight: 500;
+  color: #333;
+}
+.add-event-modal input, .add-event-modal select {
+  width: 100%;
+  padding: 8px 10px;
+  margin-top: 4px;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  font-size: 1rem;
+  margin-bottom: 8px;
+  background: #fafbfc;
+}
+.add-event-modal .modal-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 18px;
+  justify-content: flex-end;
+}
+
+
+@media (max-width: 992px) {
+
+  .event-block {
+    padding: 3px 5px;
+  }
+  .calendar-grid {
+    border-radius: 6px;
+    margin-top: 8px;
+  }
+  .calendar-row {
+    min-height: 48px;
+  }
+  .calendar-cell {
+    padding: 5px 2px 3px 2px;
+    font-size: 0.97em;
+  }
+  .event-block {
+    min-width: 0;
+    padding: 5px 6px;
+    font-size: 0.97em;
+  }
+  .add-event-modal > div, .add-event-modal form {
+    min-width: 90vw;
+    padding: 18px 8px 12px 8px;
+  }
+}

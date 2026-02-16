@@ -1,0 +1,97 @@
+<nav class="navigation">
+    <div class="fademask"></div>
+    <div class="header">
+        <div class="mywrapper">
+        <div class="lft">
+            <p><b>PPRA</b><small class="ms-1 text-color">{{getPath()}}</small></p>
+        </div>
+        <div class="rgt">
+            <!-- <button  mat-flat-button [matMenuTriggerFor]="notificationMenu" color="accent">
+                <i class="fa-regular fa-bell text-primary"></i>
+                <span class="count" *ngIf="getNotificationList().length > 0">{{getNotificationList().length}}</span>
+            </button> -->
+            <!-- <button [matMenuTriggerFor]="AccountMenu" mat-flat-button color="accent">
+                <div class="useraccount">
+                    <svg class="icon" aria-hidden="true"><use href="#i-user"></use></svg>
+                    <p>{{userService.getUser().username}}</p>
+                    <i class="fa-solid fa-caret-down"></i>
+                </div>
+            </button> -->
+            <!-- <div class="role-switch">
+                <button mat-stroked-button (click)="switchRole('Employee')" [ngClass]="userService.getUser().role === 'Employee' ? 'active' : ''"><p>Employee</p></button>
+                <button mat-stroked-button (click)="switchRole('Manager')" [ngClass]="userService.getUser().role === 'Manager' ? 'active' : ''"><p>Manager</p></button>
+                <button mat-stroked-button (click)="switchRole('Executive')" [ngClass]="userService.getUser().role === 'Executive' ? 'active' : ''"><p>Executive</p></button>
+            </div> -->
+            
+            <button mat-flat-button class="account-chip" [matMenuTriggerFor]="AccountMenu" aria-label="Signed in user">
+                <div class="contain">
+                    <svg class="icon" aria-hidden="true">
+                    <use href="#i-user"></use>
+                    </svg>
+                    <p class="username"><b>{{userService.getUser()?.username || 'Guest'}}</b></p>
+                    <p class="role">{{userService.getUser()?.role || 'Guest'}}</p>
+                </div>
+            </button>
+        </div>
+        <mat-menu #AccountMenu="matMenu" xPosition="before" class="account-menu">
+            <a mat-menu-item class="myitem" matRipple matRippleColor="rgb(0 0 0 / 8%)" (click)="switchRole('Risk Champion')"><p>Switch To Risk Champion</p></a>
+            <a mat-menu-item class="myitem" matRipple matRippleColor="rgb(0 0 0 / 8%)" (click)="switchRole('Executive')"><p>Switch To Executive</p></a>
+            <a mat-menu-item class="myitem" matRipple matRippleColor="rgb(0 0 0 / 8%)" routerLink="/auth"><p>Logout</p></a>
+        </mat-menu>
+        </div>
+    </div>
+</nav>
+
+
+ <mat-menu #notificationMenu="matMenu" xPosition="before" class="notification-menu">
+
+    <div class="htitle line mb-0">
+        <div class="lft">
+            <p class="text-primary">Inbox ({{getNotificationList().length}})</p>
+        </div>
+        <div class="rgt"></div>
+    </div>
+    <div class="notification-container">
+        <div class="myfeedback no-events-feedback" *ngIf="getNotificationList().length === 0">
+            <div class="contain">
+                <i class="fa-light fa-envelope text-primary"></i>
+                <p>You have no new messages.</p>
+            </div>
+        </div>
+        <div class="notification-item" *ngFor="let notification of getNotificationList()" (click)="viewNotification(notification)"  mat-menu-item matRipple matRippleColor="rgb(0 0 0 / 8%)" (click)="viewNotification(notification)">
+            <div class="details">
+                <div class="rgt">
+                    <p>{{notification.type}}</p>
+                    <p>{{notification.message}}</p>
+                    <p>{{notification.timeAgo}}</p>
+                </div>
+                <div class="lft">
+                    <i class="fa-light fa-envelope"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+</mat-menu>
+
+
+  
+<svg width="0" height="0" style="position:absolute;visibility:hidden" aria-hidden="true">
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"></path><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"></path></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path></symbol>
+    <symbol id="i-certificate" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"></circle><path d="M8 16l-2 6 6-3 6 3-2-6"></path></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01z"></path></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"></path><circle cx="12" cy="12" r="3"></circle></symbol>
+    <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"></rect><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path><path d="M2 12h20"></path></symbol>
+    <symbol id="i-approve" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M8 12l2 2 4-4"></path></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"></path></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M4 2h10l6 6v14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"></path><path d="M14 2v6h6"></path></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></symbol>
+    <symbol id="i-team" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></symbol>
+    <symbol id="i-report" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M7 12h10M7 8h10M7 16h6"></path></symbol>
+    <symbol id="i-bullhorn" viewBox="0 0 24 24"><path d="M3 11v2a4 4 0 0 0 4 4h1"></path><path d="M7 15v4"></path><path d="M21 8v8l-7-4z"></path><path d="M14 5L7 9v6l7 4z"></path></symbol>
+    <symbol id="i-review" viewBox="0 0 24 24"><path d="M21 15a4 4 0 0 1-4 4H7l-4 4V5a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"></path><path d="M9 7h6M9 11h6M9 15h3"></path></symbol>
+</svg>

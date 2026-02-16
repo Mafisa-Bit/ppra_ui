@@ -1,0 +1,11 @@
+::ng-deep .raci-tooltip {
+    white-space: pre-line;
+    font-size: 12px;
+    line-height: 1.6;
+    max-width: 300px;
+}
+
+tr th:last-child,
+tr td:last-child{
+    width: 100px;
+}

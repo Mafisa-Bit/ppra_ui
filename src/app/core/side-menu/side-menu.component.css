@@ -1,0 +1,177 @@
+.side-menu{
+    height: 100vh;
+    position: fixed;
+    left: 0px;
+    top: 0px;
+    width: 320px;
+    z-index: 99;
+    transition: 0.3s;
+}
+.side-menu .mywrapper{
+    padding-right: 0px;
+    position: relative;
+    z-index: 2;
+}
+.side-menu .mywrapper .contain{
+}
+.side-menu .header{
+    margin-bottom: 25px;
+    position: relative;
+    z-index: 2;
+    height: 140px;
+    overflow: hidden;
+}
+
+.side-menu .header .logo{
+    position: relative;
+    z-index: 3;
+    padding-top: 15px;
+    padding-left: 100px;
+}
+.side-menu .header .logo img{
+    width: 90px;
+}
+.side-menu.active  .logo img{
+    width: 70%!important;
+}
+.side-menu .header .background{
+    left: 0px;
+    top: 0px;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+}
+.side-menu .header .background img{
+    left: 0px;
+    top: 0px;
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    object-position: bottom;
+}
+.side-menu .mywrapper .contain .menu .subtitle{
+    color: #fff;
+    font-size: 11px;
+    margin-bottom: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    opacity: 0.7;
+
+}
+.side-menu .mywrapper .contain .menu hr{
+    border: 0px;
+    border: 1px solid rgb(255 255 255 / 14%);
+    margin: 0px;
+    width: calc(100% - 25px);
+}
+.side-menu .mywrapper .contain .menu a{
+    display: flex;
+    width: calc(100% - 25px);
+    align-items: center;
+    position: relative;
+    height: 41px;
+    border-radius: 0px;
+    color: #fff;
+    /* border: 1px solid #ffffff24; */
+    margin-bottom: 0px;
+    padding: 15px;
+    transition: 0.3s;
+    padding-left: 0px;
+}
+.side-menu .mywrapper .contain .menu a.active{
+    /* background-color: #fff!important; */
+}
+.side-menu .mywrapper .contain .menu a:hover{
+    /* background: rgb(0 0 0 / 10%); */
+    text-decoration: underline;
+}
+.side-menu .mywrapper .contain .menu a i{
+    font-size: 18px;
+    margin-right: 10px;
+    color: #fff;
+    width: 23px;
+}
+.side-menu .mywrapper .contain .menu a.active i{
+    /* color: var(--tertiary); */
+}
+.side-menu .mywrapper .contain .menu a p{
+    color: #fff;
+    margin: 0px;
+    line-height: 15px;
+    transition: 0.2s;
+    opacity: 1;
+    white-space: nowrap;
+}
+.side-menu.active .mywrapper .contain .menu a p{
+    opacity: 0;
+}
+.side-menu .mywrapper .contain .menu a.active p{
+    font-weight: 600;
+    /* color: var(--tertiary); */
+}
+
+.side-menu .background{
+    left: 0px;
+    top: 0px;
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    z-index: 1;
+    cursor: pointer;
+    background:var(--tertiary);
+    /* background: var(--primary-gradient); */
+
+}
+.side-menu .background .overlay{
+    left: 0px;
+    top: 0px;
+    position: absolute;
+    height: 100%;
+    width: 100%;
+}
+.side-menu .background .bg-image{
+    left: 0px;
+    top: 0px;
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    object-position: bottom;
+}
+.sidebar-bottom-logo{
+    position: absolute;
+    bottom: 0px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.sidebar-bottom-logo img{
+    width: 100%;
+}
+.htitle {
+    margin-bottom: 10px;
+}
+
+.side-menu.active{
+    width: 175px;
+}
+
+@media (max-width:1600px) {
+    .side-menu{
+        width: 280px;
+    }
+    .side-menu.active{
+        width: 145px;
+    }
+    .side-menu .header .logo{
+        padding-left: 70px;
+    }
+}
+@media (max-width:992px) {
+    .side-menu{
+        display: none;
+    }
+   
+}

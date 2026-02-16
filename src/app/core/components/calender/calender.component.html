@@ -1,0 +1,88 @@
+
+<div class="calendar-controls">
+    <button mat-stroked-button (click)="prev()" class="prev-nxt-btn"><mat-icon>chevron_left</mat-icon></button>
+    <p class="calendar-month" *ngIf="filter === 1">{{ currentDate | date: 'MMMM yyyy' }}</p>
+    <p class="calendar-month" *ngIf="filter === 2">
+        Week of {{ currentDate | date: 'd MMM yyyy' }}
+    </p>
+    <p class="calendar-month" *ngIf="filter === 3">
+        {{ currentDate | date: 'fullDate' }}
+    </p>
+    <button mat-stroked-button (click)="next()" class="prev-nxt-btn"><mat-icon>chevron_right</mat-icon></button>
+    
+    <span style="flex:1"></span>
+    <!-- <button mat-stroked-button [color]="filter==1?'primary':''" (click)="setFilter(1)">Monthly</button>
+    <button mat-stroked-button [color]="filter==2?'primary':''" (click)="setFilter(2)">Weekly</button>
+    <button mat-stroked-button [color]="filter==3?'primary':''" (click)="setFilter(3)">Daily</button> -->
+    <button mat-stroked-button class="today-btn" (click)="goToday()">Today</button>
+    <button mat-stroked-button [matMenuTriggerFor]="calenderTypeMenu">
+        {{ filter === 1 ? 'Monthly' : filter === 2 ? 'Weekly' : 'Daily' }}
+        <mat-icon iconPositionEnd>arrow_drop_down</mat-icon>
+    </button>
+    <mat-menu #calenderTypeMenu="matMenu" xPosition="after">
+        <button mat-menu-item class="myitem" matRipple matRippleColor="rgb(0 0 0 / 8%)" (click)="setFilter(3)">
+            <p>Daily</p>
+        </button>
+         <button mat-menu-item class="myitem" matRipple matRippleColor="rgb(0 0 0 / 8%)" (click)="setFilter(2)">
+            <p>Weekly</p>
+        </button>
+         <button mat-menu-item class="myitem" matRipple matRippleColor="rgb(0 0 0 / 8%)" (click)="setFilter(1)">
+            <p>Monthly</p>
+        </button>
+    </mat-menu>
+</div>
+        
+<div class="calendar-grid" *ngIf="filter === 1">
+    <div class="calendar-row calendar-days">
+        <div class="calendar-cell">Sun</div>
+        <div class="calendar-cell">Mon</div>
+        <div class="calendar-cell">Tue</div>
+        <div class="calendar-cell">Wed</div>
+        <div class="calendar-cell">Thu</div>
+        <div class="calendar-cell">Fri</div>
+        <div class="calendar-cell">Sat</div>
+    </div>
+    <div *ngFor="let week of calendarWeeks" class="calendar-row">
+        <div *ngFor="let day of week" class="calendar-cell calendar-date-cell" [ngClass]="{'today': day.dateStr && isTodayStr(day.dateStr)}">
+            <p class="date-label">{{ day.date }}</p>
+            <div class="events-list">
+                <div *ngFor="let event of day.events" class="event-block" [ngClass]="'type-' + event.type">
+                    <span class="event-title">{{ event.title }}</span>
+                    <span class="event-time" *ngIf="event.time">{{ event.time }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="calendar-grid" *ngIf="filter === 2">
+    <div class="calendar-row calendar-days">
+        <div class="calendar-cell" *ngFor="let day of calendarDays">{{ day.date | number:'2.0' }}</div>
+    </div>
+    <div class="calendar-row">
+        <div class="calendar-cell calendar-date-cell" *ngFor="let day of calendarDays" [ngClass]="{'today': day.isToday}">
+            <p class="date-label">{{ day.date }}</p>
+            <div class="events-list">
+                <div *ngFor="let event of day.events" class="event-block" [ngClass]="'type-' + event.type">
+                    <span class="event-title">{{ event.title }}</span>
+                    <span class="event-time" *ngIf="event.time">{{ event.time }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="calendar-grid" *ngIf="filter === 3">
+    <div class="calendar-row calendar-days">
+        <div class="calendar-cell">{{ calendarDay?.date | number:'2.0' }}</div>
+    </div>
+    <div class="calendar-row">
+        <div class="calendar-cell calendar-date-cell today">
+            <p class="date-label">{{ calendarDay?.date }}</p>
+            <div class="events-list">
+                <div *ngFor="let event of calendarDay?.events" class="event-block" [ngClass]="'type-' + event.type">
+                    <span class="event-title">{{ event.title }}</span>
+                    <span class="event-time" *ngIf="event.time">{{ event.time }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

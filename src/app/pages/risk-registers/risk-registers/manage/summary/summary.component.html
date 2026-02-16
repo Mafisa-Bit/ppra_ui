@@ -1,0 +1,263 @@
+<form class="myform"> 
+    <div class="row mt-15">
+        <div class="col-12 col-lg-12">
+
+            <!-- Linkage -->
+            <div class="htitle line mb-3 mt-7">
+                <div class="lft">
+                    <p class="text-primary"><b>Linkage</b></p>
+                </div>
+                <div class="rgt">
+                    <a class="text-primary text-decoration-underline"><b>Edit</b></a>
+                </div>
+            </div>
+            <div class="detailed-table mb-20 mt-10">
+              <table>
+                <tr>
+                  <th>Annual Performance Plan:</th>
+                  <td>{{ data['definitionDetails'] && data['definitionDetails']['annualPerformancePlan'] !== '' ? data['definitionDetails']['annualPerformancePlan'] : 'Not provided' }}</td>
+                </tr>
+                <tr>
+                  <th>Output Indicator:</th>
+                  <td>{{ data['definitionDetails'] && data['definitionDetails']['outputIndicator'] !== '' ? data['definitionDetails']['outputIndicator'] : 'Not provided' }}</td>
+                </tr>
+                <tr>
+                  <th>Annual Target:</th>
+                  <td>{{ data['definitionDetails'] && data['definitionDetails']['annualTarget'] !== '' ? data['definitionDetails']['annualTarget'] : 'Not provided' }}</td>
+                </tr>
+                <tr>
+                  <th>Business Unit:</th>
+                  <td>{{ data['definitionDetails'] && data['definitionDetails']['businessUnit'] !== '' ? data['definitionDetails']['businessUnit'] : 'Not provided' }}</td>
+                </tr>
+              </table>
+            </div>
+
+            <!-- Risk Definition -->
+            <div class="htitle line mb-3 mt-7">
+                <div class="lft">
+                    <p class="text-primary"><b>Risk Definition</b></p>
+                </div>
+            </div>
+            <div class="detailed-table mb-20 mt-10">
+              <table>
+                <tr>
+                  <th>Risk Title:</th>
+                  <td>{{ data['definitionDetails'] && data['definitionDetails']['riskTitle'] !== '' ? data['definitionDetails']['riskTitle'] : 'Not provided' }}</td>
+                </tr>
+                <tr>
+                  <th>Risk Category:</th>
+                  <td>{{ data['definitionDetails'] && data['definitionDetails']['riskCategory'] !== '' ? data['definitionDetails']['riskCategory'] : 'Not provided' }}</td>
+                </tr>
+                <tr>
+                  <th>Owner:</th>
+                  <td>{{ data['definitionDetails'] && data['definitionDetails']['owner'] !== '' ? data['definitionDetails']['owner'] : 'Not provided' }}</td>
+                </tr>
+              </table>
+            </div>
+
+            <p class="mb-0"><b>Risk statement:</b></p>
+            <p class="mt-0 mb-4">{{ data['definitionDetails'] && data['definitionDetails']['riskStatement'] !== '' ? data['definitionDetails']['riskStatement'] : 'Not provided' }}</p>
+
+            <p class="mb-0"><b>Root Causes:</b></p>
+            <p class="mt-0 mb-4">{{ data['definitionDetails'] && data['definitionDetails']['rootCauses'] !== '' ? data['definitionDetails']['rootCauses'] : 'Not provided' }}</p>
+
+            <p class="mb-0"><b>Consequences:</b></p>
+            <p class="mt-0 mb-4">{{ data['definitionDetails'] && data['definitionDetails']['consequences'] !== '' ? data['definitionDetails']['consequences'] : 'Not provided' }}</p>
+       
+       
+            <!-- Assessments -->
+            <div class="htitle line mb-3 mt-7">
+                <div class="lft">
+                    <p class="text-primary"><b>Assessments</b></p>
+                </div>
+                <div class="rgt">
+                    <a class="text-primary text-decoration-underline"><b>Edit</b></a>
+                </div>
+            </div>
+            <div class="rating-card">
+                <div class="contain">
+                    <div class="lft">
+                        <mat-form-field appearance="outline" hideRequiredMarker>
+                            <mat-label>Likelihood</mat-label>
+                            <mat-select placeholder="Select Option" [disabled]="true" [value]="data['assessmentDetails'] && data['assessmentDetails']['likelihood'] !== '' ? data['assessmentDetails']['likelihood'] : ''">
+                                <mat-option value="1">1 (Rare)</mat-option>
+                                <mat-option value="2">2 (Unlikely)</mat-option>
+                                <mat-option value="3">3 (Moderate)</mat-option>
+                                <mat-option value="4">4 (Likely)</mat-option>
+                                <mat-option value="5">5 (Common)</mat-option>
+                            </mat-select>
+                        </mat-form-field>
+                        <mat-form-field appearance="outline" class="mb-0" hideRequiredMarker>
+                            <mat-label>Impact</mat-label>
+                            <mat-select placeholder="Select Option" [disabled]="true" [value]="data['assessmentDetails'] && data['assessmentDetails']['impact'] !== '' ? data['assessmentDetails']['impact'] : ''">
+                                <mat-option value="1">1 (Insignificant)</mat-option>
+                                <mat-option value="2">2 (Minor)</mat-option>
+                                <mat-option value="3">3 (Moderate)</mat-option>
+                                <mat-option value="4">4 (Major)</mat-option>
+                                <mat-option value="5">5 (Critical)</mat-option>
+                            </mat-select>
+                        </mat-form-field>
+                    </div>
+                    <div class="rgt">
+                        <div class="score">
+                            <div class="details">
+                                <p class="num">{{getAssessmentTotalScore()}}</p>
+                                <p class="description">Very High Risk</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+             <!-- Controls -->
+            <div class="htitle line mb-3 mt-7">
+                <div class="lft">
+                    <p class="text-primary"><b>Controls</b></p>
+                </div>
+                <div class="rgt">
+                    <a class="text-primary text-decoration-underline"><b>Edit</b></a>
+                </div>
+            </div>
+            <table mat-table [dataSource]="controlListDataSource" class="mat-elevation-8" matSort>
+                
+                <ng-container matColumnDef="control">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header>Control</th>
+                    <td mat-cell *matCellDef="let r"> {{r.control}} </td>
+                </ng-container>
+
+                <ng-container matColumnDef="type">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header>Type</th>
+                    <td mat-cell *matCellDef="let r"> {{r.type}} </td>
+                </ng-container>
+
+                <ng-container matColumnDef="frequency">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header>Frequency</th>
+                    <td mat-cell *matCellDef="let r"> {{r.frequency}} </td>
+                </ng-container>
+                <ng-container matColumnDef="owner">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header>Owner</th>
+                    <td mat-cell *matCellDef="let r"> {{r.owner}} </td>
+                </ng-container>
+                <ng-container matColumnDef="effectiveness">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header>Effectiveness</th>
+                    <td mat-cell *matCellDef="let r"> {{r.effectiveness}} </td>
+                </ng-container>
+                <ng-container matColumnDef="residualRisk">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header>Residual Risk</th>
+                    <td mat-cell *matCellDef="let r"> {{r.residualRisk}} </td>
+                </ng-container>
+
+
+                <tr mat-header-row *matHeaderRowDef="displayedControlListColumns"></tr>
+                <tr mat-row *matRowDef="let row; columns: displayedControlListColumns;"></tr>
+
+                <!-- No data row -->
+                <tr class="mat-row" *matNoDataRow>
+                    <td class="mat-cell" [attr.colspan]="displayedControlListColumns.length">
+                        <div class="no-data-container">
+                            <mat-icon class="no-data-icon">inbox</mat-icon>
+                            <p class="no-data-text">No risk controls found</p>
+                            <p class="no-data-subtext">Could be that you have not added any risk controls yet.</p>
+                        </div>
+                    </td>
+                </tr>
+                
+            </table>
+
+            <!-- Action Plans -->
+            <div class="htitle line mb-3 mt-4">
+                <div class="lft">
+                    <p class="text-primary"><b>Action Plans</b></p>
+                </div>
+                <div class="rgt">
+                    <a class="text-primary text-decoration-underline"><b>Edit</b></a>
+                </div>
+            </div>
+            <table mat-table [dataSource]="actionPlanListDataSource" class="mat-elevation-8" matSort>
+                <ng-container matColumnDef="milestone">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header>Milestone</th>
+                    <td mat-cell *matCellDef="let r"> {{r.milestone}} </td>
+                </ng-container>
+
+                <ng-container matColumnDef="raci">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header>RACI</th>
+                    <td mat-cell *matCellDef="let r">
+                        <!-- Display RACI -->
+                         <a 
+                            [matTooltip]="formatRaciTooltip(r.raciList)" 
+                            matTooltipClass="raci-tooltip"
+                            class="text-primary"
+                            style="cursor: pointer; white-space: nowrap;">
+                            Includes: {{r.raciList ? r.raciList.length : 0}} RACI
+                         </a>
+                    </td>
+                </ng-container>
+
+                <ng-container matColumnDef="startDate">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header>Start Date</th>
+                    <td mat-cell *matCellDef="let r"> {{ dateUtilsService.getStandardDateFormat(r.startDate) }} </td>
+                </ng-container>
+                <ng-container matColumnDef="dueDate">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header>Due Date</th>
+                    <td mat-cell *matCellDef="let r"> {{ dateUtilsService.getStandardDateFormat(r.dueDate) }} </td>
+                </ng-container>
+                <ng-container matColumnDef="completionRate">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header>Completion Rate</th>
+                    <td mat-cell *matCellDef="let r"> {{r.completionRate}} </td>
+                </ng-container>
+                <ng-container matColumnDef="supportingDocument">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header>Supporting Document</th>
+                    <td mat-cell *matCellDef="let r"> 
+                        
+                        <p *ngIf="!r.file">No file</p>  
+                        <a [matMenuTriggerFor]="fileDropDown" class="text-primary" *ngIf="r.file">{{r.file ? r.file.name : ''}}</a> 
+                            
+                        <mat-menu #fileDropDown="matMenu" xPosition="before">
+                            <button mat-menu-item class="myitem" matRipple matRippleColor="rgb(0 0 0 / 8%)" (click)="fileUtilsService.openFileInNewWindow(r.file, r.file.name)">
+                                <p>View File</p>
+                            </button>
+                            <button mat-menu-item class="myitem" matRipple matRippleColor="rgb(0 0 0 / 8%)" (click)="fileUtilsService.downloadFile(r.file, r.file.name)">
+                                <p>Download File</p>
+                            </button>
+                        </mat-menu>
+                    </td>
+                </ng-container>
+                <tr mat-header-row *matHeaderRowDef="displayedActionPlanColumns"></tr>
+                <tr mat-row *matRowDef="let row; columns: displayedActionPlanColumns;"></tr>
+
+                <!-- No data row -->
+                <tr class="mat-row" *matNoDataRow>
+                    <td class="mat-cell" [attr.colspan]="displayedActionPlanColumns.length">
+                        <div class="no-data-container">
+                            <mat-icon class="no-data-icon">inbox</mat-icon>
+                            <p class="no-data-text">No action plans found</p>
+                            <p class="no-data-subtext">Could be that you have not added any action plans yet.</p>
+                        </div>
+                    </td>
+                </tr>
+            </table>
+        </div>
+       
+    </div>
+
+    <div class="pagination-buttons">
+        <button mat-flat-button color="secondary" class="mybtn" type="button" (click)="goBack()">Back </button>
+
+        <ng-container *ngIf="userService.isRiskChampion()">
+            <button mat-flat-button color="primary" class="mybtn" type="button" (click)="submitRisk()">Submit</button> 
+        </ng-container>
+        <ng-container *ngIf="userService.isExecutive()">
+            <button mat-flat-button color="primary" [matMenuTriggerFor]="manageDropDown" matTooltipPosition="above">
+                Approve/Decline <mat-icon iconPositionEnd>arrow_drop_down</mat-icon>
+            </button>
+            <mat-menu #manageDropDown="matMenu" xPosition="before">
+                <button mat-menu-item class="myitem" (click)="approveRisk()" matRipple matRippleColor="rgb(0 0 0 / 8%)">
+                    <p>Approve</p>
+                </button>
+                <button mat-menu-item class="myitem" (click)="declineRisk()" matRipple matRippleColor="rgb(0 0 0 / 8%)">
+                    <p>Decline</p>
+                </button>
+            </mat-menu>
+        </ng-container>
+    </div>
+</form>

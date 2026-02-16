@@ -1,0 +1,56 @@
+<!-- <div class="login-banner">
+    <div class="background">
+        <img src="assets/images/login-background.jpg"/>
+        <div class="overlay"></div>
+        <div class="vector"></div>
+    </div>
+
+    <div class="mywrapper">
+        <div class="logo">
+            <img src="assets/images/logo-white.png" alt="logo"/>
+        </div>
+
+    </div>
+
+</div> -->
+
+<div class="login-container">
+    <div class="lft">
+        <div class="background">
+            <img src="assets/images/login-background.jpg"/>
+        </div>
+    </div>
+    <div class="rgt">
+        <div class="logo">
+            <img src="assets/images/logo.png" alt="logo"/>
+        </div>
+        <div class="mywrapper">
+            <div class="htitle mb-10">
+                <div class="lft">
+                    <h2 class="mb-0" class="text-primary">LOGIN</h2>
+                </div>
+            </div>
+            <form class="myform" [formGroup]="form"> 
+                <div class="row mt-15">
+                    <div class="col-12 col-lg-12">
+                        <mat-form-field appearance="outline" hideRequiredMarker>
+                            <input type="text" matInput placeholder="Username" formControlName="username">
+                        </mat-form-field>
+                    </div>
+                    <div class="col-12 col-lg-12">
+                        <mat-form-field appearance="outline" hideRequiredMarker>
+                            <input type="password" matInput placeholder="Password" formControlName="password">
+                        </mat-form-field>
+                    </div>
+                </div>
+                <button mat-flat-button color="primary" class="mybtn mb-3" type="submit" (click)="submit()">Login</button> 
+                <button mat-flat-button color="secondary" class="mybtn" type="submit" (click)="submit()">Log in with Microsoft AD</button>
+                <hr/>
+                <p>Forgot your password? <a class="text-primary" [routerLink]="null"><u>Reset here</u></a></p>
+            </form>
+        </div>
+    </div>
+    
+</div>
+
+

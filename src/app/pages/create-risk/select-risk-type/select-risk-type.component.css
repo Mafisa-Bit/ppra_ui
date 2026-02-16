@@ -1,0 +1,42 @@
+.tile-card{
+  border: 1px solid var(--border)!important;
+  padding: 30px!important;
+  display: flex!important;
+  align-items: center!important;
+  margin-bottom: 25px!important;
+  border-radius: 4px!important;
+  cursor: pointer!important;
+  transition: 0.2s!important;
+  width: 100%!important;
+  height: 250px !important;
+}
+.tile-card ::ng-deep .mdc-button__label{
+  width: 100%!important;
+}
+.tile-card:hover{
+  border: 1px solid var(--primary)!important;
+}
+.tile-card ::ng-deep .details{
+  text-align: center;
+  width: 100%;
+}
+.tile-card ::ng-deep .details p{
+  margin: 0px;
+}
+.tile-card ::ng-deep .details .label{
+  color: var(--text);
+  font-weight: 500;
+  margin-bottom: 5px;
+}
+.tile-card ::ng-deep .details i{
+    color: var(--primary);
+    font-size: 50px;
+}
+.tile-card:hover ::ng-deep .details .label{
+  color: var(--primary);
+}
+.tile-card ::ng-deep .details .description{
+
+
+
+}

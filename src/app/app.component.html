@@ -1,0 +1,12 @@
+
+<!-- Navigation -->
+<app-navigation *ngIf="navigationService.isShowNavigation()"></app-navigation>
+
+<!-- Side Menu -->
+<app-side-menu *ngIf="sideMenuService.isShowSideMenu()"></app-side-menu>
+
+<!-- Footer -->
+<app-footer *ngIf="footerService.isShowFooter()"></app-footer>
+
+<!-- Router Rendering -->
+<router-outlet></router-outlet>

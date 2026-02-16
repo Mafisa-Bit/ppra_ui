@@ -1,0 +1,54 @@
+<form class="myform" [formGroup]="form"> 
+    <div class="row mt-15">
+        <div class="col-12 col-lg-12">
+            <div class="htitle line mb-3 mt-7">
+                <div class="lft">
+                    <p class="text-primary"><b>Inherent</b></p>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-lg-12">
+            <div class="rating-card">
+                <div class="contain">
+                    <div class="lft">
+                        <mat-form-field appearance="outline" hideRequiredMarker>
+                            <mat-label>Likelihood</mat-label>
+                            <mat-select placeholder="Select Option" formControlName="likelihood">
+                                <mat-option value="1">1 (Rare)</mat-option>
+                                <mat-option value="2">2 (Unlikely)</mat-option>
+                                <mat-option value="3">3 (Moderate)</mat-option>
+                                <mat-option value="4">4 (Likely)</mat-option>
+                                <mat-option value="5">5 (Common)</mat-option>
+                            </mat-select>
+                        </mat-form-field>
+                        <mat-form-field appearance="outline" class="mb-0" hideRequiredMarker>
+                            <mat-label>Impact</mat-label>
+                            <mat-select placeholder="Select Option" formControlName="impact">
+                                <mat-option value="1">1 (Insignificant)</mat-option>
+                                <mat-option value="2">2 (Minor)</mat-option>
+                                <mat-option value="3">3 (Moderate)</mat-option>
+                                <mat-option value="4">4 (Major)</mat-option>
+                                <mat-option value="5">5 (Critical)</mat-option>
+                            </mat-select>
+                        </mat-form-field>
+                    </div>
+                    <div class="rgt">
+                        <div class="score">
+                            <div class="details">
+                                <p class="num">{{getTotalScore()}}</p>
+                                <p class="description">Very High Risk</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    
+    </div>
+
+    <div class="pagination-buttons">
+        <button mat-flat-button color="secondary" class="mybtn" type="button" (click)="goBack()">Back </button>
+        <button mat-flat-button color="primary" class="mybtn" type="submit" (click)="goNext()">Next</button> 
+    </div>
+</form>

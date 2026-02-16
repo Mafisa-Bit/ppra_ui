@@ -1,0 +1,78 @@
+import { CommonModule } from '@angular/common';
+import { Component } from '@angular/core';
+import { ReactiveFormsModule } from '@angular/forms';
+import { MatButtonModule } from '@angular/material/button';
+import { MatDialogModule } from '@angular/material/dialog';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatIcon } from '@angular/material/icon';
+import { MatInputModule } from '@angular/material/input';
+import { MatMenuModule } from '@angular/material/menu';
+import { MatPaginatorModule } from '@angular/material/paginator';
+import { MatSelectModule } from '@angular/material/select';
+import { MatSortModule } from '@angular/material/sort';
+import { MatTableModule } from '@angular/material/table';
+import { MatTooltipModule } from '@angular/material/tooltip';
+import { Router, RouterModule } from '@angular/router';
+import { modalService } from 'src/app/services/modal/modal.service';
+import { riskRegistersService } from 'src/app/services/pages/risk-registers/risk-registers.service';
+import { userService } from 'src/app/services/user/user.service';
+
+@Component({
+  selector: 'app-risk-register-list',
+  standalone: true,
+  imports: [
+    RouterModule,
+    CommonModule,
+    MatButtonModule,
+    MatIcon,
+    MatTableModule,
+    MatPaginatorModule,
+    MatSortModule,
+    MatTooltipModule,
+    MatInputModule, 
+    MatFormFieldModule, 
+    MatSelectModule,
+    MatDialogModule, 
+    ReactiveFormsModule,
+    MatMenuModule
+],
+  templateUrl: './risk-register-list.component.html',
+  styleUrl: './risk-register-list.component.css'
+})
+export class RiskRegisterListComponent {
+constructor(
+    private router: Router,
+    public userService: userService,
+    private modal: modalService,
+    private riskRegisterService: riskRegistersService
+  ) {}
+
+
+  // Table columns
+  displayedColumns: string[] = [
+    'riskId',
+    'riskTitle', 
+    'riskCategory', 
+    'annualPerformancePlan',
+    'riskInheritant',
+    'riskResidual',
+    'owner',
+    'status',
+    'dateCreated',
+    'actions', 
+  ];
+  getRiskRegisterList(){
+    return this.riskRegisterService.riskRegisterList;
+  }
+
+
+  getAssessmentTotalScore(likelihoodValue: number, impactValue: number): number {
+    return Number(likelihoodValue) * Number(impactValue);
+  }
+
+
+
+  applyFilter(){
+
+  }
+}

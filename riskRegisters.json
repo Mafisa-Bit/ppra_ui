@@ -1,0 +1,64 @@
+{
+    "controlDetails": {
+        "overallControlEffectiveness": "0",
+        "controlList": [
+            {
+                "control": "qwqw",
+                "type": "Type 1",
+                "frequency": "Frequency 1",
+                "owner": "Owner 1",
+                "effectiveness": "1",
+                "residualRisk": "1",
+                "id": 1
+            }
+        ]
+    },
+    "actionPlanDetails": {
+        "actionPlanList": [
+            {
+                "milestone": "qwq",
+                "startDate": "2026-02-04T22:00:00.000Z",
+                "dueDate": "2026-02-03T22:00:00.000Z",
+                "completionRate": "20%",
+                "raciList": [
+                    {
+                        "type": "Responsible",
+                        "owner": "Owner 2"
+                    }
+                ],
+                "file": null,
+                "id": 1
+            },
+            {
+                "milestone": "32323",
+                "startDate": "2026-02-09T22:00:00.000Z",
+                "dueDate": "2026-02-11T22:00:00.000Z",
+                "completionRate": "10%",
+                "raciList": [
+                    {
+                        "type": "Responsible",
+                        "owner": "Owner 1"
+                    }
+                ],
+                "file": null,
+                "id": 2
+            }
+        ]
+    },
+    "definitionDetails": {
+        "annualPerformancePlan": "App 1",
+        "outputIndicator": "sdsd",
+        "annualTarget": "sdsd",
+        "businessUnit": "HR",
+        "riskTitle": "sdsdsd",
+        "riskCategory": "Financial",
+        "owner": "Owner 2",
+        "riskStatement": "sdsd",
+        "rootCauses": "sdsdsdsd",
+        "consequences": "sdsdsdsd"
+    },
+    "assessmentDetails": {
+        "likelihood": "2",
+        "impact": "1"
+    }
+}

@@ -1,0 +1,29 @@
+<div class="myModal">
+    <!-- <div class="myhead">
+        <p>Heading goes here</p>
+    </div> -->
+  
+    <div class="modal-contain">
+      <form class="myform">
+        <div class="myfeedback" >
+            <div class="contain">
+                
+                <!-- Fontawesome class -->
+                 <div class="myfeedback-icon">
+                    <i [ngClass]="data.icon && data.icon !=='' ? data.icon : 'fa-light fa-circle-exclamation text-danger'"></i>
+                 </div>
+
+                <!-- Message -->
+                <div class="myfeedback-description">
+                    <p *ngIf="data.message !==''" [innerHTML]="data.message"></p>
+                </div>
+
+                <div class="btns">
+                    <button mat-stroked-button color="primary" type="button" (click)="closeModal()">No</button>
+                    <button mat-flat-button color="primary" type="button" (click)="confirm()">Yes</button>
+                </div>
+            </div>
+        </div>
+      </form>
+    </div>
+</div>

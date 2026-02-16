@@ -1,0 +1,45 @@
+<form class="myform"> 
+    <div class="row mt-15">
+        <div class="col-12 col-lg-12">
+
+            <!-- Audit Trail -->
+            <div class="htitle line mb-3 mt-7">
+                <div class="lft">
+                    <p class="text-primary"><b>Audit Log</b></p>
+                </div>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <p class="timeline-time">5 minutes ago</p>
+                    <p class="timeline-content"><b>Tia Muzondo (CFO)</b> Made a final approval.</p>
+                </div>
+            
+                <div class="timeline-item">
+                    <p class="timeline-time">25 minutes ago</p>
+                    <p class="timeline-content"><b>Nomsa Khumalo (BU Champion)</b> Resubmitted the risk for review.</p>
+                </div>
+            
+                <div class="timeline-item">
+                    <p class="timeline-time">1 hour ago</p>
+                    <p class="timeline-content"><b>Ofentse Teffo</b> Approved the risk with amendments. </p>
+                </div>
+            
+                <div class="timeline-item">
+                    <p class="timeline-time">2 hours ago</p>
+                    <p class="timeline-content"><b>Martin Moralo (BU Executive)</b> Approved the risk</p>
+                </div>
+            
+                <div class="timeline-item">
+                    <p class="timeline-time">3 hours ago</p>
+                    <p class="timeline-content"><b>Nomsa Khumalo (BU Champion)</b> Submitted the risk for review. </p>
+                </div>
+            </div>
+        </div>
+       
+    </div>
+
+    <div class="pagination-buttons">
+        <button mat-flat-button color="secondary" class="mybtn" type="button" (click)="goBack()">Back </button>
+        <button mat-flat-button color="primary" class="mybtn" type="button" (click)="goNext()" disabled="true">Next</button> 
+    </div>
+</form>
