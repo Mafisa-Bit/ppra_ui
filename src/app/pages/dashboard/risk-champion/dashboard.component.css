@@ -107,3 +107,32 @@ tr td:last-child{
 .stat-card .badge p{
     color: var(--text);
 }
+
+.dotted-parapraph{
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+.dotted-parapraph::before{
+    content: "";
+    width: 8px;
+    height: 15px;
+    background-color: #ccc;
+    margin-right: 10px;
+    border-radius: 4px;
+}
+.dotted-parapraph.color1::before{
+    background-color: #000;
+}
+.dotted-parapraph.color2::before{
+    background-color: #D4002A;
+}
+.dotted-parapraph.color3::before{
+    background-color: #FFC003;
+}
+.dotted-parapraph.color4::before{
+    background-color: #FFC003;
+}
+.dotted-parapraph.color5::before{
+    background-color: #008001;
+}
