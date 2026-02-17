@@ -18,6 +18,7 @@ import { modalService } from 'src/app/services/modal/modal.service';
 import { EmergingRiskService } from 'src/app/services/pages/risk-registers/emerging-risk.service';
 import { IncidentsService } from 'src/app/services/pages/risk-registers/incidents-registers.service';
 import { riskRegistersService } from 'src/app/services/pages/risk-registers/risk-registers.service';
+import { RatingsService } from 'src/app/services/ratings/ratings.service';
 import { userService } from 'src/app/services/user/user.service';
 
 @Component({
@@ -48,7 +49,8 @@ constructor(
     public userService: userService,
     private modal: modalService,
     public dateUtilsService: dateUtilsService,
-    private emergingRiskService: EmergingRiskService
+    private emergingRiskService: EmergingRiskService,
+    public ratingsService: RatingsService
   ) {}
 
 
