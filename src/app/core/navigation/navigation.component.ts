@@ -46,7 +46,7 @@ export class NavigationComponent {
 
   switchRole(role: string){
     this.userService.switchRole(role);
-    // this.router.navigate(['/dashboard']);
+    this.router.navigate(['/dashboard']);
   }
   
   logout(){
