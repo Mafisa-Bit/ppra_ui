@@ -52,3 +52,49 @@ tr td:last-child{
 .timeline-content {
     /* font-size: 14px; */
 }
+
+
+.action-plan-table table{
+    border-collapse: collapse;
+}
+.action-plan-table table tr th:first-child,
+.action-plan-table table tr td:first-child{
+    width: 100%;
+    border-right: 1px solid var(--border);
+    padding-left: 0px;
+}
+.action-plan-table td,
+.action-plan-table th{
+    padding: 12px 8px;
+    border-bottom: 1px solid var(--border);
+    text-align: start;
+    height: 40px;
+}
+.action-plan-table table p{
+    margin: 0px;
+}
+
+.stat-card{
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 40px;
+}
+.stat-card p{
+    margin: 0px;
+}
+.stat-card .badge{
+    background-color: #D4002A;
+    color: white;
+    display: inline-block;
+    padding: 5px 15px;
+    border-radius: 20px;
+    margin-top: 5px;
+    position: relative;
+    overflow: hidden;
+
+}
+.stat-card .badge p{
+    color: var(--text);
+}
