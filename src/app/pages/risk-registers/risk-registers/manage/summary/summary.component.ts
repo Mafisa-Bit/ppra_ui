@@ -66,6 +66,7 @@ export class SummaryComponent implements DoCheck {
 
   @Output() nextTab = new EventEmitter<void>();
   @Output() previousTab = new EventEmitter<void>();
+  @Output() goToTab = new EventEmitter<number>();
 
   constructor(
     private FormBuilder: FormBuilder,
@@ -156,6 +157,27 @@ export class SummaryComponent implements DoCheck {
 
   goBack(){
     this.previousTab.emit();
+  }
+
+  // Navigate to specific tabs using goToTab emitter
+  goToDefinitionTab() {
+    this.goToTab.emit(0);
+  }
+
+  goToAssessmentTab() {
+    this.goToTab.emit(1);
+  }
+
+  goToControlsTab() {
+    this.goToTab.emit(2);
+  }
+
+  goToActionPlansTab() {
+    this.goToTab.emit(3);
+  }
+
+  goToAuditTrailTab() {
+    this.goToTab.emit(5);
   }
 
   submitRisk() {

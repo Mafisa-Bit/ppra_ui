@@ -8,7 +8,7 @@
                     <p class="text-primary"><b>Linkage</b></p>
                 </div>
                 <div class="rgt">
-                    <a class="text-primary text-decoration-underline"><b>Edit</b></a>
+                    <a class="text-primary text-decoration-underline" (click)="goToDefinitionTab()" style="cursor: pointer;"><b>Edit</b></a>
                 </div>
             </div>
             <div class="detailed-table mb-20 mt-10">
@@ -71,7 +71,7 @@
                     <p class="text-primary"><b>Assessments</b></p>
                 </div>
                 <div class="rgt">
-                    <a class="text-primary text-decoration-underline"><b>Edit</b></a>
+                    <a class="text-primary text-decoration-underline" (click)="goToAssessmentTab()" style="cursor: pointer;"><b>Edit</b></a>
                 </div>
             </div>
             <div class="rating-card">
@@ -115,7 +115,7 @@
                     <p class="text-primary"><b>Controls</b></p>
                 </div>
                 <div class="rgt">
-                    <a class="text-primary text-decoration-underline"><b>Edit</b></a>
+                    <a class="text-primary text-decoration-underline" (click)="goToControlsTab()" style="cursor: pointer;"><b>Edit</b></a>
                 </div>
             </div>
             <table mat-table [dataSource]="controlListDataSource" class="mat-elevation-8" matSort>
@@ -169,7 +169,7 @@
                     <p class="text-primary"><b>Action Plans</b></p>
                 </div>
                 <div class="rgt">
-                    <a class="text-primary text-decoration-underline"><b>Edit</b></a>
+                    <a class="text-primary text-decoration-underline" (click)="goToActionPlansTab()" style="cursor: pointer;"><b>Edit</b></a>
                 </div>
             </div>
             <table mat-table [dataSource]="actionPlanListDataSource" class="mat-elevation-8" matSort>

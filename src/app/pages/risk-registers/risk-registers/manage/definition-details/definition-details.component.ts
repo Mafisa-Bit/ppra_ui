@@ -57,6 +57,7 @@ export class DefinitionDetailsComponent {
 
   @Output() nextTab = new EventEmitter<void>();
   @Output() previousTab = new EventEmitter<void>();
+  @Output() goToTab = new EventEmitter<number>();
 
   constructor(
     private FormBuilder: FormBuilder,

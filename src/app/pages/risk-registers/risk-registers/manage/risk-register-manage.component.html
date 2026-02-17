@@ -14,12 +14,12 @@
           </div>
 
         <mat-tab-group mat-stretch-tabs="false" mat-align-tabs="left" color="primary" [(selectedIndex)]="selectedTabIndex">
-            <mat-tab label="Definition"><app-definition-details (nextTab)="goToNextTab()" (previousTab)="goToPreviousTab()"/></mat-tab>
-            <mat-tab label="Assessment"><app-assessment-details (nextTab)="goToNextTab()" (previousTab)="goToPreviousTab()"/></mat-tab>
-            <mat-tab label="Controls"><app-control-details (nextTab)="goToNextTab()" (previousTab)="goToPreviousTab()"/></mat-tab>
-            <mat-tab label="Action Plans"><app-action-plan-details (nextTab)="goToNextTab()" (previousTab)="goToPreviousTab()"/></mat-tab>
-            <mat-tab label="Summary"><app-summary (nextTab)="goToNextTab()" (previousTab)="goToPreviousTab()"/></mat-tab>
-            <mat-tab label="Audit Trail"><app-audit-trail (nextTab)="goToNextTab()" (previousTab)="goToPreviousTab()"/></mat-tab>
+            <mat-tab label="Definition"><app-definition-details (nextTab)="goToNextTab()" (previousTab)="goToPreviousTab()" (goToTab)="goToTab($event)"/></mat-tab>
+            <mat-tab label="Assessment"><app-assessment-details (nextTab)="goToNextTab()" (previousTab)="goToPreviousTab()" (goToTab)="goToTab($event)"/></mat-tab>
+            <mat-tab label="Controls"><app-control-details (nextTab)="goToNextTab()" (previousTab)="goToPreviousTab()" (goToTab)="goToTab($event)"/></mat-tab>
+            <mat-tab label="Action Plans"><app-action-plan-details (nextTab)="goToNextTab()" (previousTab)="goToPreviousTab()" (goToTab)="goToTab($event)"/></mat-tab>
+            <mat-tab label="Summary"><app-summary (nextTab)="goToNextTab()" (previousTab)="goToPreviousTab()" (goToTab)="goToTab($event)"/></mat-tab>
+            <mat-tab label="Audit Trail"><app-audit-trail (nextTab)="goToNextTab()" (previousTab)="goToPreviousTab()" (goToTab)="goToTab($event)"/></mat-tab>
             <!-- <mat-tab label="Provisioning"><app-onboarding-details (nextTab)="goToNextTab()" (previousTab)="goToPreviousTab()"/></mat-tab> -->
         </mat-tab-group>
 

@@ -94,6 +94,12 @@ export class RiskRegisterManageComponent {
     }
   }
 
+  goToTab(index: number) {
+    if (index >= 0 && index <= 5) {
+      this.selectedTabIndex = index;
+    }
+  }
+
   getId():string{
     let id = this.route.snapshot.queryParams['id'];
     if (id === undefined || id === null) {
