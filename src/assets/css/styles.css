@@ -1723,6 +1723,7 @@ html body {
 .rating-card .contain .rgt .score .details{
   position: relative;
   z-index: 2;
+  width: 100%;
 }
 .rating-card .contain .rgt .score .details .num{
     margin-bottom: 2px;
@@ -1731,7 +1732,7 @@ html body {
 .rating-card .contain .rgt .score .details .description{
   font-size: 12px;
   font-weight: 500;
-  max-width: 60%;
+  max-width: 70%;
   text-align: center;
   margin: 0 auto;
 }
