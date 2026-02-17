@@ -89,7 +89,7 @@ export class RatingsService {
     } else if (residualRisk > 0.2 && residualRisk <= 0.5) {
       return 'Partially Effective'; // Medium risk
     } else if (residualRisk > 0.5 && residualRisk <= 1) {
-      return 'Poor / Ineffective'; // High risk
+      return 'Poor Ineffective'; // High risk
     } else {
       return 'Effective'; // Default for out-of-range values
     }

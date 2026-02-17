@@ -32,11 +32,11 @@
                 </ng-container>
                 <ng-container matColumnDef="effectiveness">
                     <th mat-header-cell *matHeaderCellDef mat-sort-header>Effectiveness</th>
-                    <td mat-cell *matCellDef="let r"> {{r.effectiveness}}% </td>
+                    <td mat-cell *matCellDef="let r"> {{r.effectiveness}}</td>
                 </ng-container>
                 <ng-container matColumnDef="residualRisk">
                     <th mat-header-cell *matHeaderCellDef mat-sort-header>Residual Risk</th>
-                    <td mat-cell *matCellDef="let r"> <div class="badge" [ngClass]="ratingsService.getResidualRiskColorClass(r.effectiveness)"><p>{{ratingsService.calculateResidualRisk(r.effectiveness)}}</p></div></td>
+                    <td mat-cell *matCellDef="let r"> <div class="badge" [ngClass]="ratingsService.getResidualRiskColorClass(r.effectiveness)"><p>{{ratingsService.calculateResidualRisk(r.effectiveness.replaceAll('%', ''))}}</p></div></td>
                 </ng-container>
 
                 <ng-container matColumnDef="actions">   
