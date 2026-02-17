@@ -20,6 +20,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatSelectModule } from '@angular/material/select';
 import { ReactiveFormsModule } from '@angular/forms';
 import { riskRegistersService } from 'src/app/services/pages/risk-registers/risk-registers.service';
+import { annualPerformancePlanService } from 'src/app/services/pages/annual-performance-plan/annual-performance-plan.service';
 @Component({
   selector: 'app-risk-champion-dashboard',
 standalone: true,
@@ -54,7 +55,8 @@ export class RiskChampionDashboardComponent {
     private dialog: MatDialog,
     public userService: userService,
     private modal: modalService,
-    public riskRegistersService: riskRegistersService
+    public riskRegistersService: riskRegistersService,
+    public annualPlanService: annualPerformancePlanService
   ) {}
 
 

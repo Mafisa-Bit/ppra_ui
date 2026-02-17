@@ -257,7 +257,8 @@
      
       <div class="row mb-7">
         <div class="col-12 col-md-6 mb-4">
-           <div class="htitle line mb-0 mt-4">
+          <div class="card mt-4">
+            <div class="htitle line mb-0">
             <div class="lft">
               <p class="text-primary"><b>Action Plans</b></p>
               <p class="text-color">
@@ -266,125 +267,126 @@
             </div>
             <div class="rgt">
             </div>
-          </div>
-          <div class="table-stroked action-plan-table">
-            <table>
-              <thead>
-                <tr>
-                  <th><b class="">Status</b></th>
-                  <th>Q1</th>
-                  <th>Q2</th>
-                  <th>Q3</th>
-                  <th>Q4</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>
-                    <p class="dotted-parapraph">Not started (0%)</p>
-                  </td>
-                  <td>4</td>
-                  <td>6</td>
-                  <td>7</td>
-                  <td>1</td>
-                </tr>
-                <tr>
-                  <td>
-                    <p class="dotted-parapraph">Just Started (1 to 25%)</p>
-                  </td>
-                  <td>7</td>
-                  <td>3</td>
-                  <td>7</td>
-                  <td>1</td>
-                </tr>
-                <tr>
-                  <td>
-                    <p class="dotted-parapraph">In Progress (26% to 75%)</p>
-                  </td>
-                  <td>4</td>
-                  <td>4</td>
-                  <td>7</td>
-                  <td>3</td>
-                </tr>
-                <tr>
-                  <td>
-                    <p class="dotted-parapraph">Almost complete (76% to 99%)</p>
-                  </td>
-                  <td>4</td>
-                  <td>6</td>
-                  <td>7</td>
-                  <td>1</td>
-                </tr>
-                <tr>
-                  <td>
-                    <p class="dotted-parapraph">Completed (100%)</p>
-                  </td>
-                  <td>2</td>
-                  <td>1</td>
-                  <td>8</td>
-                  <td>3</td>
-                </tr>
-            </table>
+            </div>
+            <div class="table-stroked action-plan-table">
+              <table>
+                <thead>
+                  <tr>
+                    <th><b class="">Status</b></th>
+                    <th>Q1</th>
+                    <th>Q2</th>
+                    <th>Q3</th>
+                    <th>Q4</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      <p class="dotted-parapraph">Not started (0%)</p>
+                    </td>
+                    <td>4</td>
+                    <td>6</td>
+                    <td>7</td>
+                    <td>1</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <p class="dotted-parapraph">Just Started (1 to 25%)</p>
+                    </td>
+                    <td>7</td>
+                    <td>3</td>
+                    <td>7</td>
+                    <td>1</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <p class="dotted-parapraph">In Progress (26% to 75%)</p>
+                    </td>
+                    <td>4</td>
+                    <td>4</td>
+                    <td>7</td>
+                    <td>3</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <p class="dotted-parapraph">Almost complete (76% to 99%)</p>
+                    </td>
+                    <td>4</td>
+                    <td>6</td>
+                    <td>7</td>
+                    <td>1</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <p class="dotted-parapraph">Completed (100%)</p>
+                    </td>
+                    <td>2</td>
+                    <td>1</td>
+                    <td>8</td>
+                    <td>3</td>
+                  </tr>
+              </table>
 
-          </div>
+            </div>
+            </div>
         </div>
         <div class="col-12 col-md-6 mb-4">
-          <div class="htitle line mb-0 mt-4">
-            <div class="lft">
-              <p class="text-primary"><b>Annual Performance Plan</b></p>
-              <p class="text-color">
-                Stats indicating the annual performance plan
+          <div class="card mt-4">
+            <div class="htitle line mb-0">
+              <div class="lft">
+                <p class="text-primary"><b>Annual Performance Plan</b></p>
+                <p class="text-color">
+                  Stats indicating the annual performance plan
+                </p>
+              </div>
+            </div>
+            <div class="stat-card">
+              <p>
+                Total Plans
               </p>
+              <div class="badge">
+                <p>{{annualPlanService.annualPerformancePlanList.length}}</p>
+              </div>
             </div>
-          </div>
-
-         
-          <div class="stat-card">
-            <p>
-              Total Plans
-            </p>
-            <div class="badge">
-              <p>20</p>
+            <div class="stat-card">
+              <p>
+                Plans Achieved
+              </p>
+              <div class="badge badge-green">
+                <p>0</p>
+              </div>
             </div>
-          </div>
-          <div class="stat-card">
-            <p>
-              Plans Achieved
-            </p>
-            <div class="badge badge-green">
-              <p>20</p>
+            <div class="stat-card">
+              <p>
+                Plans Not Achieved
+              </p>
+              <div class="badge badge-danger">
+                <p>0</p>
+              </div>
             </div>
-          </div>
-          <div class="stat-card">
-            <p>
-              Plans Not Achieved
-            </p>
-            <div class="badge badge-danger">
-              <p>20</p>
+            <div class="stat-card">
+              <p>
+                Plans at low risks appetite
+              </p>
+              <div class="badge badge-green">
+                <p>0</p>
+              </div>
             </div>
-          </div>
-          <div class="stat-card">
-            <p>
-              Plans at low risks appetite
-            </p>
-            <div class="badge badge-green">
-              <p>20</p>
+            <div class="stat-card">
+              <p>
+                Plans at medium risks appetite
+              </p>
+              <div class="badge badge-amber">
+                <p>0</p>
+              </div>
             </div>
-          </div>
-           <div class="stat-card">
-            <p>
-              Plans at medium risks appetite
-            </p>
-            <div class="badge badge-amber">
-              <p>20</p>
-            </div>
-          </div>
-          <div class="stat-card">
-            <p>
-              Plans at high risks appetite
-            </p>
-            <div class="badge badge-danger">
-              <p>20</p>
+            <div class="stat-card">
+              <p>
+                Plans at high risks appetite
+              </p>
+              <div class="badge badge-danger">
+                <p>0</p>
+              </div>
             </div>
           </div>
 
