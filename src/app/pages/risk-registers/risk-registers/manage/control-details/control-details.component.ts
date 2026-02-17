@@ -129,6 +129,18 @@ export class ControlDetailsComponent {
     });
   }
 
+
+  getOverallEffectiveness(): string {
+    if(this.controlList.length === 0){
+      return '0%';
+    }
+    const totalEffectiveness = this.controlList.reduce((total: number, control: any) => {
+      const effectivenessNum = parseFloat(control.effectiveness.toString().replace('%', ''));
+      return total + (isNaN(effectivenessNum) ? 0 : effectivenessNum);
+    }, 0);
+    const averageEffectiveness = totalEffectiveness / this.controlList.length;
+    return averageEffectiveness.toFixed(2) + '%';
+  }
   goBack(){
    this.previousTab.emit();
   }

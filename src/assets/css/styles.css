@@ -1483,10 +1483,18 @@ html body {
 }
 
 .mat-mdc-table .badge{
- 
+  display: inline-flex;
+  padding: 4px 9px;
+  border-radius: 4px;
+  min-width: 50px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
 }
 .mat-mdc-table .badge p{
-
+  margin: 0px;
+  position: relative;
+  z-index: 2;
 }
 /* No Data Styling */
 .no-data-container {
