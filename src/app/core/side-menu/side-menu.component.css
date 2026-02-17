@@ -18,7 +18,7 @@
     margin-bottom: 25px;
     position: relative;
     z-index: 2;
-    height: 140px;
+    height: 160px;
     overflow: hidden;
 }
 
@@ -48,7 +48,7 @@
     height: 100%;
     width: 100%;
     object-fit: cover;
-    object-position: bottom;
+    object-position: top;
 }
 .side-menu .header .background .vector{
     position: absolute;
