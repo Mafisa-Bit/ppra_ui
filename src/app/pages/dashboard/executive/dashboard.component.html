@@ -20,36 +20,36 @@
       </div>
       <div class="row">
         <div class="col-6 col-md-3">
-          <button mat-flat-button type="button" class="kpi-card">
+          <a mat-flat-button type="button" class="kpi-card" routerLink="/risk-and-assurance/risk-registers">
             <div class="details">
               <p class="label">Risk Registers</p>
               <p class="number">{{getRiskRegisterList().length}}</p>
             </div>
-          </button>
+          </a>
         </div>
         <div class="col-6 col-md-3">
-          <button mat-flat-button type="button" class="kpi-card">
+          <a mat-flat-button type="button" class="kpi-card" routerLink="/risk-and-assurance/incidents">
             <div class="details">
-              <p class="label">Indicents</p>
-              <p class="number">0</p>
+              <p class="label">Incidents</p>
+              <p class="number">{{incidentService.incidentList.length}}</p>
             </div>
-          </button>
+          </a>
         </div>
         <div class="col-6 col-md-3">
-          <button mat-flat-button type="button" class="kpi-card">
+          <a mat-flat-button type="button" class="kpi-card" routerLink="/risk-and-assurance/emerging-risks">
             <div class="details">
               <p class="label">Emerging Risks</p>
-              <p class="number">0</p>
+              <p class="number">{{emergingRiskService.emergingRiskList.length}}</p>
             </div>
-          </button>
+          </a>
         </div>
         <div class="col-6 col-md-3">
-          <button mat-flat-button type="button" class="kpi-card">
+          <a mat-flat-button type="button" class="kpi-card" routerLink="/planning/annual-performance-plans">
             <div class="details">
               <p class="label">Annual Plans</p>
-              <p class="number">0</p>
+              <p class="number">{{annualPlanService.annualPerformancePlanList.length}}</p>
             </div>
-          </button>
+          </a>
         </div>
 
       </div>

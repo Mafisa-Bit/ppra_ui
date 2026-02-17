@@ -20,6 +20,9 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatSelectModule } from '@angular/material/select';
 import { ReactiveFormsModule } from '@angular/forms';
 import { riskRegistersService } from 'src/app/services/pages/risk-registers/risk-registers.service';
+import { IncidentsService } from 'src/app/services/pages/risk-registers/incidents-registers.service';
+import { EmergingRiskService } from 'src/app/services/pages/risk-registers/emerging-risk.service';
+import { annualPerformancePlanService } from 'src/app/services/pages/annual-performance-plan/annual-performance-plan.service';
 @Component({
   selector: 'app-executive-dashboard',
 standalone: true,
@@ -54,7 +57,10 @@ export class ExecutiveDashboardComponent {
     private dialog: MatDialog,
     public userService: userService,
     private modal: modalService,
-    public riskRegistersService: riskRegistersService
+    public riskRegistersService: riskRegistersService,
+    public incidentService: IncidentsService,
+    public emergingRiskService: EmergingRiskService,
+    public annualPlanService: annualPerformancePlanService
   ) {}
 
 
