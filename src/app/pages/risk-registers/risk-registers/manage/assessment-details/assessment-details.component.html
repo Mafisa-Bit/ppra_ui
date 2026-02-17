@@ -33,10 +33,10 @@
                         </mat-form-field>
                     </div>
                     <div class="rgt">
-                        <div class="score">
+                        <div class="score" [ngClass]="ratingsService.getRatingColorClass(ratingsService.getRatingTotalScore(form.get('likelihood')?.value, form.get('impact')?.value))">
                             <div class="details">
-                                <p class="num">{{getTotalScore()}}</p>
-                                <p class="description">Very High Risk</p>
+                                <p class="num">{{ ratingsService.getRatingTotalScore(form.get('likelihood')?.value, form.get('impact')?.value) }}</p>
+                                <p class="description">{{ratingsService.getRatingLabel(ratingsService.getRatingTotalScore(form.get('likelihood')?.value, form.get('impact')?.value))}}</p>
                             </div>
                         </div>
                     </div>

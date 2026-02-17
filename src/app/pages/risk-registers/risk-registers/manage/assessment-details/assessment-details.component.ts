@@ -20,6 +20,7 @@ import { MatSelectModule } from '@angular/material/select';
 import { Router } from '@angular/router';
 import { modalService } from 'src/app/services/modal/modal.service';
 import { riskRegistersService } from 'src/app/services/pages/risk-registers/risk-registers.service';
+import { RatingsService } from 'src/app/services/ratings/ratings.service';
 
 export const MY_FORMATS = {
   parse: {
@@ -62,6 +63,7 @@ export class AssessmentDetailsComponent {
     private modal: modalService,
     private router: Router,
     private location: Location,
+    public ratingsService: RatingsService,
     private riskRegistersService: riskRegistersService
   ) {}
 

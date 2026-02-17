@@ -74,30 +74,27 @@
                                 <div class="lft">
                                     <mat-form-field appearance="outline" hideRequiredMarker>
                                         <mat-label>Effectiveness</mat-label>
-                                        <mat-select placeholder="Select Option" formControlName="effectiveness">
-                                            <mat-option value="1">1 (Rare)</mat-option>
-                                            <mat-option value="2">2 (Unlikely)</mat-option>
-                                            <mat-option value="3">3 (Moderate)</mat-option>
-                                            <mat-option value="4">4 (Likely)</mat-option>
-                                            <mat-option value="5">5 (Common)</mat-option>
-                                        </mat-select>
+                                        <input type="text" 
+                                               matInput 
+                                               placeholder="Select or type percentage" 
+                                               formControlName="effectiveness"
+                                               [matAutocomplete]="autoEffectiveness">
+                                        <mat-autocomplete #autoEffectiveness="matAutocomplete">
+                                            <mat-option *ngFor="let option of filteredEffectivenessOptions | async" [value]="option">
+                                                {{option}}
+                                            </mat-option>
+                                        </mat-autocomplete>
                                     </mat-form-field>
                                     <mat-form-field appearance="outline" class="mb-0" hideRequiredMarker>
                                         <mat-label>Residual Risk</mat-label>
-                                        <mat-select placeholder="Select Option" formControlName="residualRisk">
-                                            <mat-option value="1">1 (Insignificant)</mat-option>
-                                            <mat-option value="2">2 (Minor)</mat-option>
-                                            <mat-option value="3">3 (Moderate)</mat-option>
-                                            <mat-option value="4">4 (Major)</mat-option>
-                                            <mat-option value="5">5 (Critical)</mat-option>
-                                        </mat-select>
+                                        <input type="text" matInput placeholder="Auto-calculated" formControlName="residualRisk" readonly>
                                     </mat-form-field>
                                 </div>
                                 <div class="rgt">
-                                    <div class="score">
+                                    <div class="score" [ngClass]="getResidualRiskColorClass()">
                                         <div class="details">
-                                            <p class="num">{{getTotalScore()}}</p>
-                                            <p class="description">Very High Risk</p>
+                                            <p class="num">{{getCalculatedResidualRisk()}}</p>
+                                            <p class="description">{{getResidualRiskLabel()}}</p>
                                         </div>
                                     </div>
                                 </div>
@@ -106,7 +103,7 @@
                         </div>
                     </div>
                 </div>
-
+                <hr class="mt-0 mb-3"/>
                 <div class="btns">
                     <button mat-flat-button color="primary" type="submit" (click)="saveChanges()">{{data.id === '' ? 'Add' : 'Update'}} Control</button>
                 </div>

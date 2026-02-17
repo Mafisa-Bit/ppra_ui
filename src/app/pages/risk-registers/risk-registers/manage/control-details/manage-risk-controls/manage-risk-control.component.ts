@@ -7,6 +7,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelect, MatSelectModule } from '@angular/material/select';
+import { MatAutocompleteModule } from '@angular/material/autocomplete';
 import { MomentDateAdapter } from '@angular/material-moment-adapter';
 import * as moment from 'moment';
 import {
@@ -16,6 +17,9 @@ import {
   MatNativeDateModule,
 } from '@angular/material/core';
 import { MatDatepickerModule } from '@angular/material/datepicker';
+import { RatingsService } from 'src/app/services/ratings/ratings.service';
+import { Observable } from 'rxjs';
+import { map, startWith } from 'rxjs/operators';
 
 export const MY_FORMATS = {
   parse: {
@@ -38,6 +42,7 @@ export const MY_FORMATS = {
     MatButtonModule, 
     MatFormFieldModule, 
     MatSelectModule,
+    MatAutocompleteModule,
     MatDialogModule, 
     ReactiveFormsModule,
     MatDatepickerModule,
@@ -58,14 +63,31 @@ export class ManageRiskControlComponent {
   constructor(
     public dialogRef: MatDialogRef<ManageRiskControlComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
-    private FormBuilder: FormBuilder
+    private FormBuilder: FormBuilder,
+    public ratingsService: RatingsService
   ) {}
 
   form: any;
+  effectivenessOptions: string[] = [];
+  filteredEffectivenessOptions!: Observable<string[]>;
   initFormGroup() {
+    // Generate effectiveness options from 1% to 100%
+    for (let i = 1; i <= 100; i++) {
+      this.effectivenessOptions.push(`${i}%`);
+    }
+
     let formData = null;
     if(this.data.id !== ''){
       formData = this.data;
+    }
+    
+    // Calculate initial residual risk if effectiveness exists
+    let initialResidualRisk = '';
+    if (formData?.effectiveness) {
+      const effectivenessNum = parseFloat(formData.effectiveness.toString().replace('%', ''));
+      if (!isNaN(effectivenessNum)) {
+        initialResidualRisk = this.ratingsService.calculateResidualRisk(effectivenessNum).toFixed(2);
+      }
     }
     
     this.form = this.FormBuilder.group({
@@ -74,14 +96,66 @@ export class ManageRiskControlComponent {
       frequency: new FormControl(formData?.frequency || '', [Validators.required]),
       owner: new FormControl(formData?.owner || '', [Validators.required]),
       effectiveness: new FormControl(formData?.effectiveness || '', [Validators.required]),
-      residualRisk: new FormControl(formData?.residualRisk || '', [Validators.required]),
+      residualRisk: new FormControl(initialResidualRisk || formData?.residualRisk || '', [Validators.required]),
     });
+
+    // Setup autocomplete filtering
+    this.filteredEffectivenessOptions = this.form.get('effectiveness')!.valueChanges.pipe(
+      startWith(''),
+      map((value: string) => this._filterEffectiveness(value || ''))
+    );
+
+    // Update residualRisk when effectiveness changes
+    this.form.get('effectiveness')!.valueChanges.subscribe((value: string) => {
+      if (value) {
+        const effectivenessNum = parseFloat(value.toString().replace('%', ''));
+        if (!isNaN(effectivenessNum)) {
+          const residualRisk = this.ratingsService.calculateResidualRisk(effectivenessNum);
+          this.form.get('residualRisk')!.setValue(residualRisk.toFixed(2), { emitEvent: false });
+        }
+      }
+    });
+  }
+
+  private _filterEffectiveness(value: string): string[] {
+    const filterValue = value.toLowerCase().replace('%', '');
+    return this.effectivenessOptions.filter(option => 
+      option.toLowerCase().includes(filterValue)
+    );
   }
 
   getTotalScore(){
     const likelihood = this.form.get('effectiveness')?.value || 0;
     const impact = this.form.get('residualRisk')?.value || 0;
     return Number(likelihood) * Number(impact);
+  }
+
+  getEffectivenessValue(): number {
+    const effectivenessStr = this.form?.get('effectiveness')?.value;
+    if (!effectivenessStr) {
+      return 0;
+    }
+    // Remove % sign and convert to number
+    const numValue = parseFloat(effectivenessStr.toString().replace('%', ''));
+    return isNaN(numValue) ? 0 : numValue;
+  }
+
+  getCalculatedResidualRisk(): string {
+    const effectiveness = this.getEffectivenessValue();
+    const residualRisk = this.ratingsService.calculateResidualRisk(effectiveness);
+    return residualRisk.toFixed(2);
+  }
+
+  getResidualRiskColorClass(): string {
+    const effectiveness = this.getEffectivenessValue();
+    const residualRisk = this.ratingsService.calculateResidualRisk(effectiveness);
+    return this.ratingsService.getResidualRiskColorClass(residualRisk);
+  }
+
+  getResidualRiskLabel(): string {
+    const effectiveness = this.getEffectivenessValue();
+    const residualRisk = this.ratingsService.calculateResidualRisk(effectiveness);
+    return this.ratingsService.getResidualRiskLabel(residualRisk);
   }
 
   closeModal(): void {

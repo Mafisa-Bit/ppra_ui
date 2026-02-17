@@ -25,6 +25,7 @@ import { dateUtilsService } from 'src/app/services/dateUtils/dateUtils.service';
 import { fileUtilsService } from 'src/app/services/fileUtils/fileUtils.service';
 import { modalService } from 'src/app/services/modal/modal.service';
 import { riskRegistersService } from 'src/app/services/pages/risk-registers/risk-registers.service';
+import { RatingsService } from 'src/app/services/ratings/ratings.service';
 import { userService } from 'src/app/services/user/user.service';
 
 export const MY_FORMATS = {
@@ -71,6 +72,7 @@ export class SummaryComponent implements DoCheck {
     private modal: modalService,
     private router: Router,
     private location: Location,
+    public ratingsService: RatingsService,
     public userService: userService,
     public riskRegistersService: riskRegistersService,
     public fileUtilsService: fileUtilsService,

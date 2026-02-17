@@ -25,6 +25,7 @@ import { modalService } from 'src/app/services/modal/modal.service';
 import { riskRegistersService } from 'src/app/services/pages/risk-registers/risk-registers.service';
 import { ManageRiskControlComponent } from './manage-risk-controls/manage-risk-control.component';
 import { MatDialog } from '@angular/material/dialog';
+import { RatingsService } from 'src/app/services/ratings/ratings.service';
 
 export const MY_FORMATS = {
   parse: {
@@ -71,7 +72,8 @@ export class ControlDetailsComponent {
     private router: Router,
     private dialog: MatDialog,
     private location: Location,
-    private riskRegistersService: riskRegistersService
+    private riskRegistersService: riskRegistersService,
+    public ratingsService: RatingsService
   ) {}
 
   isDisabled: boolean = false;

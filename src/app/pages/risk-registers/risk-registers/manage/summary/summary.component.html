@@ -99,10 +99,10 @@
                         </mat-form-field>
                     </div>
                     <div class="rgt">
-                        <div class="score">
+                        <div class="score" [ngClass]="ratingsService.getRatingColorClass(ratingsService.getRatingTotalScore(data['assessmentDetails']?.['likelihood'], data['assessmentDetails']?.['impact']))">
                             <div class="details">
-                                <p class="num">{{getAssessmentTotalScore()}}</p>
-                                <p class="description">Very High Risk</p>
+                                <p class="num">{{ ratingsService.getRatingTotalScore(data['assessmentDetails']?.['likelihood'], data['assessmentDetails']?.['impact']) }}</p>
+                                <p class="description">{{ratingsService.getRatingLabel(ratingsService.getRatingTotalScore(data['assessmentDetails']?.['likelihood'], data['assessmentDetails']?.['impact']))}}</p>
                             </div>
                         </div>
                     </div>

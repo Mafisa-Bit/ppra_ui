@@ -104,18 +104,23 @@
   color: #fff !important;
 }
 
-
-
-/* Danger badge */
-.badge-danger::before {
-  background-color: var(--danger)!important;
+.badge-danger::before,
+.badge-green::before,
+.badge-amber::before {
+  content: "";
   position: absolute;
   top: 0px;
   left: 0px;
   height: 100%;
   width: 100%;
   opacity: 0.3;
-  content: "";
+  transition: 0.7s;
+}
+
+/* Danger badge */
+.badge-danger::before {
+  background-color: var(--danger)!important;
+  position: absolute;
 }
 .badge-danger p,
 .badge-danger span,
@@ -126,13 +131,6 @@
 /* Green badge */
 .badge-green::before {
   background-color: var(--green)!important;
-  position: absolute;
-  top: 0px;
-  left: 0px;
-  height: 100%;
-  width: 100%;
-  opacity: 0.3;
-  content: "";
 }
 .badge-green p,
 .badge-green span,
@@ -144,13 +142,6 @@
 /* Amber badge */
 .badge-amber::before {
   background-color: var(--amber)!important;
-  position: absolute;
-  top: 0px;
-  left: 0px;
-  height: 100%;
-  width: 100%;
-  opacity: 0.3;
-  content: "";
 }
 .badge-amber p,
 .badge-amber span,
@@ -370,7 +361,7 @@ input[type="number"] {
   -webkit-tap-highlight-color: rgba(255, 255, 255, 0) !important;
   -webkit-focus-ring-color: rgba(255, 255, 255, 0) !important;
   outline: none !important;
-  font-weight: 300;
+  font-weight: 400;
 }
 
 input:-webkit-autofill,
@@ -1491,31 +1482,10 @@ html body {
   background: var(--primary);
 }
 
-.mat-mdc-table .user-account{
-  display: flex;
-  align-items: center;
+.mat-mdc-table .badge{
+ 
 }
-.mat-mdc-table .user-account .user-icon{
-  width: 33px;
-  height: 33px;
-  overflow: hidden;
-  display: flex;
-  border-radius: 50px;
-  margin-right: 10px;
-  position: relative;
-  border: 3px solid var(--border);
-  margin-left: -3px;
-}
-.mat-mdc-table .user-account .user-icon img{
-  top: 0px;
-  left: 0px;
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-}
-.mat-mdc-table .user-account span{
+.mat-mdc-table .badge p{
 
 }
 /* No Data Styling */
@@ -1726,7 +1696,7 @@ html body {
 
 .rating-card .contain .rgt .score{
   height: 108px;
-  background: #eee;
+  background: #fff;
   width: 120px;
   display: flex;
   align-items: center;
@@ -1735,10 +1705,12 @@ html body {
   border-radius: 3px;
   overflow: hidden;
   position: relative;
+  transition: 0.2s;
 }
 .rating-card .contain .rgt .score .details p{
     margin: 0px;
     text-align: center;
+    transition: 0.2s;
 }
 .rating-card .contain .rgt .score .details{
   position: relative;
@@ -1751,6 +1723,9 @@ html body {
 .rating-card .contain .rgt .score .details .description{
   font-size: 12px;
   font-weight: 500;
+  max-width: 60%;
+  text-align: center;
+  margin: 0 auto;
 }
 @media (max-width: 1600px) {
 
