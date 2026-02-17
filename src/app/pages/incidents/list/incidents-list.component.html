@@ -92,8 +92,9 @@
               </ng-container>
 
               <ng-container matColumnDef="severity">
-                  <th mat-header-cell *matHeaderCellDef mat-sort-header>Severity</th>
-                  <td mat-cell *matCellDef="let r"> {{r['severity']}} </td>
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header>Severity</th>
+                    <td mat-cell *matCellDef="let r"> <div class="badge" [ngClass]="ratingsService.getSeverityColorClass(r.severity)"><p>{{r.severity}}</p></div>
+
               </ng-container>
               <ng-container matColumnDef="classification">
                   <th mat-header-cell *matHeaderCellDef mat-sort-header>Classification</th>

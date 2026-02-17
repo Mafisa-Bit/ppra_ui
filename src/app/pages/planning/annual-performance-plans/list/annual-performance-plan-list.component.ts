@@ -15,6 +15,7 @@ import { MatTooltipModule } from '@angular/material/tooltip';
 import { Router, RouterModule } from '@angular/router';
 import { modalService } from 'src/app/services/modal/modal.service';
 import { annualPerformancePlanService } from 'src/app/services/pages/annual-performance-plan/annual-performance-plan.service';
+import { RatingsService } from 'src/app/services/ratings/ratings.service';
 import { userService } from 'src/app/services/user/user.service';
 
 @Component({
@@ -44,7 +45,8 @@ constructor(
     private router: Router,
     public userService: userService,
     private modal: modalService,
-    private annualPerformancePlanService: annualPerformancePlanService
+    private annualPerformancePlanService: annualPerformancePlanService,
+    public ratingsService: RatingsService
   ) {}
 
 

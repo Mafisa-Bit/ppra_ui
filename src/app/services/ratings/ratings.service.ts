@@ -70,7 +70,7 @@ export class RatingsService {
     } else if (residualRisk > 0.5 && residualRisk <= 1) {
       return 'badge-danger'; // High risk
     } else {
-      return ''; // Default for out-of-range values
+      return 'badge-green'; // Default for out-of-range values
     }
   }
 
@@ -106,6 +106,24 @@ export class RatingsService {
     }, 0);
     const averageEffectiveness = totalEffectiveness / controlList.length;
     return averageEffectiveness.toFixed(2) + '%';
+  }
+
+  getSeverityColorClass(severity: string): string {
+    if (severity === 'Low') {
+      return 'badge-green'; // Low risk
+    } else if (severity === 'Medium') {
+      return 'badge-amber'; // Medium risk
+    } else if (severity === 'High') {
+      return 'badge-danger'; // High risk
+    } else if (severity === 'Very High') {
+      return 'badge-danger'; // Very High risk
+    }  else if (severity === 'Extreme') {
+      return 'badge-danger'; // Extreme risk
+    }  else if (severity === 'Critical') {
+      return 'badge-danger'; // Critical risk
+    }  else {
+      return 'badge-green'; // Default for out-of-range values
+    }
   }
 
 }
