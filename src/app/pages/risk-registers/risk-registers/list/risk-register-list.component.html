@@ -105,11 +105,12 @@
               </ng-container>
               <ng-container matColumnDef="riskInheritant">
                   <th mat-header-cell *matHeaderCellDef mat-sort-header>Inheritant</th>
-                  <td mat-cell *matCellDef="let r"> {{ getAssessmentTotalScore(r['assessmentDetails']['likelihood'], r['assessmentDetails']['impact']) }} </td>
+                    <td mat-cell *matCellDef="let r"> <div class="badge" [ngClass]="ratingsService.getRatingColorClass(ratingsService.getRatingTotalScore(r['assessmentDetails']['likelihood'], r['assessmentDetails']['impact']))"><p>{{ getAssessmentTotalScore(r['assessmentDetails']['likelihood'], r['assessmentDetails']['impact']) }}</p></div>
+                </td>
               </ng-container>
               <ng-container matColumnDef="riskResidual">
                   <th mat-header-cell *matHeaderCellDef mat-sort-header>Residual</th>
-                  <td mat-cell *matCellDef="let r">{{r['riskResidual'] || 'N/A'}} </td>
+                  <td mat-cell *matCellDef="let r">{{ratingsService.getOverallEffectiveness(r['controlDetails']['controlList'])}} </td>
               </ng-container>
               <ng-container matColumnDef="status">
                   <th mat-header-cell *matHeaderCellDef mat-sort-header>Status</th>

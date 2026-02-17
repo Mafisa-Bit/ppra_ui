@@ -96,6 +96,18 @@ export class RatingsService {
   }
 
 
+  getOverallEffectiveness(controlList: any[]): string {
+    if(controlList.length === 0){
+      return '0%';
+    }
+    const totalEffectiveness = controlList.reduce((total: number, control: any) => {
+      const effectivenessNum = parseFloat(control.effectiveness.toString().replace('%', ''));
+      return total + (isNaN(effectivenessNum) ? 0 : effectivenessNum);
+    }, 0);
+    const averageEffectiveness = totalEffectiveness / controlList.length;
+    return averageEffectiveness.toFixed(2) + '%';
+  }
+
 }
 
 
