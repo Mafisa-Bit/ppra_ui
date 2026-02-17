@@ -14,7 +14,10 @@
   --dark-gray: #838383;
   --text: #737373;
   --border: #d9d9d9;
-  --primary-gradient: linear-gradient(179.96deg, #377793 20.59%, #1F384C 99.97%)
+  --primary-gradient: linear-gradient(179.96deg, #377793 20.59%, #1F384C 99.97%);
+
+  --green: #008001;
+  --amber: #FFC003;
 }
 
 
@@ -100,6 +103,61 @@
 .text-white{
   color: #fff !important;
 }
+
+
+
+/* Danger badge */
+.badge-danger::before {
+  background-color: var(--danger)!important;
+  position: absolute;
+  top: 0px;
+  left: 0px;
+  height: 100%;
+  width: 100%;
+  opacity: 0.3;
+  content: "";
+}
+.badge-danger p,
+.badge-danger span,
+.badge-danger {
+  color: var(--danger)!important;
+}
+
+/* Green badge */
+.badge-green::before {
+  background-color: var(--green)!important;
+  position: absolute;
+  top: 0px;
+  left: 0px;
+  height: 100%;
+  width: 100%;
+  opacity: 0.3;
+  content: "";
+}
+.badge-green p,
+.badge-green span,
+.badge-green {
+  color: var(--green)!important;
+}
+
+
+/* Amber badge */
+.badge-amber::before {
+  background-color: var(--amber)!important;
+  position: absolute;
+  top: 0px;
+  left: 0px;
+  height: 100%;
+  width: 100%;
+  opacity: 0.3;
+  content: "";
+}
+.badge-amber p,
+.badge-amber span,
+.badge-amber {
+  color: #866500!important;
+}
+
 
 .mb-0 {
   margin-bottom: 0px !important;
@@ -1089,7 +1147,7 @@ html body {
   margin-bottom: 25px;
   position: relative;
   overflow: hidden;
-  z-index: 9;
+  z-index: 2;
 }
 .htitle .paginate{
   display: flex;
@@ -1664,6 +1722,8 @@ html body {
 
     
 }
+
+
 .rating-card .contain .rgt .score{
   height: 108px;
   background: #eee;
@@ -1673,13 +1733,16 @@ html body {
   justify-content: center;
   margin-left: 15px;
   border-radius: 3px;
+  overflow: hidden;
+  position: relative;
 }
 .rating-card .contain .rgt .score .details p{
     margin: 0px;
     text-align: center;
 }
 .rating-card .contain .rgt .score .details{
-
+  position: relative;
+  z-index: 2;
 }
 .rating-card .contain .rgt .score .details .num{
     margin-bottom: 2px;

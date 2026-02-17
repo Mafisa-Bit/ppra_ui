@@ -110,6 +110,7 @@ export class RiskRegisterManageComponent {
   setRiskData (){
     let formData = this.riskRegistersService.riskRegisterList.find((o: any) => o.id.toString() == this.getId().toString());
     if(formData !== undefined){
+      this.selectedTabIndex = 4; // Set to summary tab
       this.riskRegistersService.riskRegisterData = formData;
       return;
     }

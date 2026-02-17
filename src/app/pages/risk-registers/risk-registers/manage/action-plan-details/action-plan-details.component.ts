@@ -172,6 +172,7 @@ export class ActionPlanDetailsComponent {
   }
 
   ngOnInit(): void {
+    this.setControlData();
 
   }
 }

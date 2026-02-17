@@ -19,6 +19,7 @@ import { MatRadioModule } from '@angular/material/radio';
 import { MatSelectModule } from '@angular/material/select';
 import { Router } from '@angular/router';
 import { modalService } from 'src/app/services/modal/modal.service';
+import { annualPerformancePlanService } from 'src/app/services/pages/annual-performance-plan/annual-performance-plan.service';
 import { riskRegistersService } from 'src/app/services/pages/risk-registers/risk-registers.service';
 
 export const MY_FORMATS = {
@@ -62,10 +63,13 @@ export class DefinitionDetailsComponent {
     private modal: modalService,
     private router: Router,
     private location: Location,
-    private riskRegistersService: riskRegistersService
+    private riskRegistersService: riskRegistersService,
+    private annualPerformancePlanService: annualPerformancePlanService,
   ) {}
 
   isDisabled: boolean = false;
+
+  appList: any = [];
 
   form: any;
   initFormGroup() {
@@ -82,6 +86,18 @@ export class DefinitionDetailsComponent {
       rootCauses: new FormControl(definitionDetails?.rootCauses || '', [Validators.nullValidator]),
       consequences: new FormControl(definitionDetails?.consequences || '', [Validators.nullValidator]),
     });
+  }
+
+  handleAnnualPerformancePlanSelect(event: any){
+    let selectedApp = event.value;
+    let item = this.appList.find((a: any) => a.id.toString() === selectedApp.toString());
+    if(item){
+      this.form.get('outputIndicator').setValue(item.outputIndicator);
+      this.form.get('annualTarget').setValue(item.annualTarget);
+    } else {
+      this.form.get('annualTarget').setValue('');
+      this.form.get('outputIndicator').setValue('');
+    }
   }
 
 
@@ -104,5 +120,13 @@ export class DefinitionDetailsComponent {
 
   ngOnInit(): void {
     this.initFormGroup();
+    this.appList = this.annualPerformancePlanService.annualPerformancePlanList.map((o: any) => {
+      return {
+        id: o.id,
+        planId: o.planId,
+        outputIndicator: o.outputIndicator,
+        annualTarget: o.annualTarget
+      }
+    });
   }
 }

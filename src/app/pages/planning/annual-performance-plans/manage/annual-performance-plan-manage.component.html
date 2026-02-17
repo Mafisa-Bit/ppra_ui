@@ -24,13 +24,25 @@
                 <div class="col-12 col-lg-6" >
                     <mat-form-field appearance="outline" hideRequiredMarker>
                         <mat-label>Risk Appetite</mat-label>
-                        <input type="text" matInput placeholder="Ex. ABC" formControlName="riskAppetite" >
+                        <mat-select formControlName="riskAppetite" placeholder="Select option" >
+                            <mat-option [value]="'Low'">Low</mat-option>
+                            <mat-option [value]="'Medium'">Medium</mat-option>
+                            <mat-option [value]="'High'">High</mat-option>
+                            <mat-option [value]="'Very High'">Very High</mat-option>
+                            <mat-option [value]="'Extreme'">Extreme</mat-option>
+                        </mat-select> 
                     </mat-form-field>
                 </div>
                 <div class="col-12 col-lg-6" >
                     <mat-form-field appearance="outline" hideRequiredMarker>
                         <mat-label>Owner</mat-label>
-                        <input type="text" matInput placeholder="Ex. ABC" formControlName="owner" >
+                        <mat-select formControlName="owner" placeholder="Select option" >
+                            <mat-option [value]="'Owner 1'">Owner 1</mat-option>
+                            <mat-option [value]="'Owner 2'">Owner 2</mat-option>
+                            <mat-option [value]="'Owner 3'">Owner 3</mat-option>
+                            <mat-option [value]="'Owner 4'">Owner 4</mat-option>
+                            <mat-option [value]="'Owner 5'">Owner 5</mat-option>
+                        </mat-select> 
                     </mat-form-field>
                 </div>
             </div>

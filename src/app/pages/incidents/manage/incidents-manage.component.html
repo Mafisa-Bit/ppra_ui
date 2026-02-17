@@ -1,0 +1,95 @@
+    
+<div class="mycontainer">
+
+    <div class="mywrapper">
+       <form class="myform" [formGroup]="form" #containerElement> 
+            <div class="htitle line mb-15 mt-10">
+                <div class="lft">
+                    <p class="text-primary"><b>{{getId() === '' ? 'Create New' : 'Update'}}  Incident </b></p>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12 col-lg-6" >
+                    <mat-form-field appearance="outline" hideRequiredMarker>
+                        <mat-label>Date</mat-label>
+                        <input
+                            (keydown)="$event.preventDefault()"
+                            placeholder="Ex. DD/MM/YYYY"
+                            matInput
+                            [matDatepicker]="date"
+                            formControlName="date"
+                        />
+                        <!-- <mat-hint>MM/DD/YYYY</mat-hint> -->
+                        <mat-datepicker-toggle
+                        matIconSuffix
+                        [for]="date"
+                        ></mat-datepicker-toggle>
+                        <mat-datepicker #date></mat-datepicker>
+                    </mat-form-field>
+                </div>
+                <div class="col-12 col-lg-6" >
+                    <mat-form-field appearance="outline" hideRequiredMarker>
+                        <mat-label>Severity</mat-label>
+                        <mat-select formControlName="severity" placeholder="Select option" >
+                            <mat-option [value]="'Low'">Low</mat-option>
+                            <mat-option [value]="'Medium'">Medium</mat-option>
+                            <mat-option [value]="'High'">High</mat-option>
+                            <mat-option [value]="'Critical'">Critical</mat-option>
+                        </mat-select> 
+                    </mat-form-field>
+                </div>
+                <div class="col-12 col-lg-6" >
+                    <mat-form-field appearance="outline" hideRequiredMarker>
+                        <mat-label>Classification</mat-label>
+                        <mat-select formControlName="classification" placeholder="Select option" >
+                            <mat-option [value]="'Operational'">Operational</mat-option>
+                            <mat-option [value]="'Compliance'">Compliance</mat-option>
+                            <mat-option [value]="'ICT'">ICT</mat-option>
+                            <mat-option [value]="'Fraud/Corruption'">Fraud/Corruption</mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                </div>
+                <div class="col-12 col-lg-6" >
+                    <mat-form-field appearance="outline" hideRequiredMarker>
+                        <mat-label>Containment action</mat-label>
+                        <input type="text" matInput placeholder="Ex. ABC" formControlName="containmentAction" >
+                    </mat-form-field>
+                </div>
+                <div class="col-12 col-lg-12" >
+                    <mat-form-field appearance="outline" hideRequiredMarker>
+                        <mat-label>Link to Existing risk</mat-label>
+                        <mat-select formControlName="riskId" placeholder="Select option" >
+                            <mat-option *ngFor="let risk of riskList" [value]="risk.id">{{risk.riskId + ' - ' + risk.riskTitle}}</mat-option>
+                            <mat-option *ngIf="riskList.length === 0" [value]="''">No risks found</mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                </div>
+                <div class="col-12 col-lg-12" >
+                    <mat-form-field appearance="outline" hideRequiredMarker>
+                        <mat-label>Description</mat-label>
+                        <textarea matInput placeholder="Describe incident and containment actions..." formControlName="description" rows="6"></textarea>
+                    </mat-form-field>
+                </div>
+
+                <div class="col-12 col-lg-12">
+                    <div class="htitle line mb-3 mt-3">
+                        <div class="lft">
+                            <p class="text-primary"><b>Linked Risk</b></p>
+                        </div>
+                    </div>
+                    <p *ngIf="this.form.value.riskId !== ''">Click here to view the linked risk. <u class="text-primary" ><a class="text-primary" routerLink="/risk-and-assurance/risk-registers/manage" [queryParams]="{id: this.form.value.riskId}">{{getRiskIdById(this.form.value.riskId)}}</a></u></p>
+                    <p *ngIf="this.form.value.riskId === ''">You have not linked any risk.</p>
+                </div>
+                
+            </div>
+
+           
+            <br/>
+            <div class="pagination-buttons">
+                <button mat-flat-button color="secondary" class="mybtn" (click)="goBack()">Back </button>
+                <button mat-flat-button color="primary" class="mybtn" type="submit" (click)="saveForm()">{{getId() === '' ? 'Add Incident' : 'Update Incident'}}</button>
+            </div>
+        </form>
+
+    </div>
+</div>

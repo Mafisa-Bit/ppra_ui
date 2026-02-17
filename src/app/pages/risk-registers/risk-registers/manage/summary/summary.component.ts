@@ -185,11 +185,13 @@ export class SummaryComponent implements DoCheck {
       let updatedData = this.riskRegistersService.riskRegisterData;
       let dialogRef =  this.modal.openFeedbackModal('The risk has been successfully updated.', 'fa-light fa-circle-check text-primary');
       dialogRef.afterClosed().subscribe((r: any) => {
-        let index = this.riskRegistersService.riskRegisterList.findIndex((item: any) => item.id === updatedData.id);
-        if(index !== -1){
-          this.riskRegistersService.riskRegisterList[index] = updatedData;
-          console.log('Updated Risk Register List: ', this.riskRegistersService.riskRegisterList);
-        }
+        // Update existing item
+        this.riskRegistersService.riskRegisterList = this.riskRegistersService.riskRegisterList.map((o: any) => {
+          if(o.id.toString() == updatedData.id.toString()){
+            return { ...o, ...updatedData };
+          }
+          return o;
+        });
         this.router.navigate(['/risk-and-assurance/risk-registers']);
         this.riskRegistersService.clearData()
       });

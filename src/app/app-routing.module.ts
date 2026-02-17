@@ -8,6 +8,10 @@ import { RiskRegisterListComponent } from './pages/risk-registers/risk-registers
 import { RiskRegisterManageComponent } from './pages/risk-registers/risk-registers/manage/risk-register-manage.component';
 import { PageNotFoundComponent } from './pages/page-not-found/page-not-found.component';
 import { SelectRiskTypeComponent } from './pages/create-risk/select-risk-type/select-risk-type.component';
+import { IncidentsManageComponent } from './pages/incidents/manage/incidents-manage.component';
+import { IncidentsListComponent } from './pages/incidents/list/incidents-list.component';
+import { EmergingRiskListComponent } from './pages/emerging-risks/list/emerging-risk-list.component';
+import { EmergingRisksManageComponent } from './pages/emerging-risks/manage/emerging-risks-manage.component';
 
 const routes: Routes = [
   { path: 'auth', component: AuthComponent },
@@ -17,6 +21,10 @@ const routes: Routes = [
   { path: 'planning/annual-performance-plans/manage', component: AnnualPerformancePlanManageComponent },
   { path: 'risk-and-assurance/risk-registers', component: RiskRegisterListComponent },
   { path: 'risk-and-assurance/risk-registers/manage', component: RiskRegisterManageComponent },
+  { path: 'risk-and-assurance/incidents', component: IncidentsListComponent },
+  { path: 'risk-and-assurance/incidents/manage', component: IncidentsManageComponent },
+  { path: 'risk-and-assurance/emerging-risks', component: EmergingRiskListComponent },
+  { path: 'risk-and-assurance/emerging-risks/manage', component: EmergingRisksManageComponent },
   { path: 'create-risk/select-risk-type', component: SelectRiskTypeComponent },
   { path: '**', component: PageNotFoundComponent },
 ];

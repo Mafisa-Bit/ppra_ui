@@ -83,8 +83,6 @@ export class AnnualPerformancePlanManageComponent {
     correctiveAction: '',
     file: null
   }
-
-  debtors_data_response = 'loading';
  
   form!: FormGroup;
   initFormGroup() {
@@ -197,7 +195,9 @@ export class AnnualPerformancePlanManageComponent {
 
 
       let newData = this.form.getRawValue();
-      newData['id'] =  this.annualPerformancePlanService.annualPerformancePlanList.length + 1;
+      let newId = this.annualPerformancePlanService.annualPerformancePlanList.length + 1;
+      newData['id'] =  newId;
+      newData['planId'] = 'APP-' + newId;
       newData['dateCreated'] = this.dateUtilsService.getCurrentDate();
       this.annualPerformancePlanService.annualPerformancePlanList.push(newData);
       return;
@@ -206,7 +206,8 @@ export class AnnualPerformancePlanManageComponent {
     // Update existing item
     this.annualPerformancePlanService.annualPerformancePlanList = this.annualPerformancePlanService.annualPerformancePlanList.map((o: any) => {
       if(o.id.toString() == this.getId().toString()){
-        return this.form.getRawValue();
+        let updatedData = this.form.getRawValue();
+        return { ...o, ...updatedData };
       }
       return o;
     });

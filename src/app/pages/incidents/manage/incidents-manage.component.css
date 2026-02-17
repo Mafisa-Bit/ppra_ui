@@ -1,0 +1,7 @@
+.table-stroked table thead tr th:last-child,
+.table-stroked table thead tr td:last-child{
+    width: 100px;
+}
+.table-stroked table thead tr th:first-child{
+    width: 300px;
+}

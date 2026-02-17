@@ -1,0 +1,75 @@
+import { CommonModule } from '@angular/common';
+import { Component } from '@angular/core';
+import { ReactiveFormsModule } from '@angular/forms';
+import { MatButtonModule } from '@angular/material/button';
+import { MatDialogModule } from '@angular/material/dialog';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatIcon } from '@angular/material/icon';
+import { MatInputModule } from '@angular/material/input';
+import { MatMenuModule } from '@angular/material/menu';
+import { MatPaginatorModule } from '@angular/material/paginator';
+import { MatSelectModule } from '@angular/material/select';
+import { MatSortModule } from '@angular/material/sort';
+import { MatTableModule } from '@angular/material/table';
+import { MatTooltipModule } from '@angular/material/tooltip';
+import { Router, RouterModule } from '@angular/router';
+import { dateUtilsService } from 'src/app/services/dateUtils/dateUtils.service';
+import { modalService } from 'src/app/services/modal/modal.service';
+import { IncidentsService } from 'src/app/services/pages/risk-registers/incidents-registers.service';
+import { riskRegistersService } from 'src/app/services/pages/risk-registers/risk-registers.service';
+import { userService } from 'src/app/services/user/user.service';
+
+@Component({
+  selector: 'app-incidents-list',
+  standalone: true,
+  imports: [
+    RouterModule,
+    CommonModule,
+    MatButtonModule,
+    MatIcon,
+    MatTableModule,
+    MatPaginatorModule,
+    MatSortModule,
+    MatTooltipModule,
+    MatInputModule, 
+    MatFormFieldModule, 
+    MatSelectModule,
+    MatDialogModule, 
+    ReactiveFormsModule,
+    MatMenuModule
+],
+  templateUrl: './incidents-list.component.html',
+  styleUrl: './incidents-list.component.css'
+})
+export class IncidentsListComponent {
+constructor(
+    private router: Router,
+    public userService: userService,
+    private modal: modalService,
+    public dateUtilsService: dateUtilsService,
+    private incidentService: IncidentsService
+  ) {}
+
+
+  // Table columns
+  displayedColumns: string[] = [
+    'id',
+    'date', 
+    'severity', 
+    'classification',
+    'riskId',
+    'dateCreated',
+    'actions', 
+  ];
+  getIncidentList(){
+    return this.incidentService.incidentList;
+  }
+
+
+
+
+
+  applyFilter(){
+
+  }
+}
