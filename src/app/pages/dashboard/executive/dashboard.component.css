@@ -68,7 +68,7 @@ tr td:last-child{
     padding: 12px 8px;
     border-bottom: 1px solid var(--border);
     text-align: start;
-    height: 40px;
+    height: 42px;
 }
 .action-plan-table table p{
     margin: 0px;
@@ -79,7 +79,7 @@ tr td:last-child{
     display: flex;
     justify-content: space-between;
     align-items: center;
-    height: 40px;
+    height: 42px;
 }
 .stat-card p{
     margin: 0px;
@@ -89,7 +89,6 @@ tr td:last-child{
     display: inline-block;
     padding: 5px 15px;
     border-radius: 4px;
-    margin-top: 5px;
     position: relative;
     overflow: hidden;
 
