@@ -24,8 +24,11 @@ import { Router } from '@angular/router';
 import { dateUtilsService } from 'src/app/services/dateUtils/dateUtils.service';
 import { fileUtilsService } from 'src/app/services/fileUtils/fileUtils.service';
 import { modalService } from 'src/app/services/modal/modal.service';
+import { annualPerformancePlanService } from 'src/app/services/pages/annual-performance-plan/annual-performance-plan.service';
 import { riskRegistersService } from 'src/app/services/pages/risk-registers/risk-registers.service';
+import { StrategicPlanService } from 'src/app/services/pages/strategic-plan/strategic-plan.service';
 import { RatingsService } from 'src/app/services/ratings/ratings.service';
+import { FinancialYearsService } from 'src/app/services/store-service/finacial-years/financial-years.service';
 import { userService } from 'src/app/services/user/user.service';
 
 export const MY_FORMATS = {
@@ -77,7 +80,10 @@ export class SummaryComponent implements DoCheck {
     public userService: userService,
     public riskRegistersService: riskRegistersService,
     public fileUtilsService: fileUtilsService,
-    public dateUtilsService: dateUtilsService
+    public dateUtilsService: dateUtilsService,
+    private strategicPlanService: StrategicPlanService,
+    private annualPerformancePlanService: annualPerformancePlanService,
+    private financialYearsService: FinancialYearsService
   ) {}
 
   data: any = null;
@@ -180,6 +186,19 @@ export class SummaryComponent implements DoCheck {
     this.goToTab.emit(5);
   }
 
+  getFinancialYearData(id: number){
+    let strategicPlanData = this.strategicPlanService.getStrategicPlanDataById(id);
+    let yearData = this.financialYearsService.getFinancialYearDataById(strategicPlanData.financialYear);
+    return yearData?.name || '';
+  }
+
+
+  getAnnualPerformancePlanByStrategicPlanId(strategicPlanId: number){
+    let item = this.annualPerformancePlanService.annualPerformancePlanList.find((o: any) => o.strategicPlanId === strategicPlanId);
+    return item;
+  }
+
+
   submitRisk() {
     console.log('Risk Register Data: ', this.riskRegistersService.riskRegisterData);
 
@@ -220,6 +239,7 @@ export class SummaryComponent implements DoCheck {
         this.riskRegistersService.clearData()
       });
   }
+
 
   
 

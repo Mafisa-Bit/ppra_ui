@@ -14,6 +14,7 @@ import { MatTableModule } from '@angular/material/table';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { Router, RouterModule } from '@angular/router';
 import { modalService } from 'src/app/services/modal/modal.service';
+import { annualPerformancePlanService } from 'src/app/services/pages/annual-performance-plan/annual-performance-plan.service';
 import { riskRegistersService } from 'src/app/services/pages/risk-registers/risk-registers.service';
 import { RatingsService } from 'src/app/services/ratings/ratings.service';
 import { userService } from 'src/app/services/user/user.service';
@@ -46,6 +47,7 @@ constructor(
     public userService: userService,
     private modal: modalService,
     private riskRegisterService: riskRegistersService,
+    private annualPerformancePlanService: annualPerformancePlanService,
     public ratingsService: RatingsService
   ) {}
 
@@ -70,6 +72,10 @@ constructor(
 
   getAssessmentTotalScore(likelihoodValue: number, impactValue: number): number {
     return Number(likelihoodValue) * Number(impactValue);
+  }
+  getAnnualPerformancePlanByStrategicPlanId(strategicPlanId: number){
+    let item = this.annualPerformancePlanService.annualPerformancePlanList.find((o: any) => o.strategicPlanId === strategicPlanId);
+    return item;
   }
 
 

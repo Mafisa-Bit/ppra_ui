@@ -309,7 +309,6 @@ export class AnnualPerformancePlanManageComponent {
       let newId = this.annualPerformancePlanService.annualPerformancePlanList.length + 1;
       newData['id'] =  newId;
       newData['planId'] = 'APP-' + newId;
-      newData['strategicOutcomeList'] = this.strategicOutcomeList;
       newData['dateCreated'] = this.dateUtilsService.getCurrentDate();
 
       console.log('Payload: ', newData);
@@ -321,7 +320,6 @@ export class AnnualPerformancePlanManageComponent {
     this.annualPerformancePlanService.annualPerformancePlanList = this.annualPerformancePlanService.annualPerformancePlanList.map((o: any) => {
       if(o.id.toString() == this.getId().toString()){
         let updatedData = this.form.getRawValue();
-        updatedData['strategicOutcomeList'] = this.strategicOutcomeList;
         return { ...o, ...updatedData };
       }
       return o;

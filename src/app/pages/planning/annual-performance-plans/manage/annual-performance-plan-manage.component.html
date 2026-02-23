@@ -70,7 +70,7 @@
                     <mat-expansion-panel-header>
                         <mat-panel-title>{{i + 1}}. 
                             <span class="name">
-                                {{ this.form.getRawValue()['strategicOutcomeList'][i]['programme'] || "Strategic Goals / Outcomes Details" }}
+                                {{ programmesService.getProgrammeDataById(this.form.getRawValue()['strategicOutcomeList'][i]['programme'])?.description || "Strategic Goals / Outcomes Details" }}
                             </span>
                             <mat-icon>arrow_drop_down</mat-icon>
                         </mat-panel-title>
@@ -249,6 +249,8 @@
                         
                         
                     </div>
+                    <br/>
+                    <br/>
                     <!-- <mat-action-row *ngIf="!isDisabled">
                         <button mat-stroked-button color="warn" type="button" (click)="deleteitem(i)">Delete <mat-icon>delete</mat-icon></button>
                     </mat-action-row> -->

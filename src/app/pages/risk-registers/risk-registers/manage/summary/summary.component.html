@@ -14,21 +14,14 @@
             <div class="detailed-table mb-20 mt-10">
               <table>
                 <tr>
+                  <th>Financial Year:</th>
+                  <td>{{ data['definitionDetails'] && data['definitionDetails']['strategicPlan'] !== '' ? getFinancialYearData(data['definitionDetails']['strategicPlan']) : 'Not provided' }}</td>
+                </tr>
+                <tr>
                   <th>Annual Performance Plan:</th>
-                  <td>{{ data['definitionDetails'] && data['definitionDetails']['annualPerformancePlan'] !== '' ? data['definitionDetails']['annualPerformancePlan'] : 'Not provided' }}</td>
+                  <td>{{ data['definitionDetails'] && data['definitionDetails']['annualPerformancePlan'] !== '' ? getAnnualPerformancePlanByStrategicPlanId(data['definitionDetails']['strategicPlan'])?.planId : 'Not provided' }}</td>
                 </tr>
-                <tr>
-                  <th>Output Indicator:</th>
-                  <td>{{ data['definitionDetails'] && data['definitionDetails']['outputIndicator'] !== '' ? data['definitionDetails']['outputIndicator'] : 'Not provided' }}</td>
-                </tr>
-                <tr>
-                  <th>Annual Target:</th>
-                  <td>{{ data['definitionDetails'] && data['definitionDetails']['annualTarget'] !== '' ? data['definitionDetails']['annualTarget'] : 'Not provided' }}</td>
-                </tr>
-                <tr>
-                  <th>Business Unit:</th>
-                  <td>{{ data['definitionDetails'] && data['definitionDetails']['businessUnit'] !== '' ? data['definitionDetails']['businessUnit'] : 'Not provided' }}</td>
-                </tr>
+               
               </table>
             </div>
 
@@ -54,6 +47,10 @@
                 <tr>
                   <th>Owner:</th>
                   <td>{{ data['definitionDetails'] && data['definitionDetails']['owner'] !== '' ? data['definitionDetails']['owner'] : 'Not provided' }}</td>
+                </tr>
+                 <tr>
+                  <th>Business Unit:</th>
+                  <td>{{ data['definitionDetails'] && data['definitionDetails']['businessUnit'] !== '' ? data['definitionDetails']['businessUnit'] : 'Not provided' }}</td>
                 </tr>
               </table>
             </div>
