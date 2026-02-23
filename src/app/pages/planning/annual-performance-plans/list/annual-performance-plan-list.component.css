@@ -2,3 +2,13 @@ tr th:last-child,
 tr td:last-child{
     width: 100px;
 }
+
+tr th:first-child,
+tr td:first-child{
+    width: 100px;
+}
+
+tr th:nth-child(4),
+tr td:nth-child(4){
+    width: 180px;
+}

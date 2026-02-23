@@ -15,7 +15,9 @@ import { MatTooltipModule } from '@angular/material/tooltip';
 import { Router, RouterModule } from '@angular/router';
 import { modalService } from 'src/app/services/modal/modal.service';
 import { annualPerformancePlanService } from 'src/app/services/pages/annual-performance-plan/annual-performance-plan.service';
+import { StrategicPlanService } from 'src/app/services/pages/strategic-plan/strategic-plan.service';
 import { RatingsService } from 'src/app/services/ratings/ratings.service';
+import { FinancialYearsService } from 'src/app/services/store-service/finacial-years/financial-years.service';
 import { userService } from 'src/app/services/user/user.service';
 
 @Component({
@@ -46,17 +48,17 @@ constructor(
     public userService: userService,
     private modal: modalService,
     private annualPerformancePlanService: annualPerformancePlanService,
-    public ratingsService: RatingsService
+    public ratingsService: RatingsService,
+    public financialYearsService: FinancialYearsService,
+    public strategicPlanService: StrategicPlanService
   ) {}
 
 
   // Table columns
   displayedColumns: string[] = [
     'id',
-    'outputIndicator', 
-    'annualTarget', 
-    'riskAppetite',
-    'owner',
+    'financialYear', 
+    'strategicPlan',
     'dateCreated',
     'actions', 
   ];
@@ -65,6 +67,12 @@ constructor(
     return this.annualPerformancePlanService.annualPerformancePlanList;
   }
 
+  getFinancialYearData(id: number){
+
+    let strategicPlanData = this.strategicPlanService.getStrategicPlanDataById(id);
+    let yearData = this.financialYearsService.getFinancialYearDataById(strategicPlanData.financialYear);
+    return yearData?.name || '';
+  }
 
   applyFilter(){
 

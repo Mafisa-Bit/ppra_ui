@@ -12,11 +12,15 @@ import { IncidentsManageComponent } from './pages/incidents/manage/incidents-man
 import { IncidentsListComponent } from './pages/incidents/list/incidents-list.component';
 import { EmergingRiskListComponent } from './pages/emerging-risks/list/emerging-risk-list.component';
 import { EmergingRisksManageComponent } from './pages/emerging-risks/manage/emerging-risks-manage.component';
+import { StrategicPlanListComponent } from './pages/planning/strategic-plans/list/strategic-plan-list.component';
+import { StrategicPlanManageComponent } from './pages/planning/strategic-plans/manage/strategic-plan-manage.component';
 
 const routes: Routes = [
   { path: 'auth', component: AuthComponent },
   { path: 'dashboard', component: DashboardContainerComponent },
   { path: '', component: DashboardContainerComponent },
+  { path: 'planning/strategic-plans', component: StrategicPlanListComponent },
+  { path: 'planning/strategic-plans/manage', component: StrategicPlanManageComponent },
   { path: 'planning/annual-performance-plans', component: AnnualPerformancePlanListComponent },
   { path: 'planning/annual-performance-plans/manage', component: AnnualPerformancePlanManageComponent },
   { path: 'risk-and-assurance/risk-registers', component: RiskRegisterListComponent },

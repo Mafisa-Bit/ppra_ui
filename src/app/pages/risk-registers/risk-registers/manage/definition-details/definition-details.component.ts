@@ -17,11 +17,13 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatRadioModule } from '@angular/material/radio';
 import { MatSelectModule } from '@angular/material/select';
-import { Router } from '@angular/router';
+import { MatTooltipModule } from '@angular/material/tooltip';
+import { Router, RouterModule } from '@angular/router';
 import { modalService } from 'src/app/services/modal/modal.service';
 import { annualPerformancePlanService } from 'src/app/services/pages/annual-performance-plan/annual-performance-plan.service';
 import { riskRegistersService } from 'src/app/services/pages/risk-registers/risk-registers.service';
-
+import { StrategicPlanService } from 'src/app/services/pages/strategic-plan/strategic-plan.service';
+import { FinancialYearsService } from 'src/app/services/store-service/finacial-years/financial-years.service';
 export const MY_FORMATS = {
   parse: {
     dateInput: 'YYYY-MM-DD',
@@ -38,6 +40,7 @@ export const MY_FORMATS = {
   selector: 'app-definition-details',
   standalone: true,
   imports: [
+    RouterModule,
     CommonModule,
     ReactiveFormsModule,
     MatIconModule,
@@ -48,7 +51,8 @@ export const MY_FORMATS = {
     MatDatepickerModule,
     MatNativeDateModule,
     MatButtonModule,
-    MatCheckboxModule
+    MatCheckboxModule,
+    MatTooltipModule
   ],
   templateUrl: './definition-details.component.html',
   styleUrl: './definition-details.component.css'
@@ -65,7 +69,9 @@ export class DefinitionDetailsComponent {
     private router: Router,
     private location: Location,
     private riskRegistersService: riskRegistersService,
-    private annualPerformancePlanService: annualPerformancePlanService,
+    public annualPerformancePlanService: annualPerformancePlanService,
+    public strategicPlanService: StrategicPlanService,
+    public financialYearsService: FinancialYearsService
   ) {}
 
   isDisabled: boolean = false;
@@ -76,9 +82,8 @@ export class DefinitionDetailsComponent {
   initFormGroup() {
     let definitionDetails = this.riskRegistersService.riskRegisterData['definitionDetails'];
     this.form = this.FormBuilder.group({
+      strategicPlan: new FormControl(definitionDetails?.strategicPlan || '', [Validators.nullValidator]),
       annualPerformancePlan: new FormControl(definitionDetails?.annualPerformancePlan || '', [Validators.nullValidator]),
-      outputIndicator: new FormControl(definitionDetails?.outputIndicator || '', [Validators.nullValidator]),
-      annualTarget: new FormControl(definitionDetails?.annualTarget || '', [Validators.nullValidator]),
       businessUnit: new FormControl(definitionDetails?.businessUnit || '', [Validators.nullValidator]),
       riskTitle: new FormControl(definitionDetails?.riskTitle || '', [Validators.nullValidator]),
       riskCategory: new FormControl(definitionDetails?.riskCategory || '', [Validators.nullValidator]),
@@ -89,18 +94,26 @@ export class DefinitionDetailsComponent {
     });
   }
 
-  handleAnnualPerformancePlanSelect(event: any){
-    let selectedApp = event.value;
-    let item = this.appList.find((a: any) => a.id.toString() === selectedApp.toString());
+  handleStrategicPlanSelect(value: any){
+    let selectedApp = value;
+    let item = this.getAnnualPerformancePlanByStrategicPlanId(selectedApp);
     if(item){
-      this.form.get('outputIndicator').setValue(item.outputIndicator);
-      this.form.get('annualTarget').setValue(item.annualTarget);
+      this.form.get('annualPerformancePlan').setValue(item.id);
     } else {
-      this.form.get('annualTarget').setValue('');
-      this.form.get('outputIndicator').setValue('');
+      let dialogRef = this.modal.openFeedbackModal('No annual performance plan found for the selected strategic plan', 'fa-light fa-circle-exclamation text-primary');
+      dialogRef.afterClosed().subscribe((r: any) => {
+        this.form.get('annualPerformancePlan').setValue('');
+      });
     }
   }
 
+  getAnnualPerformancePlanByStrategicPlanId(strategicPlanId: number){
+    let item = this.annualPerformancePlanService.annualPerformancePlanList.find((o: any) => o.strategicPlanId === strategicPlanId);
+    return item;
+  }
+  getAnnualPerformancePlanListByStrategicPlanId(strategicPlanId: number){
+    return this.annualPerformancePlanService.annualPerformancePlanList.filter((o: any) => o.strategicPlanId === strategicPlanId);
+  }
 
   goBack(){
     this.location.back();

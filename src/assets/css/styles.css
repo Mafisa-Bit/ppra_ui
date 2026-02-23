@@ -739,6 +739,9 @@ hr {
 .cdk-overlay-pane {
   max-width: unset !important;
 }
+.mdc-data-table__row:last-child .mat-mdc-cell {
+    border-bottom: 1px solid var(--border)!important;
+}
 
 .myModal .myhead {
   background-color: var(--primary);
@@ -752,6 +755,8 @@ hr {
 .myModal .myhead .lft{
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  width: 100%;
 }
 .myModal .modal-contain,
 .myModal .myhead,
@@ -1066,7 +1071,9 @@ html body {
   .mat-mdc-option.mdc-list-item--selected:not(.mdc-list-item--disabled)
   .mdc-list-item__primary-text {
 }
-
+.myform .form-field-hint{
+    margin-top: -7px !important;
+}
 .mywrapper {
   width: 100%;
   margin: 0 auto;
@@ -1520,7 +1527,7 @@ html body {
 .mat-mdc-table .no-data-text {
   font-weight: 600;
   color: var(--primary);
-  margin: 0 0 8px 0;
+  margin: 0 0 2px 0;
 }
 
 .mat-mdc-table .no-data-subtext {

@@ -86,24 +86,20 @@
                 <td mat-cell *matCellDef="let r"> {{r.planId}} </td>
             </ng-container>
 
-            <ng-container matColumnDef="outputIndicator">
-                <th mat-header-cell *matHeaderCellDef mat-sort-header>Output Indicator</th>
-                <td mat-cell *matCellDef="let r"> {{r.outputIndicator}} </td>
+            <ng-container matColumnDef="financialYear">
+                <th mat-header-cell *matHeaderCellDef mat-sort-header>Financial Year</th>
+                <td mat-cell *matCellDef="let r"> {{getFinancialYearData(r.strategicPlanId)}} </td>
+            </ng-container>
+            <ng-container matColumnDef="strategicPlan">
+                <th mat-header-cell *matHeaderCellDef mat-sort-header>Strategic Plan</th>
+                <td mat-cell *matCellDef="let r"> 
+                    <a routerLink="/planning/strategic-plans/manage" [queryParams]="{id: r['strategicPlanId']}" class="text-primary">
+                        View Linked Strategic Plan
+                    </a>
+                </td>
             </ng-container>
 
-            <ng-container matColumnDef="annualTarget">
-                <th mat-header-cell *matHeaderCellDef mat-sort-header>Annual Target</th>
-                <td mat-cell *matCellDef="let r"> {{r.annualTarget}} </td>
-            </ng-container>
-            <ng-container matColumnDef="riskAppetite">
-                <th mat-header-cell *matHeaderCellDef mat-sort-header>Risk Appetite</th>
-                <td mat-cell *matCellDef="let r"> <div class="badge" [ngClass]="ratingsService.getSeverityColorClass(r.riskAppetite)"><p>{{r.riskAppetite}}</p></div>
-            </ng-container>
-            <ng-container matColumnDef="owner">
-                <th mat-header-cell *matHeaderCellDef mat-sort-header>Owner</th>
-                <td mat-cell *matCellDef="let r"> {{r.owner}} </td>
-            </ng-container>
-            <ng-container matColumnDef="dateCreated">
+             <ng-container matColumnDef="dateCreated">
                 <th mat-header-cell *matHeaderCellDef mat-sort-header>Date Created</th>
                 <td mat-cell *matCellDef="let r"> {{r.dateCreated}} </td>
             </ng-container>

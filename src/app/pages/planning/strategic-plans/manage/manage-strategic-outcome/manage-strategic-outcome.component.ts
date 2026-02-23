@@ -1,23 +1,23 @@
 import { CommonModule } from '@angular/common';
 import { Component, Inject } from '@angular/core';
 import { FormBuilder, FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
-import * as moment from 'moment';
 import { MatButtonModule } from '@angular/material/button';
 import { MAT_DIALOG_DATA, MatDialog, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
-import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelect, MatSelectModule } from '@angular/material/select';
+import { MatAutocompleteModule } from '@angular/material/autocomplete';
 import { MomentDateAdapter } from '@angular/material-moment-adapter';
+import * as moment from 'moment';
 import {
   DateAdapter,
   MAT_DATE_FORMATS,
   MAT_DATE_LOCALE,
   MatNativeDateModule,
 } from '@angular/material/core';
-
-
+import { MatDatepickerModule } from '@angular/material/datepicker';
+import { ProgrammesService } from 'src/app/services/store-service/programmes/programmes.service';
 export const MY_FORMATS = {
   parse: {
     dateInput: 'YYYY-MM-DD',
@@ -30,9 +30,8 @@ export const MY_FORMATS = {
   },
 };
 
-
 @Component({
-  selector: 'app-add-calender-event',
+  selector: 'app-manage-strategic-outcome',
   standalone: true,
   imports: [CommonModule, 
     MatIconModule, 
@@ -40,11 +39,14 @@ export const MY_FORMATS = {
     MatButtonModule, 
     MatFormFieldModule, 
     MatSelectModule,
+    MatAutocompleteModule,
     MatDialogModule, 
+    ReactiveFormsModule,
     MatDatepickerModule,
-    ReactiveFormsModule],
-  templateUrl: './add-calender-event.component.html',
-  styleUrl: './add-calender-event.component.css',
+    MatNativeDateModule
+  ],
+  templateUrl: './manage-strategic-outcome.component.html',
+  styleUrl: './manage-strategic-outcome.component.css',
   providers: [
     {
       provide: DateAdapter,
@@ -52,29 +54,29 @@ export const MY_FORMATS = {
       deps: [MAT_DATE_LOCALE],
     },
     { provide: MAT_DATE_FORMATS, useValue: MY_FORMATS },
-
   ],
 })
-export class AddCalenderEventComponent {
+export class ManageStrategicOutcomeComponent {
   constructor(
-    public dialogRef: MatDialogRef<AddCalenderEventComponent>,
+    public dialogRef: MatDialogRef<ManageStrategicOutcomeComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
-    private FormBuilder: FormBuilder
+    private FormBuilder: FormBuilder,
+    public programmesService: ProgrammesService
   ) {}
 
+
   form: any;
-  eventTypes = [
-    { label: 'Event', value: 'event' },
-    { label: 'Birthday', value: 'birthday' },
-  ];
-
-
   initFormGroup() {
+
+    let formData = null;
+    if(this.data.id !== ''){
+      formData = this.data;
+    }
+
     this.form = this.FormBuilder.group({
-      title: new FormControl(this.data?.title || '', [Validators.required]),
-      type: new FormControl(this.data?.type || '', [Validators.required]),
-      date: new FormControl(this.data?.date || '', [Validators.required]),
-      time: new FormControl(this.data?.time || '', []),
+      strategicOutcome: new FormControl(formData?.strategicOutcome || '', [Validators.required]),
+      goalStatement: new FormControl(formData?.goalStatement || '', [Validators.required]),
+      programme: new FormControl(formData?.programme || '', [Validators.required]),
     });
   }
 
@@ -84,18 +86,12 @@ export class AddCalenderEventComponent {
 
   saveChanges(){
     if(this.form.valid){
-      this.dialogRef.close({ isConfirmed: true,  form: this.form});
+      this.dialogRef.close({ isConfirmed: true,  formData: this.form.getRawValue() });
     }
   }
 
   ngOnInit() {
-    this.initFormGroup();
-    // Format date to YYYY-MM-DD when selected
-    this.form.get('date').valueChanges.subscribe((val: any) => {
-      if (val && moment.isMoment(val)) {
-        this.form.get('date').setValue(val.format('YYYY-MM-DD'), { emitEvent: false });
-      }
-    });
+    this.initFormGroup()
   }
   
 }
