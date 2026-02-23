@@ -116,6 +116,12 @@ export class AnnualPerformancePlanManageComponent {
       strategicPlanId: new FormControl({value: formData?.strategicPlanId || '', disabled: isStrategicPlanIdFieldDisabled }, [Validators.required]),
       strategicOutcomeList: this.FormBuilder.array(this.initAccordionFormBuilder()),
     });
+    
+
+    // for (var i = 0; i < this.strategicOutcomeList.length; i++) {
+    //   this.handleProgrammeSelect(this.strategicOutcomeList[i].programme, i);
+    // }
+
   }
 
    // Initialise accordion validators
