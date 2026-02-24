@@ -145,6 +145,10 @@ export class AnnualPerformancePlanManageComponent {
       this.router.navigate(['/planning/annual-performance-plans/manage'], {replaceUrl: true});
       
       this.strategicOutcomeList = [];
+
+      // Patch accordion strategicOutcomeList in form group to empty array.
+      (this.form.get('strategicOutcomeList') as FormArray).clear();
+
   }
 
    // Initialise accordion validators
