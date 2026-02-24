@@ -116,7 +116,7 @@ export class StrategicPlanManageComponent {
         let dialogRef = this.modal.openConfirmationModal('A strategic plan for the selected financial year already exists, do you want to edit the existing plan?');
         dialogRef.afterClosed().subscribe((r: any) => {
           if(r && r.isConfirmed){
-            this.router.navigate(['/planning/strategic-plans/manage'], { queryParams: { id: existingPlan.id } });
+            this.router.navigate(['/planning/strategic-plans/manage'], { queryParams: { id: existingPlan.id }, replaceUrl: true });
 
             setTimeout(() => {
               this.initFormGroup();
@@ -127,11 +127,8 @@ export class StrategicPlanManageComponent {
         });
         return;
       }
-      this.router.navigate(['/planning/strategic-plans/manage']);
-
-      setTimeout(() => {
-        this.initFormGroup();
-      }, 200);
+      this.router.navigate(['/planning/strategic-plans/manage'], {replaceUrl: true});
+      this.strategicOutcomeList = []
   }
  
   addNewItem(){
