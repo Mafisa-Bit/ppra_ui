@@ -116,7 +116,10 @@ export class StrategicPlanManageComponent {
         dialogRef.afterClosed().subscribe((r: any) => {
           if(r && r.isConfirmed){
             this.router.navigate(['/planning/strategic-plans/manage'], { queryParams: { id: existingPlan.id } });
-            this.initFormGroup();
+
+            setTimeout(() => {
+              this.initFormGroup();
+            }, 200);
           } else {
             this.form.get('financialYear')?.setValue('');
           }
