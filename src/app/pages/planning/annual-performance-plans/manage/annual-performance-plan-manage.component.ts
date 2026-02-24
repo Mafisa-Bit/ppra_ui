@@ -89,16 +89,16 @@ export class AnnualPerformancePlanManageComponent {
     riskAppetite: '',
 
     quarter1Target: '',
-    quarter1Status: '',
+    quarter1Status: 'Not Started',
 
     quarter2Target: '',
-    quarter2Status: '',
+    quarter2Status: 'Not Started',
 
     quarter3Target: '',
-    quarter3Status: '',
+    quarter3Status: 'Not Started',
 
     quarter4Target: '',
-    quarter4Status: '',
+    quarter4Status: 'Not Started',
 
    
   }
@@ -124,6 +124,29 @@ export class AnnualPerformancePlanManageComponent {
 
   }
 
+
+  handleStrategicPlan(value: any){
+      // Check if strategic plan for the selected financial year already exists
+      let existingPlan = this.annualPerformancePlanService.annualPerformancePlanList.find((plan: any) => plan.strategicPlanId === value);
+      if(existingPlan){
+        let dialogRef = this.modal.openConfirmationModal('Annual performance plan for the selected strategic plan already exists, do you want to edit the existing plan?');
+        dialogRef.afterClosed().subscribe((r: any) => {
+          if(r && r.isConfirmed){
+            this.router.navigate(['/planning/annual-performance-plans/manage'], { queryParams: { id: existingPlan.id }, replaceUrl: true });
+
+            setTimeout(() => {
+              this.initFormGroup();
+            }, 200);
+          } else {
+            this.form.get('strategicPlanId')?.setValue('');
+          }
+        });
+        return;
+      }
+      this.router.navigate(['/planning/annual-performance-plans/manage'], {replaceUrl: true});
+      this.strategicOutcomeList = []
+  }
+
    // Initialise accordion validators
   initAccordionFormBuilder() {
     let list:any = [];
@@ -138,16 +161,16 @@ export class AnnualPerformancePlanManageComponent {
           riskAppetite: new FormControl({ value: item['riskAppetite'] || '', disabled: this.isDisabled }, [Validators.required]),
 
           quarter1Target: new FormControl({ value: item['quarter1Target'] || '', disabled: this.isDisabled }, [Validators.required]),
-          quarter1Status: new FormControl({ value: item['quarter1Status'] || '', disabled: this.isDisabled }, [Validators.required]),
+          quarter1Status: new FormControl({ value: item['quarter1Status'] || 'Not Started', disabled: this.isDisabled }, [Validators.required]),
 
           quarter2Target: new FormControl({ value: item['quarter2Target'] || '', disabled: this.isDisabled }, [Validators.required]),
-          quarter2Status: new FormControl({ value: item['quarter2Status'] || '', disabled: this.isDisabled }, [Validators.required]),
+          quarter2Status: new FormControl({ value: item['quarter2Status'] || 'Not Started', disabled: this.isDisabled }, [Validators.required]),
 
           quarter3Target: new FormControl({ value: item['quarter3Target'] || '', disabled: this.isDisabled }, [Validators.required]),
-          quarter3Status: new FormControl({ value: item['quarter3Status'] || '', disabled: this.isDisabled }, [Validators.required]),
+          quarter3Status: new FormControl({ value: item['quarter3Status'] || 'Not Started', disabled: this.isDisabled }, [Validators.required]),
 
           quarter4Target: new FormControl({ value: item['quarter4Target'] || '', disabled: this.isDisabled }, [Validators.required]),
-          quarter4Status: new FormControl({ value: item['quarter4Status'] || '', disabled: this.isDisabled }, [Validators.required]),
+          quarter4Status: new FormControl({ value: item['quarter4Status'] || 'Not Started', disabled: this.isDisabled }, [Validators.required]),
       });
       list.push(accordion);
     }
@@ -166,16 +189,16 @@ export class AnnualPerformancePlanManageComponent {
       riskAppetite: new FormControl({ value: '', disabled: this.isDisabled }, [Validators.required]),
 
       quarter1Target: new FormControl({ value: '', disabled: this.isDisabled }, [Validators.required]),
-      quarter1Status: new FormControl({ value: '', disabled: this.isDisabled }, [Validators.required]),
+      quarter1Status: new FormControl({ value: 'Not Started', disabled: this.isDisabled }, [Validators.required]),
 
       quarter2Target: new FormControl({ value: '', disabled: this.isDisabled }, [Validators.required]),
-      quarter2Status: new FormControl({ value: '', disabled: this.isDisabled }, [Validators.required]),
+      quarter2Status: new FormControl({ value: 'Not Started', disabled: this.isDisabled }, [Validators.required]),
 
       quarter3Target: new FormControl({ value: '', disabled: this.isDisabled }, [Validators.required]),
-      quarter3Status: new FormControl({ value: '', disabled: this.isDisabled }, [Validators.required]),
+      quarter3Status: new FormControl({ value: 'Not Started', disabled: this.isDisabled }, [Validators.required]),
       
       quarter4Target: new FormControl({ value: '', disabled: this.isDisabled }, [Validators.required]),
-      quarter4Status: new FormControl({ value: '', disabled: this.isDisabled }, [Validators.required]),
+      quarter4Status: new FormControl({ value: 'Not Started', disabled: this.isDisabled }, [Validators.required]),
     })
   }
 
