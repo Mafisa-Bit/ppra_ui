@@ -124,7 +124,13 @@ export class StrategicPlanManageComponent {
             this.form.get('financialYear')?.setValue('');
           }
         });
+        return;
       }
+      this.router.navigate(['/planning/strategic-plans/manage']);
+
+      setTimeout(() => {
+        this.initFormGroup();
+      }, 200);
   }
  
   addNewItem(){
