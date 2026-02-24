@@ -108,7 +108,21 @@ export class StrategicPlanManageComponent {
     });
   }
 
-
+  handleFinancialYear(value: any){
+      // Check if strategic plan for the selected financial year already exists
+      let existingPlan = this.strategicPlanService.strategicPlanList.find((plan: any) => plan.financialYear === value);
+      if(existingPlan){
+        let dialogRef = this.modal.openConfirmationModal('A strategic plan for the selected financial year already exists, do you want to edit the existing plan?');
+        dialogRef.afterClosed().subscribe((r: any) => {
+          if(r && r.isConfirmed){
+            this.router.navigate(['/planning/strategic-plans/manage'], { queryParams: { id: existingPlan.id } });
+            this.initFormGroup();
+          } else {
+            this.form.get('financialYear')?.setValue('');
+          }
+        });
+      }
+  }
  
   addNewItem(){
     const dialogRef = this.dialog.open(ManageStrategicOutcomeComponent, {

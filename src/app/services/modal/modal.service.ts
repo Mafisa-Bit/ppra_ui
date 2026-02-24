@@ -41,7 +41,7 @@ export class modalService {
     let dialogRef = this.dialog.open(ConfirmationComponent, {
       data: {
         message: message,
-        icon: 'fa-light fa-circle-exclamation text-accent',
+        icon: 'fa-light fa-circle-exclamation text-primary',
       },
       panelClass: 'modal-sm',
       autoFocus: false,
