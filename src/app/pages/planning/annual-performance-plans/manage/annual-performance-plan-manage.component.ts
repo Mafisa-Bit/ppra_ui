@@ -113,7 +113,7 @@ export class AnnualPerformancePlanManageComponent {
       isStrategicPlanIdFieldDisabled = true;
     }
     this.form = this.FormBuilder.group({
-      strategicPlanId: new FormControl({value: formData?.strategicPlanId || '', disabled: isStrategicPlanIdFieldDisabled }, [Validators.required]),
+      strategicPlanId: new FormControl({value: formData?.strategicPlanId || '', disabled: false }, [Validators.required]),
       strategicOutcomeList: this.FormBuilder.array(this.initAccordionFormBuilder()),
     });
     

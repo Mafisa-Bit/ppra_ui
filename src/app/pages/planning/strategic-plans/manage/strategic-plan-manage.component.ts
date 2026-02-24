@@ -104,7 +104,7 @@ export class StrategicPlanManageComponent {
       isFinancialYearFieldDisabled = true;
     }
     this.form = this.FormBuilder.group({
-      financialYear: new FormControl({value: formData?.financialYear || '', disabled: isFinancialYearFieldDisabled }, [Validators.required]),
+      financialYear: new FormControl({value: formData?.financialYear || '', disabled: false }, [Validators.required]),
     });
   }
 
