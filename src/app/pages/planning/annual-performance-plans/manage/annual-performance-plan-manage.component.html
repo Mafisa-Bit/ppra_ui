@@ -122,105 +122,103 @@
                             </mat-form-field>
                         </div>
                         
-                        <div class="row">
-                            <div class="col-12 col-md-3" >
-                                <div class="htitle line mb-15 mt-10">
-                                    <div class="lft">
-                                        <p class="text-primary"><b>Quarter 1</b></p>
-                                    </div>
-                                </div>
-                                <div class="row">
-                                    <div class="col-12 col-md-12" >
-                                        <mat-form-field appearance="outline" hideRequiredMarker>
-                                            <mat-label>Target %</mat-label>
-                                            <input type="number" matInput placeholder="Ex. 10%" formControlName="quarter1Target" [value]="r.quarter1Target" >
-                                        </mat-form-field>
-                                    </div>
-                                    <div class="col-12 col-md-12" >
-                                        <mat-form-field appearance="outline" hideRequiredMarker>
-                                            <mat-label>Status</mat-label>
-                                            <mat-select formControlName="quarter1Status" placeholder="Select option" [value]="r.quarter1Status">
-                                                <mat-option [value]="'Achieved'">Achieved</mat-option>
-                                                <mat-option [value]="'Not Achieved'">Not Achieved</mat-option>
-                                                <mat-option [value]="'Not Started'">Not Started</mat-option>
-                                            </mat-select> 
-                                        </mat-form-field>
-                                    </div>
+                        <div class="col-12 col-md-3" >
+                            <div class="htitle line mb-15 mt-10">
+                                <div class="lft">
+                                    <p class="text-primary"><b>Quarter 1</b></p>
                                 </div>
                             </div>
-                            <div class="col-12 col-md-3" >
-                                <div class="htitle line mb-15 mt-10">
-                                    <div class="lft">
-                                        <p class="text-primary"><b>Quarter 2</b></p>
-                                    </div>
+                            <div class="row">
+                                <div class="col-12 col-md-12" >
+                                    <mat-form-field appearance="outline" hideRequiredMarker>
+                                        <mat-label>Target %</mat-label>
+                                        <input type="number" matInput placeholder="Ex. 10%" formControlName="quarter1Target" [value]="r.quarter1Target" >
+                                    </mat-form-field>
                                 </div>
-                                <div class="row">
-                                    <div class="col-12 col-md-12" >
-                                        <mat-form-field appearance="outline" hideRequiredMarker>
-                                            <mat-label>Target %</mat-label>
-                                            <input type="number" matInput placeholder="Ex. 10%" formControlName="quarter2Target" [value]="r.quarter2Target" >
-                                        </mat-form-field>
-                                    </div>
-                                    <div class="col-12 col-md-12" >
-                                        <mat-form-field appearance="outline" hideRequiredMarker>
-                                            <mat-label>Status</mat-label>
-                                            <mat-select formControlName="quarter2Status" placeholder="Select option" [value]="r.quarter2Status">
-                                                <mat-option [value]="'Achieved'">Achieved</mat-option>
-                                                <mat-option [value]="'Not Achieved'">Not Achieved</mat-option>
-                                                <mat-option [value]="'Not Started'">Not Started</mat-option>
-                                            </mat-select> 
-                                        </mat-form-field>
-                                    </div>
+                                <div class="col-12 col-md-12" >
+                                    <mat-form-field appearance="outline" hideRequiredMarker>
+                                        <mat-label>Status</mat-label>
+                                        <mat-select formControlName="quarter1Status" placeholder="Select option" [value]="r.quarter1Status">
+                                            <mat-option [value]="'Achieved'">Achieved</mat-option>
+                                            <mat-option [value]="'Not Achieved'">Not Achieved</mat-option>
+                                            <mat-option [value]="'Not Started'">Not Started</mat-option>
+                                        </mat-select> 
+                                    </mat-form-field>
                                 </div>
                             </div>
-                            <div class="col-12 col-md-3" >
-                                <div class="htitle line mb-15 mt-10">
-                                    <div class="lft">
-                                        <p class="text-primary"><b>Quarter 3</b></p>
-                                    </div>
-                                </div>
-                                <div class="row">
-                                    <div class="col-12 col-md-12" >
-                                        <mat-form-field appearance="outline" hideRequiredMarker>
-                                            <mat-label>Target %</mat-label>
-                                            <input type="number" matInput placeholder="Ex. 10%" formControlName="quarter3Target" [value]="r.quarter3Target" >
-                                        </mat-form-field>
-                                    </div>
-                                    <div class="col-12 col-md-12" >
-                                        <mat-form-field appearance="outline" hideRequiredMarker>
-                                            <mat-label>Status</mat-label>
-                                            <mat-select formControlName="quarter3Status" placeholder="Select option" [value]="r.quarter3Status">
-                                                <mat-option [value]="'Achieved'">Achieved</mat-option>
-                                                <mat-option [value]="'Not Achieved'">Not Achieved</mat-option>
-                                                <mat-option [value]="'Not Started'">Not Started</mat-option>
-                                            </mat-select> 
-                                        </mat-form-field>
-                                    </div>
+                        </div>
+                        <div class="col-12 col-md-3" >
+                            <div class="htitle line mb-15 mt-10">
+                                <div class="lft">
+                                    <p class="text-primary"><b>Quarter 2</b></p>
                                 </div>
                             </div>
-                            <div class="col-12 col-md-3" >
-                                <div class="htitle line mb-15 mt-10">
-                                    <div class="lft">
-                                        <p class="text-primary"><b>Quarter 4</b></p>
-                                    </div>
+                            <div class="row">
+                                <div class="col-12 col-md-12" >
+                                    <mat-form-field appearance="outline" hideRequiredMarker>
+                                        <mat-label>Target %</mat-label>
+                                        <input type="number" matInput placeholder="Ex. 10%" formControlName="quarter2Target" [value]="r.quarter2Target" >
+                                    </mat-form-field>
                                 </div>
-                                <div class="row">
-                                    <div class="col-12 col-md-12" >
-                                        <mat-form-field appearance="outline" hideRequiredMarker>
-                                            <mat-label>Target %</mat-label>
-                                            <input type="number" matInput placeholder="Ex. 10%" formControlName="quarter4Target" [value]="r.quarter4Status" >
-                                        </mat-form-field>
-                                    </div>
-                                    <div class="col-12 col-md-12" >
-                                        <mat-form-field appearance="outline" hideRequiredMarker>
-                                            <mat-label>Status</mat-label>
-                                            <mat-select formControlName="quarter4Status" placeholder="Select option" [value]="r.quarter4Status">
-                                                <mat-option [value]="'Achieved'">Achieved</mat-option>
-                                                <mat-option [value]="'Not Achieved'">Not Achieved</mat-option>
-                                                <mat-option [value]="'Not Started'">Not Started</mat-option>
-                                            </mat-select> 
-                                        </mat-form-field>
-                                    </div>
+                                <div class="col-12 col-md-12" >
+                                    <mat-form-field appearance="outline" hideRequiredMarker>
+                                        <mat-label>Status</mat-label>
+                                        <mat-select formControlName="quarter2Status" placeholder="Select option" [value]="r.quarter2Status">
+                                            <mat-option [value]="'Achieved'">Achieved</mat-option>
+                                            <mat-option [value]="'Not Achieved'">Not Achieved</mat-option>
+                                            <mat-option [value]="'Not Started'">Not Started</mat-option>
+                                        </mat-select> 
+                                    </mat-form-field>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-3" >
+                            <div class="htitle line mb-15 mt-10">
+                                <div class="lft">
+                                    <p class="text-primary"><b>Quarter 3</b></p>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-12 col-md-12" >
+                                    <mat-form-field appearance="outline" hideRequiredMarker>
+                                        <mat-label>Target %</mat-label>
+                                        <input type="number" matInput placeholder="Ex. 10%" formControlName="quarter3Target" [value]="r.quarter3Target" >
+                                    </mat-form-field>
+                                </div>
+                                <div class="col-12 col-md-12" >
+                                    <mat-form-field appearance="outline" hideRequiredMarker>
+                                        <mat-label>Status</mat-label>
+                                        <mat-select formControlName="quarter3Status" placeholder="Select option" [value]="r.quarter3Status">
+                                            <mat-option [value]="'Achieved'">Achieved</mat-option>
+                                            <mat-option [value]="'Not Achieved'">Not Achieved</mat-option>
+                                            <mat-option [value]="'Not Started'">Not Started</mat-option>
+                                        </mat-select> 
+                                    </mat-form-field>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-3" >
+                            <div class="htitle line mb-15 mt-10">
+                                <div class="lft">
+                                    <p class="text-primary"><b>Quarter 4</b></p>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-12 col-md-12" >
+                                    <mat-form-field appearance="outline" hideRequiredMarker>
+                                        <mat-label>Target %</mat-label>
+                                        <input type="number" matInput placeholder="Ex. 10%" formControlName="quarter4Target" [value]="r.quarter4Status" >
+                                    </mat-form-field>
+                                </div>
+                                <div class="col-12 col-md-12" >
+                                    <mat-form-field appearance="outline" hideRequiredMarker>
+                                        <mat-label>Status</mat-label>
+                                        <mat-select formControlName="quarter4Status" placeholder="Select option" [value]="r.quarter4Status">
+                                            <mat-option [value]="'Achieved'">Achieved</mat-option>
+                                            <mat-option [value]="'Not Achieved'">Not Achieved</mat-option>
+                                            <mat-option [value]="'Not Started'">Not Started</mat-option>
+                                        </mat-select> 
+                                    </mat-form-field>
                                 </div>
                             </div>
                         </div>
@@ -253,11 +251,9 @@
                         
                         
                     </div>
-                    <br/>
-                    <br/>
-                    <!-- <mat-action-row *ngIf="!isDisabled">
+                    <mat-action-row *ngIf="!isDisabled">
                         <button mat-stroked-button color="warn" type="button" (click)="deleteitem(i)">Delete <mat-icon>delete</mat-icon></button>
-                    </mat-action-row> -->
+                    </mat-action-row>
                 </mat-expansion-panel>
             </mat-accordion>
             <div class="col-12" *ngIf="!isDisabled">
