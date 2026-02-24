@@ -97,6 +97,7 @@ export class StrategicPlanManageComponent {
 
   form!: FormGroup;
   initFormGroup() {
+    this.strategicOutcomeList = [];
     let isFinancialYearFieldDisabled = false;
     let formData = this.strategicPlanService.strategicPlanList.find((o: any) => o.id.toString() == this.getId().toString());
     if(formData !== undefined){
