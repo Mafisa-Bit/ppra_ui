@@ -70,29 +70,21 @@
                 </mat-select>
             </mat-form-field>
         </div>
-        <div class="col-12 col-lg-6">
-            <mat-form-field appearance="outline" hideRequiredMarker>
-                <mat-label>Owner</mat-label>
-                <mat-select formControlName="owner" placeholder="Select option" >
-                    <mat-option [value]="'Owner 1'">Owner 1</mat-option>
-                    <mat-option [value]="'Owner 2'">Owner 2</mat-option>
-                    <mat-option [value]="'Owner 3'">Owner 3</mat-option>
-                    <mat-option [value]="'Owner 4'">Owner 4</mat-option>
-                    <mat-option [value]="'Owner 5'">Owner 5</mat-option>
-                </mat-select> 
-            </mat-form-field>
-        </div>
-        <div class="col-12 col-lg-6">
+          <div class="col-12 col-lg-6">
             <mat-form-field appearance="outline" hideRequiredMarker>
                 <mat-label>Business Unit</mat-label>
                 <mat-select placeholder="Select Option" formControlName="businessUnit">
-                    <mat-option value="HR">HR</mat-option>
-                    <mat-option value="Finance">Finance</mat-option>
-                    <mat-option value="IT">IT</mat-option>
-                    <mat-option value="Operations">Operations</mat-option>
+                    <mat-option *ngFor="let r of businessUnitsService.businessUnitList" [value]="r.id">{{r.businessUnit}}</mat-option>
                 </mat-select>
             </mat-form-field>
         </div>
+        <div class="col-12 col-lg-6">
+            <mat-form-field appearance="outline" hideRequiredMarker>
+                <mat-label>Owner</mat-label>
+                <input type="text" matInput placeholder="Ex. ABC" formControlName="owner" >
+            </mat-form-field>
+        </div>
+      
         <div class="col-12 col-lg-12">
             <mat-form-field appearance="outline" hideRequiredMarker>
                 <mat-label>Risk Statement</mat-label>

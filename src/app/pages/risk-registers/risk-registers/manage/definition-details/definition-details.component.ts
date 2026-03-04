@@ -23,6 +23,7 @@ import { modalService } from 'src/app/services/modal/modal.service';
 import { annualPerformancePlanService } from 'src/app/services/pages/annual-performance-plan/annual-performance-plan.service';
 import { riskRegistersService } from 'src/app/services/pages/risk-registers/risk-registers.service';
 import { StrategicPlanService } from 'src/app/services/pages/strategic-plan/strategic-plan.service';
+import { BusinessUnitsService } from 'src/app/services/store-service/business-units/business-units.service';
 import { FinancialYearsService } from 'src/app/services/store-service/finacial-years/financial-years.service';
 export const MY_FORMATS = {
   parse: {
@@ -71,6 +72,7 @@ export class DefinitionDetailsComponent {
     private riskRegistersService: riskRegistersService,
     public annualPerformancePlanService: annualPerformancePlanService,
     public strategicPlanService: StrategicPlanService,
+    public businessUnitsService: BusinessUnitsService,
     public financialYearsService: FinancialYearsService
   ) {}
 
@@ -87,10 +89,20 @@ export class DefinitionDetailsComponent {
       businessUnit: new FormControl(definitionDetails?.businessUnit || '', [Validators.nullValidator]),
       riskTitle: new FormControl(definitionDetails?.riskTitle || '', [Validators.nullValidator]),
       riskCategory: new FormControl(definitionDetails?.riskCategory || '', [Validators.nullValidator]),
-      owner: new FormControl(definitionDetails?.owner || '', [Validators.nullValidator]),
+      owner: new FormControl({value: definitionDetails?.owner || '', disabled: true}, [Validators.nullValidator]),
       riskStatement: new FormControl(definitionDetails?.riskStatement || '', [Validators.nullValidator]),
       rootCauses: new FormControl(definitionDetails?.rootCauses || '', [Validators.nullValidator]),
       consequences: new FormControl(definitionDetails?.consequences || '', [Validators.nullValidator]),
+    });
+
+    // Subscribe to businessUnit changes to auto-populate owner
+    this.form.get('businessUnit')?.valueChanges.subscribe((businessUnitId: number) => {
+      if (businessUnitId) {
+        const businessUnitData = this.businessUnitsService.getBusinessUnitDataById(businessUnitId);
+        if (businessUnitData && businessUnitData.riskOwner) {
+          this.form.get('owner')?.setValue(businessUnitData.riskOwner, { emitEvent: false });
+        }
+      }
     });
   }
 

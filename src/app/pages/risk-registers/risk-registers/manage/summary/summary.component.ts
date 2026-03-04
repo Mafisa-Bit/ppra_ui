@@ -28,6 +28,7 @@ import { annualPerformancePlanService } from 'src/app/services/pages/annual-perf
 import { riskRegistersService } from 'src/app/services/pages/risk-registers/risk-registers.service';
 import { StrategicPlanService } from 'src/app/services/pages/strategic-plan/strategic-plan.service';
 import { RatingsService } from 'src/app/services/ratings/ratings.service';
+import { BusinessUnitsService } from 'src/app/services/store-service/business-units/business-units.service';
 import { FinancialYearsService } from 'src/app/services/store-service/finacial-years/financial-years.service';
 import { userService } from 'src/app/services/user/user.service';
 
@@ -83,7 +84,8 @@ export class SummaryComponent implements DoCheck {
     public dateUtilsService: dateUtilsService,
     private strategicPlanService: StrategicPlanService,
     private annualPerformancePlanService: annualPerformancePlanService,
-    private financialYearsService: FinancialYearsService
+    private financialYearsService: FinancialYearsService,
+    public businessUnitsService: BusinessUnitsService,
   ) {}
 
   data: any = null;
