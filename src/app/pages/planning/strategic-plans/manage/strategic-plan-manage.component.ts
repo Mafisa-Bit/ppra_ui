@@ -23,12 +23,13 @@ import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { dateUtilsService } from 'src/app/services/dateUtils/dateUtils.service';
 import { modalService } from 'src/app/services/modal/modal.service';
 import { ManageStrategicOutcomeComponent } from './manage-strategic-outcome/manage-strategic-outcome.component';
-import { StrategicPlanService } from 'src/app/services/pages/strategic-plan/strategic-plan.service';
 import { MatTableModule } from '@angular/material/table';
 import { MatPaginatorModule } from '@angular/material/paginator';
 import { MatSortModule } from '@angular/material/sort';
 import { ProgrammesService } from 'src/app/services/store-service/programmes/programmes.service';
 import { FinancialYearsService } from 'src/app/services/store-service/finacial-years/financial-years.service';
+import { StrategicPlanService } from 'src/app/services/pages/strategic-plan/strategic-plan.service';
+import { BusinessUnitsService } from 'src/app/services/store-service/business-units/business-units.service';
 
 export const MY_FORMATS = {
   parse: {
@@ -77,8 +78,8 @@ export class StrategicPlanManageComponent {
       private route: ActivatedRoute,
       private strategicPlanService: StrategicPlanService,
       private dateUtilsService: dateUtilsService,
-      public programmesService: ProgrammesService,
       public financialYearsService: FinancialYearsService,
+      public businessUnitsService: BusinessUnitsService
     
   ) {}
 
@@ -89,7 +90,7 @@ export class StrategicPlanManageComponent {
     'id',
     'strategicOutcome', 
     'goalStatement', 
-    'programme',
+    'goalOwner',
     'actions', 
   ];
 
@@ -105,31 +106,42 @@ export class StrategicPlanManageComponent {
       isFinancialYearFieldDisabled = true;
     }
     this.form = this.FormBuilder.group({
-      financialYear: new FormControl({value: formData?.financialYear || '', disabled: false }, [Validators.required]),
+      financialYearStart: new FormControl({value: formData?.financialYearStart || '', disabled: false }, [Validators.required]),
+      financialYearEnd: new FormControl({value: formData?.financialYearEnd || '', disabled: true }, [Validators.required]),
+    });
+
+    // Subscribe to financialYearStart changes to autopopulate financialYearEnd (5-year plan)
+    this.form.get('financialYearStart')?.valueChanges.subscribe((startDate: Date) => {
+      if (startDate) {
+        const startYear = new Date(startDate).getFullYear();
+        const endYear = startYear + 5;
+        
+        this.form.get('financialYearEnd')?.setValue(endYear, { emitEvent: false });
+      }
     });
   }
 
-  handleFinancialYear(value: any){
-      // Check if strategic plan for the selected financial year already exists
-      let existingPlan = this.strategicPlanService.strategicPlanList.find((plan: any) => plan.financialYear === value);
-      if(existingPlan){
-        let dialogRef = this.modal.openConfirmationModal('A strategic plan for the selected financial year already exists, do you want to edit the existing plan?');
-        dialogRef.afterClosed().subscribe((r: any) => {
-          if(r && r.isConfirmed){
-            this.router.navigate(['/planning/strategic-plans/manage'], { queryParams: { id: existingPlan.id }, replaceUrl: true });
+  // handleFinancialYear(value: any){
+  //     // Check if strategic plan for the selected financial year already exists
+  //     let existingPlan = this.strategicPlanService.strategicPlanList.find((plan: any) => plan.financialYear === value);
+  //     if(existingPlan){
+  //       let dialogRef = this.modal.openConfirmationModal('A strategic plan for the selected financial year already exists, do you want to edit the existing plan?');
+  //       dialogRef.afterClosed().subscribe((r: any) => {
+  //         if(r && r.isConfirmed){
+  //           this.router.navigate(['/planning/strategic-plans/manage'], { queryParams: { id: existingPlan.id }, replaceUrl: true });
 
-            setTimeout(() => {
-              this.initFormGroup();
-            }, 200);
-          } else {
-            this.form.get('financialYear')?.setValue('');
-          }
-        });
-        return;
-      }
-      this.router.navigate(['/planning/strategic-plans/manage'], {replaceUrl: true});
-      this.strategicOutcomeList = []
-  }
+  //           setTimeout(() => {
+  //             this.initFormGroup();
+  //           }, 200);
+  //         } else {
+  //           this.form.get('financialYear')?.setValue('');
+  //         }
+  //       });
+  //       return;
+  //     }
+  //     this.router.navigate(['/planning/strategic-plans/manage'], {replaceUrl: true});
+  //     this.strategicOutcomeList = []
+  // }
  
   addNewItem(){
     const dialogRef = this.dialog.open(ManageStrategicOutcomeComponent, {
@@ -212,6 +224,7 @@ export class StrategicPlanManageComponent {
         return;
       }
       let newData = this.form.getRawValue();
+      newData['financialYearStart'] = new Date(this.form.getRawValue().financialYearStart).getFullYear();
       let newId = this.strategicPlanService.strategicPlanList.length + 1;
       newData['id'] =  newId;
       newData['strategicPlanId'] = 'SP-' + newId;
@@ -234,6 +247,7 @@ export class StrategicPlanManageComponent {
     this.strategicPlanService.strategicPlanList = this.strategicPlanService.strategicPlanList.map((o: any) => {
       if(o.id.toString() == this.getId().toString()){
         let updatedData = this.form.getRawValue();
+        updatedData['financialYearStart'] = new Date(this.form.getRawValue().financialYearStart).getFullYear();
         updatedData['strategicOutcomeList'] = this.strategicOutcomeList;
         return { ...o, ...updatedData };
       }

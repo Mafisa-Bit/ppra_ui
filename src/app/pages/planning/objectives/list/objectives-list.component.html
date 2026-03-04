@@ -1,0 +1,131 @@
+<div class="mycontainer">
+
+    <div class="mywrapper">
+          <div class="htitle line mb-3">
+            <div class="lft">
+                <h5 class="text-primary">
+                    <b>Objectives</b> 
+                </h5> 
+                <p>
+                    List of all objectives.
+                </p>
+            </div>
+            <div class="rgt">
+                <ng-container>
+                    <a mat-flat-button color="primary" matTooltip="Create new objective" matTooltipPosition="above" routerLink="/planning/objectives/manage">
+                        Add New Objective
+                    </a>
+                </ng-container>
+            </div>
+          </div>
+
+         <div class="myfilter mb-20">
+              <form class="myform">
+                  <div class="searchbox">
+                      <input type="text" placeholder="Search objectives..." />
+                  </div>
+                  <button mat-stroked-button class="filter-btn" type="button" #filterTrigger="matMenuTrigger" [matMenuTriggerFor]="filterDropDown" matTooltipPosition="above">
+                      Filter <mat-icon iconPositionEnd>arrow_drop_down</mat-icon>
+                  </button>
+              </form>
+              <mat-menu #filterDropDown="matMenu" class="filter-mat-menu" xPosition="before">
+                <div class="contain" (click)="$event.stopPropagation()">
+                    <form class="myform">
+                      <div class="htitle line mb-20">
+                        <div class="lft">
+                          <p class="text-primary"><b>Filters</b></p>
+                        </div>
+                        <div class="rgt"></div>
+                      </div>
+                      <div class="row">
+                          <div class="col-12 col-md-12">
+                              <mat-form-field appearance="outline" hideRequiredMarker>
+                                  <mat-label>Status</mat-label>
+                                  <mat-select placeholder="Select Option">
+                                      <mat-option value="Draft">Draft</mat-option>
+                                      <mat-option value="Submitted">Submitted</mat-option>
+                                      <mat-option value="In Progress">In Progress</mat-option>
+                                      <mat-option value="Completed">Completed</mat-option>
+                                  </mat-select>
+                              </mat-form-field>
+                          </div>
+                          <div class="col-12 col-md-12">
+                              <mat-form-field appearance="outline" hideRequiredMarker>
+                                  <mat-label>Date</mat-label>
+                                  <mat-select placeholder="Select Option">
+                                      <mat-option value="Newest">Newest</mat-option>
+                                      <mat-option value="Oldest">Oldest</mat-option>
+                                  </mat-select>
+                              </mat-form-field>
+                          </div>
+                          <div class="col-12 col-md-12">
+                              <mat-form-field appearance="outline" hideRequiredMarker>
+                                  <mat-label>Department</mat-label>
+                                  <mat-select placeholder="Select Option">
+                                      <mat-option value="HR">HR</mat-option>
+                                      <mat-option value="Finance">Finance</mat-option>
+                                      <mat-option value="IT">IT</mat-option>
+                                      <mat-option value="Operations">Operations</mat-option>
+                                  </mat-select>
+                              </mat-form-field>
+                          </div>
+                           <div class="col-12 col-md-12">
+                               <button mat-flat-button color="primary" class="mybtn" type="button" (click)="applyFilter()">Apply Filters</button>
+                          </div>
+                      </div>
+                    </form>
+                </div>
+              </mat-menu>
+          </div>
+
+        <!-- Material Table -->
+        <table mat-table [dataSource]="getStrategicPlanList()" class="mat-elevation-8" matSort>
+            <ng-container matColumnDef="objectiveId">
+                <th mat-header-cell *matHeaderCellDef mat-sort-header>#</th>
+                <td mat-cell *matCellDef="let r"> {{r.objectiveId}} </td>
+            </ng-container>
+            <ng-container matColumnDef="objectiveHeading">
+                <th mat-header-cell *matHeaderCellDef mat-sort-header>Objective Heading</th>
+                <td mat-cell *matCellDef="let r"> {{r.objectiveHeading}} </td>
+            </ng-container>
+            <ng-container matColumnDef="dateCreated">
+                <th mat-header-cell *matHeaderCellDef mat-sort-header>Date Created</th>
+                <td mat-cell *matCellDef="let r"> {{r.dateCreated}} </td>
+            </ng-container>
+
+            <ng-container matColumnDef="actions">   
+                <th mat-header-cell *matHeaderCellDef> Actions </th>
+                <td mat-cell *matCellDef="let r">
+                    <div class="action-buttons">
+                        <a mat-stroked-button color="" matTooltip="Manage Details" matTooltipPosition="above" routerLink="/planning/objectives/manage" [queryParams]="{id: r.id}">
+                            Manage
+                        </a>
+                    </div>
+                </td>
+            </ng-container>
+
+            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+            <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+            <!-- No data row -->
+            <tr class="mat-row" *matNoDataRow>
+                <td class="mat-cell" [attr.colspan]="displayedColumns.length">
+                    <div class="no-data-container">
+                        <mat-icon class="no-data-icon">inbox</mat-icon>
+                        <p class="no-data-text">No objectives found</p>
+                        <p class="no-data-subtext">Could be that you have not created any objectives yet.</p>
+                    </div>
+                </td>
+            </tr>
+            
+        </table>
+
+        <!-- Paginator -->
+        <!-- <mat-paginator [pageSizeOptions]="[5, 10, 20]" showFirstLastButtons aria-label="Select page of leaves">
+        </mat-paginator> -->
+
+    </div>
+
+</div>
+
+<!-- <app-footer></app-footer> -->

@@ -18,6 +18,7 @@ import {
 } from '@angular/material/core';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { ProgrammesService } from 'src/app/services/store-service/programmes/programmes.service';
+import { BusinessUnitsService } from 'src/app/services/store-service/business-units/business-units.service';
 export const MY_FORMATS = {
   parse: {
     dateInput: 'YYYY-MM-DD',
@@ -61,7 +62,8 @@ export class ManageStrategicOutcomeComponent {
     public dialogRef: MatDialogRef<ManageStrategicOutcomeComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
     private FormBuilder: FormBuilder,
-    public programmesService: ProgrammesService
+    public programmesService: ProgrammesService,
+    public businessUnitsService: BusinessUnitsService
   ) {}
 
 
@@ -76,7 +78,8 @@ export class ManageStrategicOutcomeComponent {
     this.form = this.FormBuilder.group({
       strategicOutcome: new FormControl(formData?.strategicOutcome || '', [Validators.required]),
       goalStatement: new FormControl(formData?.goalStatement || '', [Validators.required]),
-      programme: new FormControl(formData?.programme || '', [Validators.required]),
+      goalOwner: new FormControl(formData?.goalOwner || '', [Validators.required]),
+      priority: new FormControl(formData?.priority || '', [Validators.required]),
     });
   }
 

@@ -13,7 +13,7 @@
                     <mat-form-field appearance="outline" hideRequiredMarker>
                         <mat-label>Strategic Plan (Financial Year)</mat-label>
                         <mat-select formControlName="strategicPlan" placeholder="Select option" (selectionChange)="handleStrategicPlanSelect($event.value)" >
-                            <mat-option *ngFor="let r of strategicPlanService.strategicPlanList" [value]="r.id">{{ financialYearsService.getFinancialYearDataById(r.financialYear).name }}</mat-option>
+                            <mat-option *ngFor="let r of strategicPlanService.strategicPlanList" [value]="r.id">{{ r.financialYearStart + ' - ' + r.financialYearEnd }}</mat-option>
                         </mat-select> 
                     </mat-form-field>
                 </div>

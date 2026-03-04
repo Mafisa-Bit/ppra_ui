@@ -86,7 +86,7 @@
             </ng-container>
             <ng-container matColumnDef="financialYear">
                 <th mat-header-cell *matHeaderCellDef mat-sort-header>Financial Year</th>
-                <td mat-cell *matCellDef="let r"> {{financialYearsService.getFinancialYearDataById(r.financialYear)?.name || ''}} </td>
+                <td mat-cell *matCellDef="let r"> {{r.financialYearStart + ' - ' + r.financialYearEnd}} </td>
             </ng-container>
             <ng-container matColumnDef="dateCreated">
                 <th mat-header-cell *matHeaderCellDef mat-sort-header>Date Created</th>

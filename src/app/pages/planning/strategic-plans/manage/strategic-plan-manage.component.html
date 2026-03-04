@@ -12,18 +12,19 @@
                         </div>
                     </div>
                 </div>
-
-                <div class="col-12 col-lg-12">
-                     <div class="col-12 col-lg-12" >
-                        <mat-form-field appearance="outline" hideRequiredMarker>
-                            <mat-label>Financial Year</mat-label>
-                            <mat-select formControlName="financialYear" placeholder="Select option" (selectionChange)="handleFinancialYear($event.value)" >
-                                <mat-option *ngFor="let r of financialYearsService.financialYearList" [value]="r.id">{{r.name}}</mat-option>
-                            </mat-select> 
-                        </mat-form-field>
-                        <br/>
-                        <br/>
-                    </div>
+                    <div class="col-12 col-lg-8" >
+                    <mat-form-field appearance="outline" hideRequiredMarker>
+                        <mat-label>Financial Year Start</mat-label>
+                        <input matInput [matDatepicker]="pickerStart" formControlName="financialYearStart" placeholder="Select date">
+                        <mat-datepicker-toggle matSuffix [for]="pickerStart"></mat-datepicker-toggle>
+                        <mat-datepicker #pickerStart></mat-datepicker>
+                    </mat-form-field>
+                </div>
+                <div class="col-12 col-lg-4" >
+                    <mat-form-field appearance="outline" hideRequiredMarker>
+                        <mat-label>Financial Year End</mat-label>
+                        <input matInput formControlName="financialYearEnd" placeholder="Select option" [disabled]="true">
+                    </mat-form-field>
                 </div>
                 <div class="col-12 col-lg-12">
                     <div class="htitle line mb-3 mt-7=">
@@ -42,7 +43,7 @@
                             <td mat-cell *matCellDef="let r"> {{r.id}} </td>
                         </ng-container>
                         <ng-container matColumnDef="strategicOutcome">
-                            <th mat-header-cell *matHeaderCellDef mat-sort-header>Strategic Outcome/Orientated Goal </th>
+                            <th mat-header-cell *matHeaderCellDef mat-sort-header>Strategic </th>
                             <td mat-cell *matCellDef="let r"> {{r.strategicOutcome}} </td>
                         </ng-container>
 
@@ -51,9 +52,9 @@
                             <td mat-cell *matCellDef="let r"> {{r.id + '.' + r.id + ' ' + r.goalStatement }} </td>
                         </ng-container>
 
-                        <ng-container matColumnDef="programme">
-                            <th mat-header-cell *matHeaderCellDef mat-sort-header>Programme</th>
-                            <td mat-cell *matCellDef="let r"> {{programmesService.getProgrammeDataById(r.programme)?.name + ' - ' + programmesService.getProgrammeDataById(r.programme)?.description }} </td>
+                        <ng-container matColumnDef="goalOwner">
+                            <th mat-header-cell *matHeaderCellDef mat-sort-header>Goal Owner</th>
+                            <td mat-cell *matCellDef="let r"> {{businessUnitsService.getBusinessUnitDataById(r.id)?.businessUnit + ' - ' + businessUnitsService.getBusinessUnitDataById(r.id)?.riskOwner }} </td>
                         </ng-container>
                         <ng-container matColumnDef="actions">   
                             <th mat-header-cell *matHeaderCellDef> Actions </th>

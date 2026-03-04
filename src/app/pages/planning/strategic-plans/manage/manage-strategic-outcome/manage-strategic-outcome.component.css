@@ -9,3 +9,6 @@
 .myfeedback .contain .btns {
     justify-content: flex-end;
 }
+p{
+    text-align: left;
+}

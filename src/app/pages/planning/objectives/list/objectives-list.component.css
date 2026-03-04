@@ -1,0 +1,14 @@
+tr th:last-child,
+tr td:last-child{
+    width: 100px;
+}
+
+tr th:first-child,
+tr td:first-child{
+    width: 100px;
+}
+
+tr th:nth-child(3),
+tr td:nth-child(3){
+    width: 180px;
+}

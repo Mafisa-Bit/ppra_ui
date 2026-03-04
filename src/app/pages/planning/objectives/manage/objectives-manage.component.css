@@ -1,0 +1,8 @@
+tr th:last-child,
+tr td:last-child{
+    width:90px;
+}
+tr th:first-child,
+tr td:first-child{
+    width: 50px;
+}

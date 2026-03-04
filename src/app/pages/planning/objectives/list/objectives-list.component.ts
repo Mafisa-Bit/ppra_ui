@@ -1,0 +1,71 @@
+import { CommonModule } from '@angular/common';
+import { Component } from '@angular/core';
+import { ReactiveFormsModule } from '@angular/forms';
+import { MatButtonModule } from '@angular/material/button';
+import { MatDialogModule } from '@angular/material/dialog';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatIcon } from '@angular/material/icon';
+import { MatInputModule } from '@angular/material/input';
+import { MatMenuModule } from '@angular/material/menu';
+import { MatPaginatorModule } from '@angular/material/paginator';
+import { MatSelectModule } from '@angular/material/select';
+import { MatSortModule } from '@angular/material/sort';
+import { MatTableModule } from '@angular/material/table';
+import { MatTooltipModule } from '@angular/material/tooltip';
+import { Router, RouterModule } from '@angular/router';
+import { modalService } from 'src/app/services/modal/modal.service';
+import { annualPerformancePlanService } from 'src/app/services/pages/annual-performance-plan/annual-performance-plan.service';
+import { ObjectivesService } from 'src/app/services/pages/objectives/objectives.service';
+import { RatingsService } from 'src/app/services/ratings/ratings.service';
+import { FinancialYearsService } from 'src/app/services/store-service/finacial-years/financial-years.service';
+import { userService } from 'src/app/services/user/user.service';
+
+@Component({
+  selector: 'app-objectives-list',
+  standalone: true,
+  imports: [
+    RouterModule,
+    CommonModule,
+    MatButtonModule,
+    MatIcon,
+    MatTableModule,
+    MatPaginatorModule,
+    MatSortModule,
+    MatTooltipModule,
+    MatInputModule, 
+    MatFormFieldModule, 
+    MatSelectModule,
+    MatDialogModule, 
+    ReactiveFormsModule,
+    MatMenuModule
+],
+  templateUrl: './objectives-list.component.html',
+  styleUrls: ['./objectives-list.component.css']
+})
+export class ObjectivesListComponent {
+constructor(
+    private router: Router,
+    public userService: userService,
+    private modal: modalService,
+    private objectivesService: ObjectivesService,
+    public financialYearsService: FinancialYearsService
+  ) {}
+
+
+  // Table columns
+  displayedColumns: string[] = [
+    'objectiveId',
+    'objectiveHeading',
+    'dateCreated',
+    'actions', 
+  ];
+  
+  getStrategicPlanList(){
+    return this.objectivesService.objectiveList;
+  }
+
+
+  applyFilter(){
+
+  }
+}
