@@ -140,7 +140,7 @@ export class ObjectivesManageComponent {
     let id = this.getId();
     let data = this.objectivesService.objectiveList.find((o: any) => o.id.toString() == id.toString());
     if(data && data.objectiveId){
-      return data.objectiveId;
+      return "Ref No: " +  data.objectiveId;
     } 
     return '';
   }

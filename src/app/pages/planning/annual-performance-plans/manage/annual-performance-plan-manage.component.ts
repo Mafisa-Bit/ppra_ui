@@ -302,6 +302,14 @@ export class AnnualPerformancePlanManageComponent {
     }
     return id;
   }
+  getReference():string{
+    let id = this.getId();
+    let data = this.annualPerformancePlanService.annualPerformancePlanList.find((o: any) => o.id.toString() == id.toString());
+    if(data && data.planId){
+      return "Ref No: " +  data.planId;
+    } 
+    return '';
+  }
 
   goBack(){
     this.location.back();

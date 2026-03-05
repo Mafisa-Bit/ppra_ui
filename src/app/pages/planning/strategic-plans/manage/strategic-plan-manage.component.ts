@@ -219,6 +219,14 @@ export class StrategicPlanManageComponent {
     }
     return id;
   }
+      getReference():string{
+      let id = this.getId();
+      let data = this.strategicPlanService.strategicPlanList.find((o: any) => o.id.toString() == id.toString());
+      if(data && data.strategicPlanId){
+        return "Ref No: " +  data.strategicPlanId;
+      } 
+      return '';
+    }
 
   generateUniqueGoalId(): string {
     const currentYear = this.form.value.financialYear ? this.financialYearsService.getFinancialYearDataById(this.form.value.financialYear).name : '';
@@ -271,6 +279,8 @@ export class StrategicPlanManageComponent {
 
       return;
     }
+
+
 
     // Update existing item
     this.strategicPlanService.strategicPlanList = this.strategicPlanService.strategicPlanList.map((o: any) => {
