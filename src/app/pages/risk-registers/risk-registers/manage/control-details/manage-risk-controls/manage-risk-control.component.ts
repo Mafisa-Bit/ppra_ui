@@ -20,6 +20,9 @@ import { MatDatepickerModule } from '@angular/material/datepicker';
 import { RatingsService } from 'src/app/services/ratings/ratings.service';
 import { Observable } from 'rxjs';
 import { map, startWith } from 'rxjs/operators';
+import { RiskControlFrequencesService } from 'src/app/services/store-service/risk-control-frequences/risk-control-frequences.service';
+import { RiskControlTypesService } from 'src/app/services/store-service/risk-control-types/risk-control-types.service';
+import { BusinessUnitsService } from 'src/app/services/store-service/business-units/business-units.service';
 
 export const MY_FORMATS = {
   parse: {
@@ -64,7 +67,10 @@ export class ManageRiskControlComponent {
     public dialogRef: MatDialogRef<ManageRiskControlComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
     private FormBuilder: FormBuilder,
-    public ratingsService: RatingsService
+    public ratingsService: RatingsService,
+    public businessUnitsService: BusinessUnitsService,
+    public riskControlFrequencesService: RiskControlFrequencesService,
+    public riskControlTypesService: RiskControlTypesService
   ) {}
 
   form: any;

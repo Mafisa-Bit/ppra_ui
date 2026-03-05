@@ -18,6 +18,7 @@ import {
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatExpansionModule } from '@angular/material/expansion';
 import { modalService } from 'src/app/services/modal/modal.service';
+import { BusinessUnitsService } from 'src/app/services/store-service/business-units/business-units.service';
 
 export const MY_FORMATS = {
   parse: {
@@ -62,7 +63,8 @@ export class ManageActionPlanComponent {
     public dialogRef: MatDialogRef<ManageActionPlanComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
     private FormBuilder: FormBuilder,
-    private modal: modalService
+    private modal: modalService,
+    public businessUnitsService: BusinessUnitsService
   ) {}
 
   

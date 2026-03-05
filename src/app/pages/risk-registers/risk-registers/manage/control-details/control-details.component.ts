@@ -26,6 +26,9 @@ import { riskRegistersService } from 'src/app/services/pages/risk-registers/risk
 import { ManageRiskControlComponent } from './manage-risk-controls/manage-risk-control.component';
 import { MatDialog } from '@angular/material/dialog';
 import { RatingsService } from 'src/app/services/ratings/ratings.service';
+import { BusinessUnitsService } from 'src/app/services/store-service/business-units/business-units.service';
+import { RiskControlFrequencesService } from 'src/app/services/store-service/risk-control-frequences/risk-control-frequences.service';
+import { RiskControlTypesService } from 'src/app/services/store-service/risk-control-types/risk-control-types.service';
 
 export const MY_FORMATS = {
   parse: {
@@ -74,7 +77,10 @@ export class ControlDetailsComponent {
     private dialog: MatDialog,
     private location: Location,
     private riskRegistersService: riskRegistersService,
-    public ratingsService: RatingsService
+    public ratingsService: RatingsService,
+    public businessUnitsService: BusinessUnitsService,
+    public riskControlTypesService: RiskControlTypesService,
+    public frequenciesService: RiskControlFrequencesService,
   ) {}
 
   isDisabled: boolean = false;
@@ -98,7 +104,7 @@ export class ControlDetailsComponent {
           data: {
             id: '',
           },
-          panelClass: 'modal-sm',
+          panelClass: 'modal-md',
           autoFocus: false,
       });
       dialogRef.afterClosed().subscribe((r: any) => {
@@ -116,7 +122,7 @@ export class ControlDetailsComponent {
     let r = this.controlList[index];
     const dialogRef = this.dialog.open(ManageRiskControlComponent, {
       data: r,
-      panelClass: 'modal-sm',
+      panelClass: 'modal-md',
       autoFocus: false,
     });
     dialogRef.afterClosed().subscribe((r: any) => {

@@ -64,9 +64,7 @@
             <mat-form-field appearance="outline" hideRequiredMarker>
                 <mat-label>Risk Category</mat-label>
                 <mat-select placeholder="Select Option" formControlName="riskCategory">
-                    <mat-option value="Operational">Operational</mat-option>
-                    <mat-option value="Financial">Financial</mat-option>
-                    <mat-option value="Strategic">Strategic</mat-option>
+                    <mat-option *ngFor="let r of riskCategoriesService.riskCategoryList" [value]="r.id">{{r.description}}</mat-option>
                 </mat-select>
             </mat-form-field>
         </div>

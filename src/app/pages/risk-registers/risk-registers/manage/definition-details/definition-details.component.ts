@@ -25,6 +25,7 @@ import { riskRegistersService } from 'src/app/services/pages/risk-registers/risk
 import { StrategicPlanService } from 'src/app/services/pages/strategic-plan/strategic-plan.service';
 import { BusinessUnitsService } from 'src/app/services/store-service/business-units/business-units.service';
 import { FinancialYearsService } from 'src/app/services/store-service/finacial-years/financial-years.service';
+import { RiskCategoriesService } from 'src/app/services/store-service/risk-categories/risk-categories.service';
 export const MY_FORMATS = {
   parse: {
     dateInput: 'YYYY-MM-DD',
@@ -73,7 +74,8 @@ export class DefinitionDetailsComponent {
     public annualPerformancePlanService: annualPerformancePlanService,
     public strategicPlanService: StrategicPlanService,
     public businessUnitsService: BusinessUnitsService,
-    public financialYearsService: FinancialYearsService
+    public financialYearsService: FinancialYearsService,
+    public riskCategoriesService: RiskCategoriesService
   ) {}
 
   isDisabled: boolean = false;
