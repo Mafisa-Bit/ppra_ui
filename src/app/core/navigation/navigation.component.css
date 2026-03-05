@@ -203,10 +203,14 @@
         padding: 0px;
         height: 39px;
     }
+   
 
 }
 
 @media (max-width:992px) {
+     .navigation .header .rgt .account-chip p{
+        display: none;
+    }
     .search-box{
         display: none;
     }
