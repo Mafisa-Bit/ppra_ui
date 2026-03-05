@@ -76,7 +76,7 @@ export class ManageStrategicOutcomeComponent {
     }
 
     this.form = this.FormBuilder.group({
-      strategicOutcome: new FormControl(formData?.strategicOutcome || '', [Validators.required]),
+      strategicGoal: new FormControl(formData?.strategicGoal || '', [Validators.required]),
       goalStatement: new FormControl(formData?.goalStatement || '', [Validators.required]),
       goalOwner: new FormControl(formData?.goalOwner || '', [Validators.required]),
       priority: new FormControl(formData?.priority || '', [Validators.required]),

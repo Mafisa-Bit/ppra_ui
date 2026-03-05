@@ -88,6 +88,14 @@
                 <th mat-header-cell *matHeaderCellDef mat-sort-header>Objective Heading</th>
                 <td mat-cell *matCellDef="let r"> {{r.objectiveHeading}} </td>
             </ng-container>
+            <ng-container matColumnDef="programme">
+                <th mat-header-cell *matHeaderCellDef mat-sort-header>Programme</th>
+                <td mat-cell *matCellDef="let r"> {{programmesService.getProgrammeDataById(r.programme)?.name + ' - ' + programmesService.getProgrammeDataById(r.programme)?.description}} </td>
+            </ng-container>
+            <ng-container matColumnDef="goalOwner">
+                <th mat-header-cell *matHeaderCellDef mat-sort-header>Owner</th>
+                <td mat-cell *matCellDef="let r"> {{businessUnitsService.getBusinessUnitDataById(r.goalOwner)?.businessUnit + ' - ' + businessUnitsService.getBusinessUnitDataById(r.goalOwner)?.riskOwner }}</td>
+            </ng-container>
             <ng-container matColumnDef="dateCreated">
                 <th mat-header-cell *matHeaderCellDef mat-sort-header>Date Created</th>
                 <td mat-cell *matCellDef="let r"> {{r.dateCreated}} </td>

@@ -138,7 +138,7 @@ export class ActionPlanDetailsComponent {
       if (r && r.isConfirmed) {
         console.log('Updated Action Plan: ', r.formData);
         this.actionPlanList = this.actionPlanList.map((item: any, i: number) => 
-          i === index ? r.formData : item
+          i === index ? { ...item, ...r.formData } : item
         );
         console.log('actionPlanList: ', this.actionPlanList);
       }

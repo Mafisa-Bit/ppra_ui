@@ -1,5 +1,5 @@
 import { CommonModule, Location } from '@angular/common';
-import { Component, EventEmitter, Output, OnInit, ViewChild } from '@angular/core';
+import { Component, EventEmitter, Output, OnInit, ViewChild, Injectable } from '@angular/core';
 import {
   FormBuilder,
   FormControl,
@@ -10,7 +10,7 @@ import {
 } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCheckboxModule } from '@angular/material/checkbox';
-import { MatNativeDateModule } from '@angular/material/core';
+import { MatNativeDateModule, MAT_DATE_FORMATS, DateAdapter, NativeDateAdapter } from '@angular/material/core';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatDialog } from '@angular/material/dialog';
 import { MatExpansionModule } from '@angular/material/expansion';
@@ -33,15 +33,33 @@ import { BusinessUnitsService } from 'src/app/services/store-service/business-un
 
 export const MY_FORMATS = {
   parse: {
-    dateInput: 'YYYY-MM-DD',
+    dateInput: 'YYYY',
   },
   display: {
-    dateInput: 'DD/MM/YYYY',
+    dateInput: 'YYYY',
     monthYearLabel: 'YYYY',
-    dateA11yLabel: 'LL',
+    dateA11yLabel: 'YYYY',
     monthYearA11yLabel: 'YYYY',
   },
 };
+
+@Injectable()
+export class YearOnlyDateAdapter extends NativeDateAdapter {
+  override format(date: Date, displayFormat: Object): string {
+    if (displayFormat === 'YYYY') {
+      return date.getFullYear().toString();
+    }
+    return super.format(date, displayFormat);
+  }
+
+  override parse(value: any): Date | null {
+    const year = parseInt(value, 10);
+    if (!isNaN(year)) {
+      return new Date(year, 0, 1);
+    }
+    return super.parse(value);
+  }
+}
 
 @Component({
   selector: 'app-strategic-plan-manage',
@@ -63,6 +81,10 @@ export const MY_FORMATS = {
     MatTableModule,
     MatPaginatorModule,
     MatSortModule,
+  ],
+  providers: [
+    { provide: MAT_DATE_FORMATS, useValue: MY_FORMATS },
+    { provide: DateAdapter, useClass: YearOnlyDateAdapter }
   ],
   templateUrl: './strategic-plan-manage.component.html',
   styleUrl: './strategic-plan-manage.component.css'
@@ -88,7 +110,7 @@ export class StrategicPlanManageComponent {
    // Table columns
   displayedColumns: string[] = [
     'id',
-    'strategicOutcome', 
+    'strategicGoal', 
     'goalStatement', 
     'goalOwner',
     'actions', 
@@ -105,8 +127,15 @@ export class StrategicPlanManageComponent {
       this.strategicOutcomeList = formData.strategicOutcomeList;
       isFinancialYearFieldDisabled = true;
     }
+    
+    // Convert year number back to Date object for datepicker
+    let startDateValue:any = '';
+    if (formData?.financialYearStart) {
+      startDateValue = new Date(formData.financialYearStart, 0, 1);
+    }
+    
     this.form = this.FormBuilder.group({
-      financialYearStart: new FormControl({value: formData?.financialYearStart || '', disabled: false }, [Validators.required]),
+      financialYearStart: new FormControl({value: startDateValue, disabled: false }, [Validators.required]),
       financialYearEnd: new FormControl({value: formData?.financialYearEnd || '', disabled: true }, [Validators.required]),
     });
 
@@ -174,7 +203,7 @@ export class StrategicPlanManageComponent {
       if (r && r.isConfirmed) {
         console.log('Updated Control: ', r.formData);
         this.strategicOutcomeList = this.strategicOutcomeList.map((item: any, i: number) => 
-          i === index ? r.formData : item
+          i === index ? { ...item, ...r.formData } : item
         );
         console.log('strategicOutcomeList: ', this.strategicOutcomeList);
       }
@@ -197,6 +226,12 @@ export class StrategicPlanManageComponent {
     return `G${sequentialNumber}-${currentYear}`;
   }
 
+  chosenYearHandler(normalizedYear: Date, datepicker: any) {
+    const ctrlValue = new Date(normalizedYear);
+    this.form.get('financialYearStart')?.setValue(ctrlValue);
+    datepicker.close();
+  }
+
 
   goBack(){
     this.location.back();
@@ -217,12 +252,6 @@ export class StrategicPlanManageComponent {
     // Add item
     if(this.getId() === ''){
   
-      // Check if strategic plan for the selected financial year already exists
-      let existingPlan = this.strategicPlanService.strategicPlanList.find((plan: any) => plan.financialYear === this.form.value.financialYear);
-      if(existingPlan){
-        this.modal.openFeedbackModal('A strategic plan for the selected financial year already exists', 'fa-light fa-circle-exclamation text-primary');
-        return;
-      }
       let newData = this.form.getRawValue();
       newData['financialYearStart'] = new Date(this.form.getRawValue().financialYearStart).getFullYear();
       let newId = this.strategicPlanService.strategicPlanList.length + 1;

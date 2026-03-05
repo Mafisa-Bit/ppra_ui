@@ -29,6 +29,7 @@ import { MatSortModule } from '@angular/material/sort';
 import { ProgrammesService } from 'src/app/services/store-service/programmes/programmes.service';
 import { FinancialYearsService } from 'src/app/services/store-service/finacial-years/financial-years.service';
 import { StrategicPlanService } from 'src/app/services/pages/strategic-plan/strategic-plan.service';
+import { BusinessUnitsService } from 'src/app/services/store-service/business-units/business-units.service';
 
 export const MY_FORMATS = {
   parse: {
@@ -80,6 +81,7 @@ export class ObjectivesManageComponent {
       public programmesService: ProgrammesService,
       public financialYearsService: FinancialYearsService,
       public strategicPlanService: StrategicPlanService,
+      public businessUnitsService: BusinessUnitsService
     
   ) {}
 
@@ -95,6 +97,7 @@ export class ObjectivesManageComponent {
       programme: new FormControl({value: formData?.programme || '', disabled: false }, [Validators.required]),
       objectiveHeading: new FormControl({value: formData?.objectiveHeading || '', disabled: false }, [Validators.required]),
       objectiveDescription: new FormControl({value: formData?.objectiveDescription || '', disabled: false }, [Validators.required]),
+      goalOwner: new FormControl({value: formData?.goalOwner || '', disabled: false }, [Validators.required]),
     });
 
   
@@ -163,7 +166,7 @@ export class ObjectivesManageComponent {
       let newData = this.form.getRawValue();
       let newId = this.objectivesService.objectiveList.length + 1;
       newData['id'] =  newId;
-      newData['objectiveId'] = 'ICT00-' + newId;
+      newData['objectiveId'] = 'SOP-00-' + newId;
       newData['dateCreated'] = this.dateUtilsService.getCurrentDate();
 
       console.log('Payload: ', newData);

@@ -123,7 +123,7 @@ export class ControlDetailsComponent {
       if (r && r.isConfirmed) {
         console.log('Updated Control: ', r.formData);
         this.controlList = this.controlList.map((item: any, i: number) => 
-          i === index ? r.formData : item
+          i === index ? { ...item, ...r.formData } : item
         );
         console.log('controlList: ', this.controlList);
       }

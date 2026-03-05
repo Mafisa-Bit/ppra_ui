@@ -17,7 +17,9 @@ import { modalService } from 'src/app/services/modal/modal.service';
 import { annualPerformancePlanService } from 'src/app/services/pages/annual-performance-plan/annual-performance-plan.service';
 import { ObjectivesService } from 'src/app/services/pages/objectives/objectives.service';
 import { RatingsService } from 'src/app/services/ratings/ratings.service';
+import { BusinessUnitsService } from 'src/app/services/store-service/business-units/business-units.service';
 import { FinancialYearsService } from 'src/app/services/store-service/finacial-years/financial-years.service';
+import { ProgrammesService } from 'src/app/services/store-service/programmes/programmes.service';
 import { userService } from 'src/app/services/user/user.service';
 
 @Component({
@@ -48,7 +50,9 @@ constructor(
     public userService: userService,
     private modal: modalService,
     private objectivesService: ObjectivesService,
-    public financialYearsService: FinancialYearsService
+    public financialYearsService: FinancialYearsService,
+    public businessUnitsService: BusinessUnitsService,
+    public programmesService: ProgrammesService
   ) {}
 
 
@@ -56,6 +60,8 @@ constructor(
   displayedColumns: string[] = [
     'objectiveId',
     'objectiveHeading',
+    'programme',
+    'goalOwner',
     'dateCreated',
     'actions', 
   ];
