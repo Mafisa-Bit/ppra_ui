@@ -82,7 +82,7 @@
         <table mat-table [dataSource]="getStrategicPlanList()" class="mat-elevation-8" matSort>
             <ng-container matColumnDef="id">
                 <th mat-header-cell *matHeaderCellDef mat-sort-header>#</th>
-                <td mat-cell *matCellDef="let r"> {{r.id}} </td>
+                <td mat-cell *matCellDef="let r"> {{r.strategicPlanId}} </td>
             </ng-container>
             <ng-container matColumnDef="financialYear">
                 <th mat-header-cell *matHeaderCellDef mat-sort-header>Financial Year</th>
