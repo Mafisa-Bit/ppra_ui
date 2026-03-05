@@ -1520,8 +1520,9 @@ html body {
   font-size: 60px;
   width: 60px;
   height: 60px;
-  margin-bottom: 0px;
+  margin-bottom: 10px;
   color: var(--primary);
+  display: block;
 }
 
 .mat-mdc-table .no-data-text {
