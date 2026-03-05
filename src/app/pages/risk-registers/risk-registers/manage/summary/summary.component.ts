@@ -30,6 +30,7 @@ import { StrategicPlanService } from 'src/app/services/pages/strategic-plan/stra
 import { RatingsService } from 'src/app/services/ratings/ratings.service';
 import { BusinessUnitsService } from 'src/app/services/store-service/business-units/business-units.service';
 import { FinancialYearsService } from 'src/app/services/store-service/finacial-years/financial-years.service';
+import { RiskCategoriesService } from 'src/app/services/store-service/risk-categories/risk-categories.service';
 import { RiskControlFrequencesService } from 'src/app/services/store-service/risk-control-frequences/risk-control-frequences.service';
 import { RiskControlTypesService } from 'src/app/services/store-service/risk-control-types/risk-control-types.service';
 import { userService } from 'src/app/services/user/user.service';
@@ -89,7 +90,8 @@ export class SummaryComponent implements DoCheck {
     private financialYearsService: FinancialYearsService,
     public businessUnitsService: BusinessUnitsService,
     public frequenciesService: RiskControlFrequencesService,
-    public riskControlTypesService: RiskControlTypesService
+    public riskControlTypesService: RiskControlTypesService,
+    public riskCategoriesService: RiskCategoriesService
   ) {}
 
   data: any = null;

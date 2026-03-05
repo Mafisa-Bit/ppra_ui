@@ -42,7 +42,7 @@
                 </tr>
                 <tr>
                   <th>Risk Category:</th>
-                  <td>{{ data['definitionDetails'] && data['definitionDetails']['riskCategory'] !== '' ? data['definitionDetails']['riskCategory'] : 'Not provided' }}</td>
+                  <td>{{ data['definitionDetails'] && data['definitionDetails']['riskCategory'] !== '' ? riskCategoriesService.getRiskCategoryDataById(data['definitionDetails']['riskCategory'])?.['description'] : 'Not provided' }}</td>
                 </tr>
                 <tr>
                   <th>Business Unit:</th>

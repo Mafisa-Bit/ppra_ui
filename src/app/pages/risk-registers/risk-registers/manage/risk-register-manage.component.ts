@@ -128,7 +128,7 @@ export class RiskRegisterManageComponent {
       this.riskRegistersService.riskRegisterData = formData;
       return;
     }
-    this.riskRegistersService.riskRegisterData = {};
+    this.riskRegistersService.clearData();
   }
 
   ngOnInit() {
