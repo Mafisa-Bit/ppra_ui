@@ -23,13 +23,14 @@ export class dateUtilsService {
   }
 
   /**
-   * Formats a given date/time input into a standard string format: `YYYY-MM-DD HH:MM`.
+   * Formats a given date/time input into a standard string format: `YYYY-MM-DD HH:MM` or `YYYY-MM-DD`.
    * If the input is `null`, `undefined`, or an empty string, the original value is returned.
    * Otherwise, the input is parsed as a date and formatted accordingly.
    * @param dateTime - The date/time value to format. Can be a string, number, or Date object.
-   * @returns The formatted date string in `YYYY-MM-DD HH:MM` format, or the original value if input is invalid.
+   * @param showTime - Optional flag to include time in the output (default: true).
+   * @returns The formatted date string in `YYYY-MM-DD HH:MM` or `YYYY-MM-DD` format, or the original value if input is invalid.
    */
-  getStandardDateFormat(dateTime: any) {
+  getStandardDateFormat(dateTime: any, showTime: boolean = true) {
     if (dateTime == null || dateTime === '' || dateTime === undefined) {
       return dateTime;
     }
@@ -52,7 +53,10 @@ export class dateUtilsService {
     
     let formattedDate = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
     
-    formattedDate += ` ${String(date.getHours()).padStart(2, '0')}:${String(date.getMinutes()).padStart(2, '0')}`;
+    if (showTime) {
+      formattedDate += ` ${String(date.getHours()).padStart(2, '0')}:${String(date.getMinutes()).padStart(2, '0')}`;
+    }
+    
     return formattedDate;
   }
 }

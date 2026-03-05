@@ -170,6 +170,8 @@ export class ManageActionPlanComponent {
       return;
     }
     let formData = this.form.getRawValue();
+    formData['startDate'] = moment(formData['startDate']).format('YYYY-MM-DD');
+    formData['dueDate'] = moment(formData['dueDate']).format('YYYY-MM-DD');
     formData['file'] = this.file;
     this.dialogRef.close({ isConfirmed: true,  formData: formData });
   
