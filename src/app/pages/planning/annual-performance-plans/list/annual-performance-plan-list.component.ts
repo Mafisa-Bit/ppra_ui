@@ -68,10 +68,8 @@ constructor(
   }
 
   getFinancialYearData(id: number){
-
     let strategicPlanData = this.strategicPlanService.getStrategicPlanDataById(id);
-    let yearData = this.financialYearsService.getFinancialYearDataById(strategicPlanData.financialYear);
-    return yearData?.name || '';
+    return strategicPlanData?.financialYearStart + ' - ' + strategicPlanData?.financialYearEnd || '';
   }
 
   applyFilter(){
