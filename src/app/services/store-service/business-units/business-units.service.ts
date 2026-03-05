@@ -76,111 +76,6 @@ export class BusinessUnitsService {
       riskOwner: 'Chief Corporate Support Officer: Jonathan Thekiso',
       champion: 'Caiphus Molepo',
       abbr: 'FM'
-    },
-    {
-      id: 11,
-      businessUnit: '',
-      riskOwner: '',
-      champion: '',
-      abbr: ''
-    },
-    {
-      id: 12,
-      businessUnit: '',
-      riskOwner: '',
-      champion: '',
-      abbr: ''
-    },
-    {
-      id: 13,
-      businessUnit: '',
-      riskOwner: '',
-      champion: '',
-      abbr: ''
-    },
-    {
-      id: 14,
-      businessUnit: '',
-      riskOwner: '',
-      champion: '',
-      abbr: ''
-    },
-    {
-      id: 15,
-      businessUnit: '',
-      riskOwner: '',
-      champion: '',
-      abbr: ''
-    },
-    {
-      id: 16,
-      businessUnit: '',
-      riskOwner: '',
-      champion: '',
-      abbr: ''
-    },
-    {
-      id: 17,
-      businessUnit: '',
-      riskOwner: '',
-      champion: '',
-      abbr: ''
-    },
-    {
-      id: 18,
-      businessUnit: '',
-      riskOwner: '',
-      champion: '',
-      abbr: ''
-    },
-    {
-      id: 19,
-      businessUnit: '',
-      riskOwner: '',
-      champion: '',
-      abbr: ''
-    },
-    {
-      id: 20,
-      businessUnit: '',
-      riskOwner: '',
-      champion: '',
-      abbr: ''
-    },
-    {
-      id: 21,
-      businessUnit: '',
-      riskOwner: '',
-      champion: '',
-      abbr: ''
-    },
-    {
-      id: 22,
-      businessUnit: '',
-      riskOwner: '',
-      champion: '',
-      abbr: ''
-    },
-    {
-      id: 23,
-      businessUnit: '',
-      riskOwner: '',
-      champion: '',
-      abbr: ''
-    },
-    {
-      id: 24,
-      businessUnit: '',
-      riskOwner: '',
-      champion: '',
-      abbr: ''
-    },
-    {
-      id: 25,
-      businessUnit: '',
-      riskOwner: '',
-      champion: '',
-      abbr: ''
     }
   ]
 
@@ -191,8 +86,10 @@ export class BusinessUnitsService {
       // Handle case when business unit is not found
       return {
         id: 0,
-        name: '',
-        description: ''
+        businessUnit: '',
+        riskOwner: '',
+        champion: '',
+        abbr: ''
       }
     }
     return businessUnitData;
