@@ -5,7 +5,7 @@ tr td:last-child{
 
 tr th:first-child,
 tr td:first-child{
-    width: 50px;
+    width: 100px;
 }
 
 tr th:nth-child(3),
