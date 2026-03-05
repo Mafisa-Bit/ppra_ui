@@ -1,3 +1,8 @@
 ::ng-deep .no-data-container {
     padding: 40px 20px;
 }
+
+::ng-deep .mat-mdc-tab.mdc-tab:first-child {
+    padding: 0px;
+    min-width: unset;
+}
