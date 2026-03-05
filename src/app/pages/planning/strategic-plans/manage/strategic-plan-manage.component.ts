@@ -256,7 +256,7 @@ export class StrategicPlanManageComponent {
       newData['financialYearStart'] = new Date(this.form.getRawValue().financialYearStart).getFullYear();
       let newId = this.strategicPlanService.strategicPlanList.length + 1;
       newData['id'] =  newId;
-      newData['strategicPlanId'] = 'SP-' + newId;
+      newData['strategicPlanId'] = 'SP-00-' + newId;
       newData['strategicOutcomeList'] = this.strategicOutcomeList;
       newData['dateCreated'] = this.dateUtilsService.getCurrentDate();
 
