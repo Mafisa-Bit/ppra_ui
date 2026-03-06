@@ -94,7 +94,7 @@
             </ng-container>
             <ng-container matColumnDef="goalOwner">
                 <th mat-header-cell *matHeaderCellDef mat-sort-header>Owner</th>
-                <td mat-cell *matCellDef="let r"> {{businessUnitsService.getBusinessUnitDataById(r.goalOwner)?.businessUnit + ' - ' + businessUnitsService.getBusinessUnitDataById(r.goalOwner)?.riskOwner }}</td>
+                <td mat-cell *matCellDef="let r"> {{businessUnitsService.getBusinessUnitDataById(r.goalOwner)?.businessUnit }}</td>
             </ng-container>
             <ng-container matColumnDef="dateCreated">
                 <th mat-header-cell *matHeaderCellDef mat-sort-header>Date Created</th>

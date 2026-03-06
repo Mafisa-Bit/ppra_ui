@@ -57,7 +57,7 @@
 
                         <ng-container matColumnDef="goalOwner">
                             <th mat-header-cell *matHeaderCellDef mat-sort-header>Goal Owner</th>
-                            <td mat-cell *matCellDef="let r"> {{businessUnitsService.getBusinessUnitDataById(r.id)?.businessUnit + ' - ' + businessUnitsService.getBusinessUnitDataById(r.id)?.riskOwner }} </td>
+                            <td mat-cell *matCellDef="let r"> {{businessUnitsService.getBusinessUnitDataById(r.id)?.businessUnit }} </td>
                         </ng-container>
                         <ng-container matColumnDef="actions">   
                             <th mat-header-cell *matHeaderCellDef> Actions </th>
