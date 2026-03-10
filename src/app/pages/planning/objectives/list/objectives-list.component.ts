@@ -62,7 +62,8 @@ constructor(
     'objectiveHeading',
     'programme',
     'goalOwner',
-    'dateCreated',
+    'overallRiskPerformance',
+    'overdue',
     'actions', 
   ];
   

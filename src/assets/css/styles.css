@@ -428,7 +428,9 @@ button.addmore{
   justify-content: flex-start;
   height: 48px !important;
 }
-
+.nowrap{
+  white-space: nowrap!important;
+}
 i {
   color: var(--text);
 }

@@ -260,6 +260,7 @@
                     </mat-action-row>
                 </mat-expansion-panel>
             </mat-accordion>
+            
             <div class="col-12" *ngIf="!isDisabled">
                 <button mat-stroked-button class="addmore mb-20" color="" type="button" (click)="addNewItem()" *ngIf="strategicOutcomeList.length < 10">
                     <i class="fa-regular fa-circle-plus text-primary"></i>Add {{ strategicOutcomeList.length > 0 ? 'another' : '' }} strategic goal / outcome

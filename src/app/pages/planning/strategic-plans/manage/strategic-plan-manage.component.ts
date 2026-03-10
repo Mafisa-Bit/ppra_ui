@@ -33,31 +33,36 @@ import { BusinessUnitsService } from 'src/app/services/store-service/business-un
 
 export const MY_FORMATS = {
   parse: {
-    dateInput: 'YYYY',
+    dateInput: 'DD/MM/YYYY',
   },
   display: {
-    dateInput: 'YYYY',
+    dateInput: 'DD/MM/YYYY',
     monthYearLabel: 'YYYY',
-    dateA11yLabel: 'YYYY',
+    dateA11yLabel: 'DD/MM/YYYY',
     monthYearA11yLabel: 'YYYY',
   },
 };
 
 @Injectable()
-export class YearOnlyDateAdapter extends NativeDateAdapter {
+export class CustomDateAdapter extends NativeDateAdapter {
   override format(date: Date, displayFormat: Object): string {
-    if (displayFormat === 'YYYY') {
-      return date.getFullYear().toString();
-    }
-    return super.format(date, displayFormat);
+    const day = date.getDate();
+    const month = date.getMonth() + 1;
+    const year = date.getFullYear();
+    return `${day.toString().padStart(2, '0')}/${month.toString().padStart(2, '0')}/${year}`;
   }
 
   override parse(value: any): Date | null {
-    const year = parseInt(value, 10);
-    if (!isNaN(year)) {
-      return new Date(year, 0, 1);
+    if (typeof value === 'string') {
+      const parts = value.split('/');
+      if (parts.length === 3) {
+        const day = parseInt(parts[0], 10);
+        const month = parseInt(parts[1], 10) - 1;
+        const year = parseInt(parts[2], 10);
+        return new Date(year, month, day);
+      }
     }
-    return super.parse(value);
+    return null;
   }
 }
 
@@ -84,7 +89,7 @@ export class YearOnlyDateAdapter extends NativeDateAdapter {
   ],
   providers: [
     { provide: MAT_DATE_FORMATS, useValue: MY_FORMATS },
-    { provide: DateAdapter, useClass: YearOnlyDateAdapter }
+    { provide: DateAdapter, useClass: CustomDateAdapter },
   ],
   templateUrl: './strategic-plan-manage.component.html',
   styleUrl: './strategic-plan-manage.component.css'
@@ -128,49 +133,31 @@ export class StrategicPlanManageComponent {
       isFinancialYearFieldDisabled = true;
     }
     
-    // Convert year number back to Date object for datepicker
-    let startDateValue:any = '';
-    if (formData?.financialYearStart) {
-      startDateValue = new Date(formData.financialYearStart, 0, 1);
-    }
+    // Convert financialYearStart from DD/MM/YYYY string to Date object for datepicker
     
     this.form = this.FormBuilder.group({
-      financialYearStart: new FormControl({value: startDateValue, disabled: false }, [Validators.required]),
+      financialYearStart: new FormControl({value: formData?.financialYearStart || '', disabled: false }, [Validators.required]),
       financialYearEnd: new FormControl({value: formData?.financialYearEnd || '', disabled: true }, [Validators.required]),
     });
 
     // Subscribe to financialYearStart changes to autopopulate financialYearEnd (5-year plan)
     this.form.get('financialYearStart')?.valueChanges.subscribe((startDate: Date) => {
       if (startDate) {
-        const startYear = new Date(startDate).getFullYear();
-        const endYear = startYear + 5;
+        const endDate = new Date(startDate);
+        endDate.setFullYear(endDate.getFullYear() + 5);
         
-        this.form.get('financialYearEnd')?.setValue(endYear, { emitEvent: false });
+        // Format as DD/MM/YYYY to match the display format
+        const day = String(endDate.getDate()).padStart(2, '0');
+        const month = String(endDate.getMonth() + 1).padStart(2, '0');
+        const year = endDate.getFullYear();
+        const formattedDate = `${day}/${month}/${year}`;
+        
+        this.form.patchValue({
+          financialYearEnd: formattedDate
+        });
       }
     });
   }
-
-  // handleFinancialYear(value: any){
-  //     // Check if strategic plan for the selected financial year already exists
-  //     let existingPlan = this.strategicPlanService.strategicPlanList.find((plan: any) => plan.financialYear === value);
-  //     if(existingPlan){
-  //       let dialogRef = this.modal.openConfirmationModal('A strategic plan for the selected financial year already exists, do you want to edit the existing plan?');
-  //       dialogRef.afterClosed().subscribe((r: any) => {
-  //         if(r && r.isConfirmed){
-  //           this.router.navigate(['/planning/strategic-plans/manage'], { queryParams: { id: existingPlan.id }, replaceUrl: true });
-
-  //           setTimeout(() => {
-  //             this.initFormGroup();
-  //           }, 200);
-  //         } else {
-  //           this.form.get('financialYear')?.setValue('');
-  //         }
-  //       });
-  //       return;
-  //     }
-  //     this.router.navigate(['/planning/strategic-plans/manage'], {replaceUrl: true});
-  //     this.strategicOutcomeList = []
-  // }
  
   addNewItem(){
     const dialogRef = this.dialog.open(ManageStrategicOutcomeComponent, {
@@ -219,28 +206,29 @@ export class StrategicPlanManageComponent {
     }
     return id;
   }
-      getReference():string{
-      let id = this.getId();
-      let data = this.strategicPlanService.strategicPlanList.find((o: any) => o.id.toString() == id.toString());
-      if(data && data.strategicPlanId){
-        return "Ref No: " +  data.strategicPlanId;
-      } 
-      return '';
-    }
+  getReference():string{
+    let id = this.getId();
+    let data = this.strategicPlanService.strategicPlanList.find((o: any) => o.id.toString() == id.toString());
+    if(data && data.strategicPlanId){
+      return "Ref No: " +  data.strategicPlanId;
+    } 
+    return '';
+  }
 
   generateUniqueGoalId(): string {
-    const currentYear = this.form.value.financialYear ? this.financialYearsService.getFinancialYearDataById(this.form.value.financialYear).name : '';
+     let newData = this.form.getRawValue();
+ 
+    // Format dates to YYYY-MM-DD
+    newData.financialYearStart = this.dateUtilsService.getStandardDateFormat(newData.financialYearStart, false);
+    newData.financialYearEnd = this.dateUtilsService.getStandardDateFormat(newData.financialYearEnd, false);
+
+          
+    let startYear = newData.financialYearStart.substring(2, 4)
+    let endYear = newData.financialYearEnd.substring(2, 4);
+
     const sequentialNumber = (this.strategicOutcomeList.length + 1).toString().padStart(3, '0');
-    return `G${sequentialNumber}-${currentYear}`;
+    return `G${sequentialNumber}-FY${startYear}/${endYear}`;
   }
-
-  chosenYearHandler(normalizedYear: Date, datepicker: any) {
-    const ctrlValue = new Date(normalizedYear);
-    this.form.get('financialYearStart')?.setValue(ctrlValue);
-    datepicker.close();
-  }
-
-
   goBack(){
     this.location.back();
   }
@@ -259,12 +247,20 @@ export class StrategicPlanManageComponent {
       
     // Add item
     if(this.getId() === ''){
-  
-      let newData = this.form.getRawValue();
-      newData['financialYearStart'] = new Date(this.form.getRawValue().financialYearStart).getFullYear();
       let newId = this.strategicPlanService.strategicPlanList.length + 1;
+      let newData = this.form.getRawValue();
+ 
+      // Format dates to YYYY-MM-DD
+      newData.financialYearStart = this.dateUtilsService.getStandardDateFormat(newData.financialYearStart, false);
+      newData.financialYearEnd = this.dateUtilsService.getStandardDateFormat(newData.financialYearEnd, false);
+
+           
+      let startYear = newData.financialYearStart.substring(2, 4)
+      let endYear = newData.financialYearEnd.substring(2, 4);
+      let strategicPlanId = `SP-FY${startYear}/${endYear}`;
+
       newData['id'] =  newId;
-      newData['strategicPlanId'] = 'SP-00-' + newId;
+      newData['strategicPlanId'] = strategicPlanId;
       newData['strategicOutcomeList'] = this.strategicOutcomeList;
       newData['dateCreated'] = this.dateUtilsService.getCurrentDate();
 
@@ -286,7 +282,16 @@ export class StrategicPlanManageComponent {
     this.strategicPlanService.strategicPlanList = this.strategicPlanService.strategicPlanList.map((o: any) => {
       if(o.id.toString() == this.getId().toString()){
         let updatedData = this.form.getRawValue();
-        updatedData['financialYearStart'] = new Date(this.form.getRawValue().financialYearStart).getFullYear();
+        // Format dates to YYYY-MM-DD
+        updatedData.financialYearStart = this.dateUtilsService.getStandardDateFormat(updatedData.financialYearStart, false);
+        updatedData.financialYearEnd = this.dateUtilsService.getStandardDateFormat(updatedData.financialYearEnd, false);
+
+            
+        let startYear = updatedData.financialYearStart.substring(2, 4)
+        let endYear = updatedData.financialYearEnd.substring(2, 4);
+        let strategicPlanId = `SP-FY${startYear}/${endYear}`;
+        updatedData['strategicPlanId'] = strategicPlanId;
+
         updatedData['strategicOutcomeList'] = this.strategicOutcomeList;
         return { ...o, ...updatedData };
       }

@@ -10,8 +10,8 @@ export class sideMenuService {
   ) { }
 
   isShowSideMenu(): boolean {
-    const currentUrl = this.routerService.getUrlPath();
-    // Hide side menu on auth page
+    let currentUrl = this.routerService.getUrlPath();
+    // Hide side menu on auth page.
     if (currentUrl === '/auth') {
       return false;
     }

@@ -90,17 +90,20 @@
             </ng-container>
             <ng-container matColumnDef="programme">
                 <th mat-header-cell *matHeaderCellDef mat-sort-header>Programme</th>
-                <td mat-cell *matCellDef="let r"> {{programmesService.getProgrammeDataById(r.programme)?.name + ' - ' + programmesService.getProgrammeDataById(r.programme)?.description}} </td>
+                <td mat-cell *matCellDef="let r"> {{r.programme.join(', ')}} </td>
             </ng-container>
             <ng-container matColumnDef="goalOwner">
                 <th mat-header-cell *matHeaderCellDef mat-sort-header>Owner</th>
-                <td mat-cell *matCellDef="let r"> {{businessUnitsService.getBusinessUnitDataById(r.goalOwner)?.businessUnit }}</td>
+                <td mat-cell *matCellDef="let r"> {{r.goalOwner.join(', ')}}</td>
             </ng-container>
-            <ng-container matColumnDef="dateCreated">
-                <th mat-header-cell *matHeaderCellDef mat-sort-header>Date Created</th>
-                <td mat-cell *matCellDef="let r"> {{r.dateCreated}} </td>
+            <ng-container matColumnDef="overallRiskPerformance">
+                <th mat-header-cell *matHeaderCellDef mat-sort-header>Overall Risk Performance</th>
+                <td mat-cell *matCellDef="let r"> {{r.overallRiskPerformance}} </td>
             </ng-container>
-
+            <ng-container matColumnDef="overdue">
+                <th mat-header-cell *matHeaderCellDef mat-sort-header>Overdue</th>
+                <td mat-cell *matCellDef="let r"> {{r.overdue}} </td>
+            </ng-container>
             <ng-container matColumnDef="actions">   
                 <th mat-header-cell *matHeaderCellDef> Actions </th>
                 <td mat-cell *matCellDef="let r">

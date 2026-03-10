@@ -94,6 +94,7 @@ export class ObjectivesManageComponent {
 
     this.form = this.FormBuilder.group({
       strategicPlan: new FormControl({value: formData?.strategicPlan || '', disabled: false }, [Validators.required]),
+      goal: new FormControl({value: formData?.goal || '', disabled: false }, [Validators.required]),
       programme: new FormControl({value: formData?.programme || '', disabled: false }, [Validators.required]),
       objectiveHeading: new FormControl({value: formData?.objectiveHeading || '', disabled: false }, [Validators.required]),
       objectiveDescription: new FormControl({value: formData?.objectiveDescription || '', disabled: false }, [Validators.required]),
@@ -101,6 +102,15 @@ export class ObjectivesManageComponent {
     });
 
   
+  }
+
+  getGoalList(){
+    let strategicPlanId = this.form?.get('strategicPlan')?.value;
+    let strategicPlanData = this.strategicPlanService.strategicPlanList.find((s: any) => s.id.toString() === strategicPlanId.toString());
+    if(strategicPlanData){
+      return strategicPlanData.strategicOutcomeList || [];
+    }
+    return [];
   }
 
   // handleFinancialYear(value: any){
