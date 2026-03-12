@@ -88,10 +88,6 @@
                 <th mat-header-cell *matHeaderCellDef mat-sort-header>Objective Heading</th>
                 <td mat-cell *matCellDef="let r"> {{r.objectiveHeading}} </td>
             </ng-container>
-            <ng-container matColumnDef="programme">
-                <th mat-header-cell *matHeaderCellDef mat-sort-header>Programme</th>
-                <td mat-cell *matCellDef="let r"> {{r.programme.join(', ')}} </td>
-            </ng-container>
             <ng-container matColumnDef="goalOwner">
                 <th mat-header-cell *matHeaderCellDef mat-sort-header>Owner</th>
                 <td mat-cell *matCellDef="let r"> {{r.goalOwner.join(', ')}}</td>

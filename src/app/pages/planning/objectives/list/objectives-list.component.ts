@@ -60,7 +60,6 @@ constructor(
   displayedColumns: string[] = [
     'objectiveId',
     'objectiveHeading',
-    'programme',
     'goalOwner',
     'overallRiskPerformance',
     'overdue',

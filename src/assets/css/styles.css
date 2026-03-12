@@ -45,6 +45,9 @@
 .text-color {
   color: var(--text) !important;
 }
+.text-white{
+  color: #fff;
+}
 .primary {
   color: var(--primary) !important;
 }
@@ -149,6 +152,41 @@
   color: #866500!important;
 }
 
+
+.not-started-bg{
+  background-color: #000 !important;
+}
+.not-started-color{
+  color: #000 !important;
+}
+
+.just-started-bg{
+  background-color: #D4002A !important;
+}
+.just-started-color{
+  color: #D4002A !important;
+}
+
+.in-progress-bg{
+  background-color: #00B5FF !important;
+}
+.in-progress-color{
+  color: #00B5FF !important;
+}
+
+.almost-complete-bg{
+  background-color: #FFC003 !important;
+}
+.almost-complete-color{
+  color: #FFC003 !important;
+}
+
+.complete-bg{
+  background-color: #008001 !important;
+}
+.complete-color{
+  color: #008001 !important;
+}
 
 .mb-0 {
   margin-bottom: 0px !important;
@@ -605,6 +643,10 @@ mat-expansion-panel-header .icons i{
 
 .mat-mdc-tab-header{
   border-bottom: 1px solid var(--border)!important;
+}
+.mat-mdc-tab.mdc-tab:first-child {
+    padding: 0px!important;
+    min-width: unset!important;
 }
 .mat-mdc-tab-body-content,
 .mat-mdc-tab-body{
@@ -1745,6 +1787,157 @@ html body {
   max-width: 70%;
   text-align: center;
   margin: 0 auto;
+}
+
+.action-plan-table table{
+    border-collapse: collapse;
+}
+.action-plan-table table tr th:first-child,
+.action-plan-table table tr td:first-child{
+    width: 100%;
+    border-right: 1px solid var(--border);
+    padding-left: 0px;
+}
+.action-plan-table td,
+.action-plan-table th{
+    padding: 12px 8px!important;
+    border-bottom: 1px solid var(--border);
+    text-align: start;
+    height: 42px;
+}
+.action-plan-table table p{
+    margin: 0px;
+}
+
+.stat-card{
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 42px;
+}
+.stat-card p{
+    margin: 0px;
+}
+.stat-card .badge{
+    color: white;
+    display: inline-block;
+    padding: 5px 15px;
+    border-radius: 4px;
+    position: relative;
+    overflow: hidden;
+
+}
+.stat-card .badge::before{
+    background-color: #ccc;
+    position: absolute;
+    content: '';
+    left: 0px;
+    top: 0px;
+    width: 100%;
+    height: 100%;
+    opacity: 0.3;
+}
+.stat-card .badge p{
+    color: var(--text);
+}
+
+.dotted-parapraph{
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+.dotted-parapraph::before{
+    content: "";
+    width: 8px;
+    height: 15px;
+    background-color: #ccc;
+    margin-right: 10px;
+    border-radius: 4px;
+}
+.dotted-parapraph.color1::before{
+    background-color: #000;
+}
+.dotted-parapraph.color2::before{
+    background-color: #D4002A;
+}
+.dotted-parapraph.color3::before{
+    background-color: #00B5FF;
+}
+.dotted-parapraph.color4::before{
+    background-color: #FFC003;
+}
+.dotted-parapraph.color5::before{
+    background-color: #008001;
+}
+
+
+.detailed-action-plan-table{
+    width: 100%;
+    border-collapse: collapse;
+}
+.detailed-action-plan-table th, .detailed-action-plan-table td {
+    border: 1px solid var(--border);
+    padding: 10px;
+    text-align: left;
+}
+.detailed-action-plan-table th:first-child,
+.detailed-action-plan-table td:first-child{
+    width: 100%;
+}
+/* .detailed-action-plan-table thead th{
+  background-color: #f2f2f2;
+}
+.detailed-action-plan-table tbody tr:last-child td{
+  background-color: #f2f2f2;
+} */
+.detailed-action-plan-table .dotted-parapraph{
+  margin: 0px;
+  white-space: nowrap;
+}
+.detailed-action-plan-table .change{
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+.detailed-action-plan-table .change p{
+  margin: 0px;
+}
+.detailed-action-plan-table .change i{
+
+}
+.detailed-action-plan-filter{
+    border: 1px solid var(--border);
+    margin-bottom: 10px;
+}
+.detailed-action-plan-filter button{
+    border-radius: 0px;
+    border: 0px;
+    width: 100%;
+}
+.detailed-action-plan-filter button.active{
+  color: var(--primary);
+}
+.detailed-action-plan-filter .quarters{
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+}
+.detailed-action-plan-filter .quarters button{
+    width: 100%;
+}
+.detailed-action-plan-filter .months{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.detailed-action-plan-filter .months button{
+
+}
+.detailed-action-plan-filter .divider{
+  height: 10px;
+  width: 1px;
+  background-color: var(--border);
 }
 @media (max-width: 1600px) {
 
