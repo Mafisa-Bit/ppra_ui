@@ -74,8 +74,8 @@
                                     <div class="col-12 col-md-6">
                                         <mat-form-field appearance="outline" hideRequiredMarker>
                                             <mat-label>Linked Strategic Objective  #</mat-label>
-                                            <mat-select placeholder="Select Option" formControlName="linkedStrategicObjective" [multiple]="true" [placeholder]="getGoalList().length === 0 ? 'No objectives available' : 'Select options'">
-                                                <mat-option *ngFor="let r of getGoalList()" [value]="r.id">{{r.uniqueId + ' - ' + r.strategicGoal}}</mat-option>
+                                            <mat-select placeholder="Select Option" formControlName="linkedStrategicObjective" [multiple]="true" [placeholder]="objectivesService.objectiveList.length === 0 ? 'No objectives available' : 'Select option'">
+                                                <mat-option *ngFor="let r of objectivesService.objectiveList" [value]="r.id">{{r.objectiveId}}</mat-option>
                                             </mat-select>
                                         </mat-form-field>
                                     </div>

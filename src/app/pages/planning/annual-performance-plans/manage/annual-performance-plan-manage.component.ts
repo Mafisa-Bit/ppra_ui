@@ -29,6 +29,7 @@ import { FinancialYearsService } from 'src/app/services/store-service/finacial-y
 import { ProgrammesService } from 'src/app/services/store-service/programmes/programmes.service';
 import { ActionPlanReportComponent } from './action-plan-report/action-plan-report.component';
 import { MatDialog } from '@angular/material/dialog';
+import { ObjectivesService } from 'src/app/services/pages/objectives/objectives.service';
 
 export const MY_FORMATS = {
   parse: {
@@ -75,6 +76,7 @@ export class AnnualPerformancePlanManageComponent {
     public strategicPlanService: StrategicPlanService,
     public financialYearsService: FinancialYearsService,
     public programmesService: ProgrammesService,
+    public objectivesService: ObjectivesService,
     private dateUtilsService: dateUtilsService,
     private dialog: MatDialog,
     private location: Location
