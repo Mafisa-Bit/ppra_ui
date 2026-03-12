@@ -17,49 +17,11 @@
                     <mat-form-field appearance="outline" hideRequiredMarker>
                         <mat-label>Strategic Plan</mat-label>
                            <mat-select formControlName="strategicPlanId" placeholder="Select option">
-                            <mat-option *ngFor="let r of strategicPlanService.strategicPlanList" [value]="r.id">{{ r.strategicPlan }}</mat-option>
+                            <mat-option *ngFor="let r of strategicPlanService.strategicPlanList" [value]="r.id">{{ r.strategicPlanId }}</mat-option>
                             <mat-option *ngIf="strategicPlanService.strategicPlanList.length === 0" value="">No strategic plans available</mat-option>
                         </mat-select> 
                     </mat-form-field>
                 </div>
-
-               
-                <!-- <div class="col-12 col-lg-6" >
-                    <mat-form-field appearance="outline" hideRequiredMarker>
-                        <mat-label>Output Indicator</mat-label>
-                        <input type="text" matInput placeholder="Ex. ABC" formControlName="outputIndicator" >
-                    </mat-form-field>
-                </div>
-                <div class="col-12 col-lg-6" >
-                    <mat-form-field appearance="outline" hideRequiredMarker>
-                        <mat-label>Annual Target as per the approved AOP</mat-label>
-                        <input type="text" matInput placeholder="Ex. ABC" formControlName="annualTarget" >
-                    </mat-form-field>
-                </div>
-                <div class="col-12 col-lg-6" >
-                    <mat-form-field appearance="outline" hideRequiredMarker>
-                        <mat-label>Risk Appetite</mat-label>
-                        <mat-select formControlName="riskAppetite" placeholder="Select option" >
-                            <mat-option [value]="'Low'">Low</mat-option>
-                            <mat-option [value]="'Medium'">Medium</mat-option>
-                            <mat-option [value]="'High'">High</mat-option>
-                            <mat-option [value]="'Very High'">Very High</mat-option>
-                            <mat-option [value]="'Extreme'">Extreme</mat-option>
-                        </mat-select> 
-                    </mat-form-field>
-                </div>
-                <div class="col-12 col-lg-6" >
-                    <mat-form-field appearance="outline" hideRequiredMarker>
-                        <mat-label>Owner</mat-label>
-                        <mat-select formControlName="owner" placeholder="Select option" >
-                            <mat-option [value]="'Owner 1'">Owner 1</mat-option>
-                            <mat-option [value]="'Owner 2'">Owner 2</mat-option>
-                            <mat-option [value]="'Owner 3'">Owner 3</mat-option>
-                            <mat-option [value]="'Owner 4'">Owner 4</mat-option>
-                            <mat-option [value]="'Owner 5'">Owner 5</mat-option>
-                        </mat-select> 
-                    </mat-form-field>
-                </div> -->
                 
             </div>
 

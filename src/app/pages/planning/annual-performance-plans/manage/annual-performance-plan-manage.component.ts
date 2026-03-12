@@ -257,19 +257,12 @@ export class AnnualPerformancePlanManageComponent {
     (this.form.get('strategicOutcomeList') as FormArray).removeAt(index)
   }
 
-  getGoalList():any{
+  getGoalList(){
     let strategicPlanId = this.form?.get('strategicPlanId')?.value;
-    let item = this.form.value.strategicOutcomeList.filter((x: any) => x.id === strategicPlanId);
-
-    if(item.length > 0){
-      return item.strategicOutcomeList;
+    let strategicPlanData = this.strategicPlanService.strategicPlanList.find((s: any) => s.id.toString() === strategicPlanId.toString());
+    if(strategicPlanData){
+      return strategicPlanData.strategicOutcomeList || [];
     }
-    // let strategicPlanId = 
-  
-    // let strategicPlanData = this.strategicPlanService.strategicPlanList.find((s: any) => s.id.toString() === strategicPlanId.toString());
-    // if(strategicPlanData){
-    //   return strategicPlanData.strategicOutcomeList || [];
-    // }
     return [];
   }
 
