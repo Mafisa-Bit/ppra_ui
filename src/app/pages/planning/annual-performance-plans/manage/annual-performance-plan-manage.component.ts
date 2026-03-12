@@ -179,20 +179,20 @@ export class AnnualPerformancePlanManageComponent {
           outcomeIndicator: new FormControl({ value: item['outcomeIndicator'] || '', disabled: this.isDisabled }, [Validators.required]),
           riskAppetite: new FormControl({ value: item['riskAppetite'] || '', disabled: this.isDisabled }, [Validators.required]),
 
-          quarter1Target: new FormControl({ value: item['quarter1Target'] || '', disabled: this.isDisabled }, [Validators.required]),
-          quarter1Status: new FormControl({ value: item['quarter1Status'] || '', disabled: this.isQuarterStatusDisabled }, [Validators.required]),
+          quarter1Target: new FormControl({ value: item['quarter1Target'] || '', disabled: this.isDisabled }, [Validators.nullValidator]),
+          quarter1Status: new FormControl({ value: item['quarter1Status'] || '', disabled: this.isQuarterStatusDisabled }, [Validators.nullValidator]),
           quarter1ReasonForDeviations: new FormControl({ value: item['quarter1ReasonForDeviations'] || '', disabled: this.isDisabled }, [Validators.nullValidator]),
 
-          quarter2Target: new FormControl({ value: item['quarter2Target'] || '', disabled: this.isDisabled }, [Validators.required]),
-          quarter2Status: new FormControl({ value: item['quarter2Status'] || '', disabled: this.isQuarterStatusDisabled }, [Validators.required]),
+          quarter2Target: new FormControl({ value: item['quarter2Target'] || '', disabled: this.isDisabled }, [Validators.nullValidator]),
+          quarter2Status: new FormControl({ value: item['quarter2Status'] || '', disabled: this.isQuarterStatusDisabled }, [Validators.nullValidator]),
           quarter2ReasonForDeviations: new FormControl({ value: item['quarter2ReasonForDeviations'] || '', disabled: this.isDisabled }, [Validators.nullValidator]),
 
-          quarter3Target: new FormControl({ value: item['quarter3Target'] || '', disabled: this.isDisabled }, [Validators.required]),
-          quarter3Status: new FormControl({ value: item['quarter3Status'] || '', disabled: this.isQuarterStatusDisabled }, [Validators.required]),
+          quarter3Target: new FormControl({ value: item['quarter3Target'] || '', disabled: this.isDisabled }, [Validators.nullValidator]),
+          quarter3Status: new FormControl({ value: item['quarter3Status'] || '', disabled: this.isQuarterStatusDisabled }, [Validators.nullValidator]),
           quarter3ReasonForDeviations: new FormControl({ value: item['quarter3ReasonForDeviations'] || '', disabled: this.isDisabled }, [Validators.nullValidator]),
 
-          quarter4Target: new FormControl({ value: item['quarter4Target'] || '', disabled: this.isDisabled }, [Validators.required]),
-          quarter4Status: new FormControl({ value: item['quarter4Status'] || '', disabled: this.isQuarterStatusDisabled }, [Validators.required]),
+          quarter4Target: new FormControl({ value: item['quarter4Target'] || '', disabled: this.isDisabled }, [Validators.nullValidator]),
+          quarter4Status: new FormControl({ value: item['quarter4Status'] || '', disabled: this.isQuarterStatusDisabled }, [Validators.nullValidator]),
           quarter4ReasonForDeviations: new FormControl({ value: item['quarter4ReasonForDeviations'] || '', disabled: this.isDisabled }, [Validators.nullValidator]),
       });
       list.push(accordion);
@@ -212,20 +212,20 @@ export class AnnualPerformancePlanManageComponent {
       outcomeIndicator: new FormControl({ value: '', disabled: this.isDisabled }, [Validators.required]),
       riskAppetite: new FormControl({ value: '', disabled: this.isDisabled }, [Validators.required]),
 
-      quarter1Target: new FormControl({ value: '', disabled: this.isDisabled }, [Validators.required]),
-      quarter1Status: new FormControl({ value: '', disabled: this.isQuarterStatusDisabled }, [Validators.required]),
+      quarter1Target: new FormControl({ value: '', disabled: this.isDisabled }, [Validators.nullValidator]),
+      quarter1Status: new FormControl({ value: '', disabled: this.isQuarterStatusDisabled }, [Validators.nullValidator]),
       quarter1ReasonForDeviations: new FormControl({ value: '', disabled: this.isDisabled }, [Validators.nullValidator]),
 
-      quarter2Target: new FormControl({ value: '', disabled: this.isDisabled }, [Validators.required]),
-      quarter2Status: new FormControl({ value: '', disabled: this.isQuarterStatusDisabled }, [Validators.required]),
+      quarter2Target: new FormControl({ value: '', disabled: this.isDisabled }, [Validators.nullValidator]),
+      quarter2Status: new FormControl({ value: '', disabled: this.isQuarterStatusDisabled }, [Validators.nullValidator]),
       quarter2ReasonForDeviations: new FormControl({ value: '', disabled: this.isDisabled }, [Validators.nullValidator]),
 
-      quarter3Target: new FormControl({ value: '', disabled: this.isDisabled }, [Validators.required]),
-      quarter3Status: new FormControl({ value: '', disabled: this.isQuarterStatusDisabled }, [Validators.required]),
+      quarter3Target: new FormControl({ value: '', disabled: this.isDisabled }, [Validators.nullValidator]),
+      quarter3Status: new FormControl({ value: '', disabled: this.isQuarterStatusDisabled }, [Validators.nullValidator]),
       quarter3ReasonForDeviations: new FormControl({ value: '', disabled: this.isDisabled }, [Validators.nullValidator]),
       
-      quarter4Target: new FormControl({ value: '', disabled: this.isDisabled }, [Validators.required]),
-      quarter4Status: new FormControl({ value: '', disabled: this.isQuarterStatusDisabled }, [Validators.required]),
+      quarter4Target: new FormControl({ value: '', disabled: this.isDisabled }, [Validators.nullValidator]),
+      quarter4Status: new FormControl({ value: '', disabled: this.isQuarterStatusDisabled }, [Validators.nullValidator]),
       quarter4ReasonForDeviations: new FormControl({ value: '', disabled: this.isDisabled }, [Validators.nullValidator]),
     })
   }
