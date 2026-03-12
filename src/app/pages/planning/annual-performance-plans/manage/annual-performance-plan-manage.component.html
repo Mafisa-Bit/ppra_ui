@@ -301,7 +301,7 @@
                                                                         <td>4</td>
                                                                         <td>6</td>
                                                                         <td>2</td>
-                                                                        <td>1</td>
+                                                                        <td>12</td>
                                                                     </tr>
                                                                     <tr>
                                                                         <td>
@@ -310,7 +310,7 @@
                                                                         <td>7</td>
                                                                         <td>3</td>
                                                                         <td>5</td>
-                                                                        <td>1</td>
+                                                                        <td>15</td>
                                                                     </tr>
                                                                     <tr>
                                                                         <td>
@@ -319,7 +319,7 @@
                                                                         <td>4</td>
                                                                         <td>4</td>
                                                                         <td>1</td>
-                                                                        <td>3</td>
+                                                                        <td>9</td>
                                                                     </tr>
                                                                     <tr>
                                                                         <td>
@@ -328,7 +328,7 @@
                                                                         <td>4</td>
                                                                         <td>6</td>
                                                                         <td>4</td>
-                                                                        <td>1</td>
+                                                                        <td>14</td>
                                                                     </tr>
                                                                     <tr>
                                                                         <td>
@@ -337,7 +337,7 @@
                                                                         <td>2</td>
                                                                         <td>1</td>
                                                                         <td>6</td>
-                                                                        <td>3</td>
+                                                                        <td>9</td>
                                                                     </tr>
                                                                 </tbody>
                                                             </table>
@@ -405,7 +405,7 @@
                                                                         <td>4</td>
                                                                         <td>6</td>
                                                                         <td>2</td>
-                                                                        <td>1</td>
+                                                                        <td>12</td>
                                                                     </tr>
                                                                     <tr>
                                                                         <td>
@@ -414,7 +414,7 @@
                                                                         <td>7</td>
                                                                         <td>3</td>
                                                                         <td>5</td>
-                                                                        <td>1</td>
+                                                                        <td>15</td>
                                                                     </tr>
                                                                     <tr>
                                                                         <td>
@@ -423,7 +423,7 @@
                                                                         <td>4</td>
                                                                         <td>4</td>
                                                                         <td>1</td>
-                                                                        <td>3</td>
+                                                                        <td>9</td>
                                                                     </tr>
                                                                     <tr>
                                                                         <td>
@@ -432,7 +432,7 @@
                                                                         <td>4</td>
                                                                         <td>6</td>
                                                                         <td>4</td>
-                                                                        <td>1</td>
+                                                                        <td>14</td>
                                                                     </tr>
                                                                     <tr>
                                                                         <td>
@@ -441,7 +441,7 @@
                                                                         <td>2</td>
                                                                         <td>1</td>
                                                                         <td>6</td>
-                                                                        <td>3</td>
+                                                                        <td>9</td>
                                                                     </tr>
                                                                 </tbody>
                                                             </table>
@@ -509,7 +509,7 @@
                                                                         <td>4</td>
                                                                         <td>6</td>
                                                                         <td>2</td>
-                                                                        <td>1</td>
+                                                                        <td>12</td>
                                                                     </tr>
                                                                     <tr>
                                                                         <td>
@@ -518,7 +518,7 @@
                                                                         <td>7</td>
                                                                         <td>3</td>
                                                                         <td>5</td>
-                                                                        <td>1</td>
+                                                                        <td>15</td>
                                                                     </tr>
                                                                     <tr>
                                                                         <td>
@@ -527,7 +527,7 @@
                                                                         <td>4</td>
                                                                         <td>4</td>
                                                                         <td>1</td>
-                                                                        <td>3</td>
+                                                                        <td>9</td>
                                                                     </tr>
                                                                     <tr>
                                                                         <td>
@@ -536,7 +536,7 @@
                                                                         <td>4</td>
                                                                         <td>6</td>
                                                                         <td>4</td>
-                                                                        <td>1</td>
+                                                                        <td>14</td>
                                                                     </tr>
                                                                     <tr>
                                                                         <td>
@@ -545,7 +545,7 @@
                                                                         <td>2</td>
                                                                         <td>1</td>
                                                                         <td>6</td>
-                                                                        <td>3</td>
+                                                                        <td>9</td>
                                                                     </tr>
                                                                 </tbody>
                                                             </table>
@@ -566,113 +566,172 @@
                                         </div>
                                         <p><a [routerLink]="null" class="text-primary" (click)="openActionDetailedReport()"><u>Click here</u></a> to view full detailed report</p>
                                     </div>
-                                    <!-- <div class="col-12 col-md-3" >
-                                        <div class="htitle line mb-15 mt-10">
-                                            <div class="lft">
-                                                <p class="text-primary"><b>Quarter 2</b></p>
-                                            </div>
-                                        </div>
-                                        <div class="row">
-                                            <div class="col-12 col-md-12" >
-                                                <mat-form-field appearance="outline" hideRequiredMarker>
-                                                    <mat-label>Target %</mat-label>
-                                                    <input type="number" matInput placeholder="Ex. 10%" formControlName="quarter2Target" [value]="r.quarter2Target" >
-                                                </mat-form-field>
-                                            </div>
-                                            <div class="col-12 col-md-12" >
-                                                <mat-form-field appearance="outline" hideRequiredMarker>
-                                                    <mat-label>Status</mat-label>
-                                                    <mat-select formControlName="quarter2Status" placeholder="Select option" [value]="r.quarter2Status">
-                                                        <mat-option [value]="'Achieved'">Achieved</mat-option>
-                                                        <mat-option [value]="'Not Achieved'">Not Achieved</mat-option>
-                                                        <mat-option [value]="'Not Started'">Not Started</mat-option>
-                                                    </mat-select> 
-                                                </mat-form-field>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="col-12 col-md-3" >
-                                        <div class="htitle line mb-15 mt-10">
-                                            <div class="lft">
-                                                <p class="text-primary"><b>Quarter 3</b></p>
-                                            </div>
-                                        </div>
-                                        <div class="row">
-                                            <div class="col-12 col-md-12" >
-                                                <mat-form-field appearance="outline" hideRequiredMarker>
-                                                    <mat-label>Target %</mat-label>
-                                                    <input type="number" matInput placeholder="Ex. 10%" formControlName="quarter3Target" [value]="r.quarter3Target" >
-                                                </mat-form-field>
-                                            </div>
-                                            <div class="col-12 col-md-12" >
-                                                <mat-form-field appearance="outline" hideRequiredMarker>
-                                                    <mat-label>Status</mat-label>
-                                                    <mat-select formControlName="quarter3Status" placeholder="Select option" [value]="r.quarter3Status">
-                                                        <mat-option [value]="'Achieved'">Achieved</mat-option>
-                                                        <mat-option [value]="'Not Achieved'">Not Achieved</mat-option>
-                                                        <mat-option [value]="'Not Started'">Not Started</mat-option>
-                                                    </mat-select> 
-                                                </mat-form-field>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="col-12 col-md-3" >
-                                        <div class="htitle line mb-15 mt-10">
-                                            <div class="lft">
-                                                <p class="text-primary"><b>Quarter 4</b></p>
-                                            </div>
-                                        </div>
-                                        <div class="row">
-                                            <div class="col-12 col-md-12" >
-                                                <mat-form-field appearance="outline" hideRequiredMarker>
-                                                    <mat-label>Target %</mat-label>
-                                                    <input type="number" matInput placeholder="Ex. 10%" formControlName="quarter4Target" [value]="r.quarter4Status" >
-                                                </mat-form-field>
-                                            </div>
-                                            <div class="col-12 col-md-12" >
-                                                <mat-form-field appearance="outline" hideRequiredMarker>
-                                                    <mat-label>Status</mat-label>
-                                                    <mat-select formControlName="quarter4Status" placeholder="Select option" [value]="r.quarter4Status">
-                                                        <mat-option [value]="'Achieved'">Achieved</mat-option>
-                                                        <mat-option [value]="'Not Achieved'">Not Achieved</mat-option>
-                                                        <mat-option [value]="'Not Started'">Not Started</mat-option>
-                                                    </mat-select> 
-                                                </mat-form-field>
-                                            </div>
-                                        </div>
-                                    </div> -->
-
-                                        <!-- <div class="col-12 col-md-12">
-                                        <mat-form-field appearance="outline" hideRequiredMarker>
-                                            <mat-label>Reason for Deviations</mat-label>
-                                            <textarea matInput placeholder="Ex. ABC" formControlName="reasonForDeviations" [value]="r.reasonForDeviations" rows="7" [cdkTextareaAutosize]="true"></textarea>
-                                        </mat-form-field>
-                                    </div>
-                                    <div class="col-12 col-md-12">
-                                        <mat-form-field appearance="outline" hideRequiredMarker>
-                                            <mat-label>Corrective Action</mat-label>
-                                            <textarea matInput placeholder="Ex. ABC" formControlName="correctiveAction" [value]="r.correctiveAction" rows="7" [cdkTextareaAutosize]="true"></textarea>
-                                        </mat-form-field>
-                                    </div>
-
-                                    <div class="col-12 col-md-12">
-                                        <div class="htitle line mb-15 mt-10">
-                                            <div class="lft">
-                                                <p class="text-primary"><b>Evidence to support progress status</b></p>
-                                            </div>
-                                        </div>
-                                        <label class="upload-field" for="fileInput">
-                                            <p>File: {{r.file ? r.file.name : 'No file chosen'}}</p>
-                                            <button mat-stroked-button color="" class="" type="button">Upload File</button>
-                                            <input type="file" id="fileInput" (change)="onFileSelected($event, i)" />
-                                        </label>
-                                    </div> -->
-                                    
-                                    
                                 </div>
                             </mat-tab>
-                            <mat-tab label="Action Plans">
-                                
+                            <mat-tab label="Detailed Action Plan">
+                                <div class="detailed-action-plan-filter mt-10">
+                                    <div class="quarters">
+                                            <button mat-stroked-button color="" class="active">Q1</button>
+                                            <button mat-stroked-button color="">Q2</button>
+                                            <button mat-stroked-button color="">Q3</button>
+                                            <button mat-stroked-button color="">Q4</button>
+                                    </div> 
+                                    <div class="months">
+                                            <button mat-stroked-button color="" class="active">Jan</button>
+                                            <button mat-stroked-button color="">Feb</button>
+                                            <button mat-stroked-button color="">Mar</button>
+                                            <div class="divider"></div>
+                                            <button mat-stroked-button color="">Apr</button>
+                                            <button mat-stroked-button color="">May</button>
+                                            <button mat-stroked-button color="">Jun</button>
+                                            <div class="divider"></div>
+                                            <button mat-stroked-button color="">Jul</button>
+                                            <button mat-stroked-button color="">Aug</button>
+                                            <button mat-stroked-button color="">Sep</button>
+                                            <div class="divider"></div>
+                                            <button mat-stroked-button color="">Oct</button>
+                                            <button mat-stroked-button color="">Nov</button>
+                                            <button mat-stroked-button color="">Dec</button>
+                                    </div> 
+
+                                    </div>
+
+                                    <table class="detailed-action-plan-table">
+                                        <thead>
+                                            <tr>
+                                                <th>PPRA Programmes</th>
+                                                <th><p class="dotted-parapraph color5">Completed</p></th>
+                                                <th><p class="dotted-parapraph color4">Amost Complete</p></th>
+                                                <th><p class="dotted-parapraph color3">In Progress</p></th>
+                                                <th><p class="dotted-parapraph color2">Just started</p></th>
+                                                <th><p class="dotted-parapraph color1">Not started</p></th>
+                                                <th>Total</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>1. Customer Relations</td>
+                                                <td>1</td>
+                                                <td>1</td>
+                                                <td>1</td>
+                                                <td>1</td>
+                                                <td>1</td>
+                                                <td>5</td>
+                                            </tr>
+                                            <tr>
+                                                <td>2. Customer Relations</td>
+                                                <td>1</td>
+                                                <td>1</td>
+                                                <td>1</td>
+                                                <td>1</td>
+                                                <td>1</td>
+                                                <td>5</td>
+                                            </tr>
+                                            <tr>
+                                                <td>3. Stakeholder Management</td>
+                                                <td>1</td>
+                                                <td>1</td>
+                                                <td>1</td>
+                                                <td>1</td>
+                                                <td>1</td>
+                                                <td>4</td>
+                                            </tr>
+                                            <tr>
+                                                <td>4. ICT</td>
+                                                <td>1</td>
+                                                <td>1</td>
+                                                <td>1</td>
+                                                <td>1</td>
+                                                <td>1</td>
+                                                <td>4</td>
+                                            </tr>
+                                            <tr>
+                                                <td>5. Finance</td>
+                                                <td>1</td>
+                                                <td>1</td>
+                                                <td>1</td>
+                                                <td>1</td>
+                                                <td>1</td>
+                                                <td>4</td>
+                                            </tr>
+                                            <tr>
+                                                <td>6. Corporate Legal</td>
+                                                <td>1</td>
+                                                <td>1</td>
+                                                <td>1</td>
+                                                <td>1</td>
+                                                <td>1</td>
+                                                <td>5</td>
+                                            </tr>
+                                            <tr>
+                                                <td>7. Human Resources</td>
+                                                <td>1</td>
+                                                <td>1</td>
+                                                <td>1</td>
+                                                <td>1</td>
+                                                <td>1</td>
+                                                <td>4</td>
+                                            </tr>
+                                            <tr>
+                                                <td>8. Risk Management</td>
+                                                <td>1</td>
+                                                <td>1</td>
+                                                <td>1</td>
+                                                <td>1</td>
+                                                <td>1</td>
+                                                <td>4</td>
+                                            </tr>
+                                            <tr>
+                                                <td>Total</td>
+                                                <td>
+                                                    <div class="change">
+                                                        <p>8</p>
+                                                        <i class="fa-regular fa-arrow-up"></i>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div class="change">
+                                                        <p>8</p>
+                                                        <i class="fa-regular fa-arrow-up"></i>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div class="change">
+                                                        <p>8</p>
+                                                        <i class="fa-regular fa-arrow-right-arrow-left"></i>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div class="change">
+                                                        <p>8</p>
+                                                        <i class="fa-regular fa-arrow-down"></i>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div class="change">
+                                                        <p>8</p>
+                                                        <i class="fa-regular fa-arrow-up"></i>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div class="change">
+                                                        <p>8</p>
+                                                        <i class="fa-regular fa-arrow-up"></i>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+
+                                    <br/>
+                                    <div class="col-12 col-lg-12">
+                                        <div class="htitle line mb-15 mt-2">
+                                            <div class="lft">
+                                                <p class="text-primary mb-0"><b>Export Detailed Action Plan</b></p>
+                                            </div>
+                                        </div>
+                                        <p><a [routerLink]="null" class="text-primary"><u>Click here</u></a> to export full detailed report in excel</p>
+                                    </div>
                             </mat-tab>
                         </mat-tab-group>
 
