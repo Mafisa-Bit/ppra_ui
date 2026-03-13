@@ -44,7 +44,7 @@
                         <mat-form-field appearance="outline" hideRequiredMarker>
                             <mat-label>Owner</mat-label>
                             <mat-select placeholder="Select Option" formControlName="owner" [multiple]="true">
-                                <mat-option *ngFor="let r of businessUnitsService.businessUnitList" [value]="r.r.owner">{{r.businessUnit}}</mat-option>
+                                <mat-option *ngFor="let r of businessUnitsService.businessUnitList" [value]="r.owner">{{r.businessUnit}}</mat-option>
                             </mat-select>
                         </mat-form-field>
                     </div>
