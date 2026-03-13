@@ -25,6 +25,7 @@ import { dateUtilsService } from 'src/app/services/dateUtils/dateUtils.service';
 import { fileUtilsService } from 'src/app/services/fileUtils/fileUtils.service';
 import { modalService } from 'src/app/services/modal/modal.service';
 import { annualPerformancePlanService } from 'src/app/services/pages/annual-performance-plan/annual-performance-plan.service';
+import { ObjectivesService } from 'src/app/services/pages/objectives/objectives.service';
 import { riskRegistersService } from 'src/app/services/pages/risk-registers/risk-registers.service';
 import { StrategicPlanService } from 'src/app/services/pages/strategic-plan/strategic-plan.service';
 import { RatingsService } from 'src/app/services/ratings/ratings.service';
@@ -85,9 +86,10 @@ export class SummaryComponent implements DoCheck {
     public riskRegistersService: riskRegistersService,
     public fileUtilsService: fileUtilsService,
     public dateUtilsService: dateUtilsService,
-    private strategicPlanService: StrategicPlanService,
+    public strategicPlanService: StrategicPlanService,
     private annualPerformancePlanService: annualPerformancePlanService,
     private financialYearsService: FinancialYearsService,
+    public objectivesService: ObjectivesService,
     public businessUnitsService: BusinessUnitsService,
     public frequenciesService: RiskControlFrequencesService,
     public riskControlTypesService: RiskControlTypesService,
@@ -106,6 +108,7 @@ export class SummaryComponent implements DoCheck {
     'owner',
     'effectiveness',
     'residualRisk',
+    'movement'
   ];
   controlListDataSource:any = [];
 

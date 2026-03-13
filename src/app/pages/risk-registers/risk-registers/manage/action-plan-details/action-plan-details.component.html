@@ -93,6 +93,21 @@
                 <i class="fa-regular fa-circle-plus text-primary"></i>Add {{ actionPlanList.length > 0 ? 'another' : '' }} action plan
             </button>
         </div>
+          <div class="col-12 col-lg-12">
+              <div class="htitle line mb-3 mt-7">
+                <div class="lft">
+                    <p class="text-primary"><b>Overall Action Plan Completion Rate</b></p>
+                </div>
+            </div>
+            <mat-form-field appearance="outline" hideRequiredMarker>
+                <mat-label>Completion Rate %</mat-label>
+                <input type="text" matInput placeholder="Ex. 10%" [value]="getAverage()" [readonly]="true">
+            </mat-form-field>
+            <mat-form-field appearance="outline" class="mb-0" hideRequiredMarker>
+                <mat-label>Action Plan Status</mat-label>
+                <input type="text" matInput placeholder="Ex. ABC" [value]="getAverageStatus()" [readonly]="true">
+            </mat-form-field>
+        </div>
     </div>
 
     <div class="pagination-buttons">

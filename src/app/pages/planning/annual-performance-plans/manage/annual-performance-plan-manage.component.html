@@ -50,15 +50,6 @@
                                             <input type="text" matInput placeholder="Ex. ABC" formControlName="referenceNumber" >
                                         </mat-form-field>
                                     </div>
-                                    <div class="col-12 col-md-6">
-                                        <mat-form-field appearance="outline" hideRequiredMarker>
-                                            <mat-label>Linked Goal #</mat-label>
-                                            <mat-select placeholder="Select Option" formControlName="linkedGoal" [multiple]="true" [placeholder]="getGoalList().length === 0 ? 'No goals available' : 'Select options'">
-                                                <mat-option *ngFor="let r of getGoalList()" [value]="r.id">{{r.uniqueId + ' - ' + r.strategicGoal}}</mat-option>
-                                            </mat-select>
-                                        </mat-form-field>
-                                    </div>
-
                                     <div class="col-12 col-lg-6" >
                                         <mat-form-field appearance="outline" hideRequiredMarker>
                                             <mat-label>Risk Appetite</mat-label>
@@ -73,16 +64,16 @@
                                     </div>
                                     <div class="col-12 col-md-6">
                                         <mat-form-field appearance="outline" hideRequiredMarker>
-                                            <mat-label>Linked Strategic Objective  #</mat-label>
+                                            <mat-label>Strategic Objective</mat-label>
                                             <mat-select placeholder="Select Option" formControlName="linkedStrategicObjective" [multiple]="true" [placeholder]="objectivesService.objectiveList.length === 0 ? 'No objectives available' : 'Select option'">
                                                 <mat-option *ngFor="let r of objectivesService.objectiveList" [value]="r.id">{{r.objectiveId}}</mat-option>
                                             </mat-select>
                                         </mat-form-field>
                                     </div>
-                                    <div class="col-12 col-md-12" >
+                                    <div class="col-12 col-md-6" >
                                         <mat-form-field appearance="outline" hideRequiredMarker>
                                             <mat-label>Programme</mat-label>
-                                            <mat-select formControlName="programme" placeholder="Select option">
+                                            <mat-select formControlName="programme" placeholder="Select option" [multiple]="true">
                                                 <mat-option *ngFor="let r of programmesService.programmeList" [value]="r.id">{{ r.name + ' - ' + r.description }}</mat-option>
                                             </mat-select> 
                                         </mat-form-field>
@@ -530,170 +521,8 @@
                                     </div>
                                 </div>
                             </mat-tab>
-                            <mat-tab label="Detailed Action Plan">
-                                <div class="detailed-action-plan-filter mt-10">
-                                    <div class="quarters">
-                                            <button mat-stroked-button color="" class="active">Q1</button>
-                                            <button mat-stroked-button color="">Q2</button>
-                                            <button mat-stroked-button color="">Q3</button>
-                                            <button mat-stroked-button color="">Q4</button>
-                                    </div> 
-                                    <div class="months">
-                                            <button mat-stroked-button color="" class="active">Jan</button>
-                                            <button mat-stroked-button color="">Feb</button>
-                                            <button mat-stroked-button color="">Mar</button>
-                                            <div class="divider"></div>
-                                            <button mat-stroked-button color="">Apr</button>
-                                            <button mat-stroked-button color="">May</button>
-                                            <button mat-stroked-button color="">Jun</button>
-                                            <div class="divider"></div>
-                                            <button mat-stroked-button color="">Jul</button>
-                                            <button mat-stroked-button color="">Aug</button>
-                                            <button mat-stroked-button color="">Sep</button>
-                                            <div class="divider"></div>
-                                            <button mat-stroked-button color="">Oct</button>
-                                            <button mat-stroked-button color="">Nov</button>
-                                            <button mat-stroked-button color="">Dec</button>
-                                    </div> 
-
-                                    </div>
-
-                                    <table class="detailed-action-plan-table">
-                                        <thead>
-                                            <tr>
-                                                <th>PPRA Programmes</th>
-                                                <th><p class="dotted-parapraph color5">Completed</p></th>
-                                                <th><p class="dotted-parapraph color4">Amost Complete</p></th>
-                                                <th><p class="dotted-parapraph color3">In Progress</p></th>
-                                                <th><p class="dotted-parapraph color2">Just started</p></th>
-                                                <th><p class="dotted-parapraph color1">Not started</p></th>
-                                                <th>Total</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            <tr>
-                                                <td>1. Customer Relations</td>
-                                                <td>1</td>
-                                                <td>1</td>
-                                                <td>1</td>
-                                                <td>1</td>
-                                                <td>1</td>
-                                                <td>5</td>
-                                            </tr>
-                                            <tr>
-                                                <td>2. Customer Relations</td>
-                                                <td>1</td>
-                                                <td>1</td>
-                                                <td>1</td>
-                                                <td>1</td>
-                                                <td>1</td>
-                                                <td>5</td>
-                                            </tr>
-                                            <tr>
-                                                <td>3. Stakeholder Management</td>
-                                                <td>1</td>
-                                                <td>1</td>
-                                                <td>1</td>
-                                                <td>1</td>
-                                                <td>1</td>
-                                                <td>4</td>
-                                            </tr>
-                                            <tr>
-                                                <td>4. ICT</td>
-                                                <td>1</td>
-                                                <td>1</td>
-                                                <td>1</td>
-                                                <td>1</td>
-                                                <td>1</td>
-                                                <td>4</td>
-                                            </tr>
-                                            <tr>
-                                                <td>5. Finance</td>
-                                                <td>1</td>
-                                                <td>1</td>
-                                                <td>1</td>
-                                                <td>1</td>
-                                                <td>1</td>
-                                                <td>4</td>
-                                            </tr>
-                                            <tr>
-                                                <td>6. Corporate Legal</td>
-                                                <td>1</td>
-                                                <td>1</td>
-                                                <td>1</td>
-                                                <td>1</td>
-                                                <td>1</td>
-                                                <td>5</td>
-                                            </tr>
-                                            <tr>
-                                                <td>7. Human Resources</td>
-                                                <td>1</td>
-                                                <td>1</td>
-                                                <td>1</td>
-                                                <td>1</td>
-                                                <td>1</td>
-                                                <td>4</td>
-                                            </tr>
-                                            <tr>
-                                                <td>8. Risk Management</td>
-                                                <td>1</td>
-                                                <td>1</td>
-                                                <td>1</td>
-                                                <td>1</td>
-                                                <td>1</td>
-                                                <td>4</td>
-                                            </tr>
-                                            <tr>
-                                                <td>Total</td>
-                                                <td>
-                                                    <div class="change">
-                                                        <p>8</p>
-                                                        <i class="fa-regular fa-arrow-up"></i>
-                                                    </div>
-                                                </td>
-                                                <td>
-                                                    <div class="change">
-                                                        <p>8</p>
-                                                        <i class="fa-regular fa-arrow-up"></i>
-                                                    </div>
-                                                </td>
-                                                <td>
-                                                    <div class="change">
-                                                        <p>8</p>
-                                                        <i class="fa-regular fa-arrow-right-arrow-left"></i>
-                                                    </div>
-                                                </td>
-                                                <td>
-                                                    <div class="change">
-                                                        <p>8</p>
-                                                        <i class="fa-regular fa-arrow-down"></i>
-                                                    </div>
-                                                </td>
-                                                <td>
-                                                    <div class="change">
-                                                        <p>8</p>
-                                                        <i class="fa-regular fa-arrow-up"></i>
-                                                    </div>
-                                                </td>
-                                                <td>
-                                                    <div class="change">
-                                                        <p>8</p>
-                                                        <i class="fa-regular fa-arrow-up"></i>
-                                                    </div>
-                                                </td>
-                                            </tr>
-                                        </tbody>
-                                    </table>
-
-                                    <br/>
-                                    <div class="col-12 col-lg-12">
-                                        <div class="htitle line mb-15 mt-2">
-                                            <div class="lft">
-                                                <p class="text-primary mb-0"><b>Export Detailed Action Plan</b></p>
-                                            </div>
-                                        </div>
-                                        <p><a [routerLink]="null" class="text-primary"><u>Click here</u></a> to export full detailed report in excel</p>
-                                    </div>
+                            <mat-tab label="Action Plan">
+                                <app-manage-app-action-plan></app-manage-app-action-plan>
                             </mat-tab>
                         </mat-tab-group>
 

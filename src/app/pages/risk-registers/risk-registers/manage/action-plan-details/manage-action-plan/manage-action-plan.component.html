@@ -35,8 +35,8 @@
                     <div class="col-12 col-lg-6" >
                         <mat-form-field appearance="outline" hideRequiredMarker>
                             <mat-label>Completion Rate</mat-label>
-                            <mat-select formControlName="completionRate" placeholder="Select option" >
-                                <mat-option *ngFor="let rate of completionRateOptions" [value]="rate + '%'">{{rate}}%</mat-option>
+                            <mat-select formControlName="completionRate" placeholder="Select option" (selectionChange)="handleCompletionRateChange($event.value)">
+                                <mat-option *ngFor="let rate of completionRateOptions" [value]="rate">{{rate}}%</mat-option>
                             </mat-select> 
                         </mat-form-field>
                         
@@ -131,18 +131,70 @@
                         </button>
                     </div>
 
-                     <div class="col-12 col-md-12">
+                    <div class="col-12 col-lg-12">
                         <div class="htitle line mb-15 mt-10">
                             <div class="lft">
-                                <p class="text-primary"><b>Evidence to support progress status</b></p>
+                                <p class="mb-0 text-primary"><b>Cost Impact</b></p>
                             </div>
                         </div>
-                        <label class="upload-field" for="fileInput">
-                            <p>File: {{file ? file.name : 'No file chosen'}}</p>
-                            <button mat-stroked-button color="" class="" type="button">Upload File</button>
-                            <input type="file" id="fileInput" (change)="onFileSelected($event)" />
-                        </label>
                     </div>
+                    <div class="col-12 col-lg-12" >
+                        <mat-form-field appearance="outline" hideRequiredMarker>
+                            <mat-label>Cost Impact</mat-label>
+                            <mat-select formControlName="costImpact" placeholder="Select option" >
+                                <mat-option [value]="true">Yes</mat-option>
+                                <mat-option [value]="false">No</mat-option>
+                            </mat-select> 
+                        </mat-form-field>
+                    </div>
+                    <ng-container *ngIf="form.value.costImpact === true">
+                        <div class="col-12 col-lg-6" >
+                            <mat-form-field appearance="outline" hideRequiredMarker>
+                                <mat-label>Costs</mat-label>
+                                <input type="number" matInput placeholder="Ex. 10 000" formControlName="costs" >
+                            </mat-form-field>
+                        </div>
+                        <div class="col-12 col-lg-6" >
+                            <mat-form-field appearance="outline" hideRequiredMarker>
+                                <mat-label>Has budget been approved</mat-label>
+                                <mat-select formControlName="budgetApproved" placeholder="Select option" >
+                                    <mat-option [value]="true">Yes</mat-option>
+                                    <mat-option [value]="false">No</mat-option>
+                                </mat-select> 
+                            </mat-form-field>
+                        </div>
+                    </ng-container>
+
+                    <ng-container *ngIf="isShowReason">
+                        <div class="col-12 col-md-12">
+                            <div class="htitle line mb-15 mt-10">
+                                <div class="lft">
+                                    <p class="text-primary"><b>Reason</b></p>
+                                </div>
+                            </div>
+                            <mat-form-field appearance="outline" hideRequiredMarker>
+                                <mat-label>Reason</mat-label>
+                                <textarea matInput placeholder="Ex. ABC" formControlName="reason" rows="7" [cdkTextareaAutosize]="true"></textarea>
+                            </mat-form-field>
+                        </div>
+                    </ng-container>
+                 
+
+                    <ng-container *ngIf="form.value.completionRate === '100'">
+                        <div class="col-12 col-md-12">
+                            <div class="htitle line mb-15 mt-10">
+                                <div class="lft">
+                                    <p class="text-primary"><b>Evidence to support progress status</b></p>
+                                </div>
+                            </div>
+                            <label class="upload-field" for="fileInput">
+                                <p>File: {{file ? file.name : 'No file chosen'}}</p>
+                                <button mat-stroked-button color="" class="" type="button">Upload File</button>
+                                <input type="file" id="fileInput" (change)="onFileSelected($event)" />
+                            </label>
+                        </div>
+                    </ng-container>
+                 
                             
                             
                 </div>

@@ -1,0 +1,11 @@
+.rating-card {
+    padding: 0px;
+    border: 0px;
+}
+.myfeedback .contain .btns button {
+    height: 40px;
+    width: unset;
+}
+.myfeedback .contain .btns {
+    justify-content: flex-end;
+}

@@ -1,0 +1,123 @@
+
+<form class="myform mt-10" [formGroup]="form" #containerElement>
+        <div class="row">
+
+            <div class="col-12 col-lg-6" >
+                <mat-form-field appearance="outline" hideRequiredMarker>
+                    <mat-label>Milestone</mat-label>
+                    <input type="text" matInput placeholder="Ex. ABC" formControlName="milestone" >
+                </mat-form-field>
+            </div>
+            <div class="col-12 col-lg-6" >
+                <mat-form-field appearance="outline" hideRequiredMarker>
+                    <mat-label>Completion Rate</mat-label>
+                    <mat-select formControlName="completionRate" placeholder="Select option" >
+                        <mat-option *ngFor="let rate of completionRateOptions" [value]="rate + '%'">{{rate}}%</mat-option>
+                    </mat-select> 
+                </mat-form-field>
+                
+            </div>
+            <div class="col-12 col-lg-6" >
+                <mat-form-field appearance="outline" hideRequiredMarker>
+                    <mat-label>Start Date</mat-label>
+                    <input
+                        (keydown)="$event.preventDefault()"
+                        placeholder="Ex. DD/MM/YYYY"
+                        matInput
+                        [matDatepicker]="startDate"
+                        formControlName="startDate"
+                    />
+                    <!-- <mat-hint>MM/DD/YYYY</mat-hint> -->
+                    <mat-datepicker-toggle
+                    matIconSuffix
+                    [for]="startDate"
+                    ></mat-datepicker-toggle>
+                    <mat-datepicker #startDate></mat-datepicker>
+                </mat-form-field>
+            </div>
+            <div class="col-12 col-lg-6" >
+                <mat-form-field appearance="outline" hideRequiredMarker>
+                    <mat-label>Due Date</mat-label>
+                    <input
+                        (keydown)="$event.preventDefault()"
+                        placeholder="Ex. DD/MM/YYYY"
+                        matInput
+                        [matDatepicker]="dueDate"
+                        formControlName="dueDate"
+                    />
+                    <!-- <mat-hint>MM/DD/YYYY</mat-hint> -->
+                    <mat-datepicker-toggle
+                    matIconSuffix
+                    [for]="dueDate"
+                    ></mat-datepicker-toggle>
+                    <mat-datepicker #dueDate></mat-datepicker>
+                </mat-form-field>
+            </div>
+
+            <div class="col-12 col-lg-12" >
+                <div class="htitle line mb-0 mt-10">
+                    <div class="lft">
+                        <p class="text-primary"><b>RACI ({{raciList.length}})</b></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-lg-12" >
+                <mat-accordion class="example-headers-align mb-0 mt-10" formArrayName="raciList">
+                    <mat-expansion-panel hideToggle *ngFor="let r of raciList; let i = index" [ngClass]="'itemCard'+(i + 1)" [formGroupName]="i">
+                        <mat-expansion-panel-header>
+                            <mat-panel-title>{{i + 1}}. 
+                                <span class="name">
+                                    {{ this.form.getRawValue()['raciList'][i]['type'] !== '' ? this.form.getRawValue()['raciList'][i]['type'] + ' - ' + this.form.getRawValue()['raciList'][i]['owner'] : "RACI Details" }}
+                                </span>
+                                <mat-icon>arrow_drop_down</mat-icon>
+                            </mat-panel-title>
+                        </mat-expansion-panel-header>
+                        
+                        <div class="row">
+                            <div class="col-12 col-md-12" >
+                                <mat-form-field appearance="outline" hideRequiredMarker>
+                                    <mat-label>Type</mat-label>
+                                    <mat-select formControlName="type" placeholder="Select option" [value]="r.type">
+                                        <mat-option [value]="'Responsible'">Responsible</mat-option>
+                                        <mat-option [value]="'Accountable'">Accountable</mat-option>
+                                        <mat-option [value]="'Consulted'">Consulted</mat-option>
+                                        <mat-option [value]="'Informed'">Informed</mat-option>
+                                    </mat-select> 
+                                </mat-form-field>
+                            </div>
+                            <div class="col-12 col-md-12" >
+                                <mat-form-field appearance="outline" hideRequiredMarker>
+                                    <mat-label>Owner</mat-label>
+                                    <mat-select placeholder="Select Option" formControlName="owner">
+                                        <mat-option *ngFor="let r of businessUnitsService.businessUnitList" [value]="r.businessUnit">{{r.businessUnit}}</mat-option>
+                                    </mat-select>
+                                </mat-form-field>
+                            </div>
+                        </div>
+                        <mat-action-row *ngIf="!isDisabled">
+                            <button mat-stroked-button color="warn" type="button" (click)="deleteitem(i)">Delete <mat-icon>delete</mat-icon></button>
+                        </mat-action-row>
+                    </mat-expansion-panel>
+                </mat-accordion>
+            </div>
+            <div class="col-12 mt-10" *ngIf="!isDisabled">
+                <button mat-stroked-button class="addmore mb-20" color="" type="button" (click)="addNewItem()" *ngIf="raciList.length < 10">
+                    <i class="fa-regular fa-circle-plus text-primary"></i>Add {{ raciList.length > 0 ? 'another' : '' }} RACI
+                </button>
+            </div>
+
+                <div class="col-12 col-md-12">
+                <div class="htitle line mb-15 mt-10">
+                    <div class="lft">
+                        <p class="text-primary"><b>Evidence to support progress status</b></p>
+                    </div>
+                </div>
+                <label class="upload-field" for="fileInput">
+                    <p>File: {{file ? file.name : 'No file chosen'}}</p>
+                    <button mat-stroked-button color="" class="" type="button">Upload File</button>
+                    <input type="file" id="fileInput" (change)="onFileSelected($event)" />
+                </label>
+            </div>
+        </div>
+</form>

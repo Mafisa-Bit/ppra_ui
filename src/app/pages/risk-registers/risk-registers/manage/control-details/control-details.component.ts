@@ -94,6 +94,7 @@ export class ControlDetailsComponent {
     'owner',
     'effectiveness',
     'residualRisk',
+    'movement',
     'actions', 
   ];
 

@@ -9,16 +9,18 @@ export class riskRegistersService {
   // Risk registers data
   riskRegisterData: any = {
     "definitionDetails": {
-          "annualPerformancePlan": "",
+          "linkedStrategicPlan": "",
+          "linkedStrategicObjective": "",
           "outputIndicator": "",
           "annualTarget": "",
-          "businessUnit": "HR",
+          "businessUnit": "",
           "riskTitle": "",
           "riskCategory": "",
           "owner": "",
           "riskStatement": "",
           "rootCauses": "",
-          "consequences": ""
+          "consequences": "",
+          "keyRiskIndicators": ""
       },
       "assessmentDetails": {
           "likelihood": "",

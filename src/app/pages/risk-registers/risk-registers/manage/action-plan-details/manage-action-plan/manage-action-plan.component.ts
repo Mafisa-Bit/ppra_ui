@@ -72,6 +72,7 @@ export class ManageActionPlanComponent {
     
     isDisabled: boolean = false;
 
+    
     file:any = null;
     raciList:any = [];
     itemData:any = {
@@ -79,6 +80,8 @@ export class ManageActionPlanComponent {
       owner: '',
     }
     completionRateOptions: number[] = Array.from({ length: 100 }, (_, i) => i + 1);
+
+    isShowReason:boolean = false;
    
     form!: FormGroup;
     initFormGroup() {
@@ -94,10 +97,17 @@ export class ManageActionPlanComponent {
         startDate: new FormControl({value: formData?.startDate || '', disabled: this.isDisabled }, [Validators.required]),
         dueDate: new FormControl({value: formData?.dueDate || '', disabled: this.isDisabled }, [Validators.required]),
         completionRate: new FormControl({value: formData?.completionRate || '', disabled: this.isDisabled }, [Validators.required]),
+        reason: new FormControl({value: formData?.reason || '', disabled: this.isDisabled }, [Validators.nullValidator]),
+        costImpact: new FormControl({value: formData?.costImpact || '', disabled: this.isDisabled }, [Validators.required]),
+        costs: new FormControl({value: formData?.costs || '', disabled: this.isDisabled }, [Validators.nullValidator]),
+        budgetApproved: new FormControl({value: formData?.budgetApproved || '', disabled: this.isDisabled }, [Validators.nullValidator]),
         raciList: this.FormBuilder.array(this.initAccordionFormBuilder()),
       });
     }
   
+    handleCompletionRateChange(value: any) {
+      this.isShowReason = true;
+    }
      // Initialise accordion validators
     initAccordionFormBuilder() {
       let list:any = [];
@@ -141,20 +151,21 @@ export class ManageActionPlanComponent {
       }, 500);
     }
   
-  
-    deleteitem(index: any) {
-      this.raciList.splice(index, 1);
-      (this.form.get('raciList') as FormArray).removeAt(index)
+
+  deleteitem(index: any) {
+    this.raciList.splice(index, 1);
+    (this.form.get('raciList') as FormArray).removeAt(index)
+  }
+
+  onFileSelected(event: any) {
+    const file: File = event.target.files[0];
+    if (file) {
+      this.file = file;
+      return;
     }
+    this.file = null;
+  }
   
-    onFileSelected(event: any) {
-      const file: File = event.target.files[0];
-      if (file) {
-        this.file = file;
-        return;
-      }
-      this.file = null;
-    }
   
 
   closeModal(): void {

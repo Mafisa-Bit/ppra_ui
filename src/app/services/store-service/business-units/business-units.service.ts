@@ -10,72 +10,170 @@ export class BusinessUnitsService {
     { 
       id: 1, 
       businessUnit: 'Audit Compliance',
-      riskOwner: 'Dineo Mphahlele - EM: Compliance Audits and Inspections',
-      champion: 'Thomas Makupo - Audit Compliance Manager',
+      riskOwner: 'Dineo Mphahlele',
+      champion: '',
       abbr: 'AUD'
     },
     { 
       id: 2, 
       businessUnit: 'Claims',
-      riskOwner: 'Clarence Catin',
-      champion: 'Debra Vial',
+      riskOwner: 'Dineo Mphahlele',
+      champion: '',
       abbr: 'CLM'
     },
     { 
       id: 3, 
       businessUnit: 'Company Secretariat',
-      riskOwner: 'Vacant',
-      champion: 'Margaret Nguruve',
-      abbr: 'COS'
+      riskOwner: 'Dineo Mphahlele',
+      champion: '',
+      abbr: 'CSC'
     },
     { 
       id: 4, 
       businessUnit: 'Corporate Legal Services',
-      riskOwner: 'Jonathan Thekiso-CCSO',
-      champion: 'Vacant',
-      abbr: 'LEG'
-    },
-    {
-      id: 5,
-      businessUnit: 'Education, Professionalisation',
-      riskOwner: 'Zandile Mahlangu',
-      champion: 'Thabang Modise',
-      abbr: 'EPD'
-    },
-    {
-      id: 6,
-      businessUnit: 'CPD',
-      riskOwner: '',
+      riskOwner: 'Dineo Mphahlele',
       champion: '',
-      abbr: 'EPC'
+      abbr: 'CLS'
     },
-    {
-      id: 7,
+    { 
+      id: 5, 
+      businessUnit: 'Education, Professionalisation',
+      riskOwner: 'Dineo Mphahlele',
+      champion: '',
+      abbr: 'EDP'
+    },
+    { 
+      id: 6, 
+      businessUnit: 'CPD',
+      riskOwner: 'Dineo Mphahlele',
+      champion: '',
+      abbr: 'CPD'
+    },
+    { 
+      id: 7, 
       businessUnit: 'Customer Relations',
-      riskOwner: 'Jonathan Thekiso',
-      champion: 'Thokozani Khumalo',
-      abbr: 'CRM'
+      riskOwner: 'Dineo Mphahlele',
+      champion: '',
+      abbr: 'CRL'
     },
-    {
-      id: 8,
+    { 
+      id: 8, 
       businessUnit: 'Debtors & Recoveries',
-      riskOwner: 'Jacob Thamaga :  CFO',
-      champion: 'Matshaya Murendeni',
-      abbr: 'DM'
+      riskOwner: 'Dineo Mphahlele',
+      champion: '',
+      abbr: 'DRC'
     },
-    {
-      id: 9,
+    { 
+      id: 9, 
       businessUnit: 'Ethics and Fraud',
-      riskOwner: 'T. Ramaili',
-      champion: 'D Mphahlele',
-      abbr: ''
+      riskOwner: 'Dineo Mphahlele',
+      champion: '',
+      abbr: 'ETF'
     },
-    {
-      id: 10,
+    { 
+      id: 10, 
       businessUnit: 'Facilities and Maintenance',
-      riskOwner: 'Chief Corporate Support Officer: Jonathan Thekiso',
-      champion: 'Caiphus Molepo',
-      abbr: 'FM'
+      riskOwner: 'Dineo Mphahlele',
+      champion: '',
+      abbr: 'FAM'
+    },
+    { 
+      id: 11, 
+      businessUnit: 'Marketing and Communications',
+      riskOwner: 'Dineo Mphahlele',
+      champion: '',
+      abbr: 'MAC'
+    },
+    { 
+      id: 12, 
+      businessUnit: 'Supply Chain Management',
+      riskOwner: 'Dineo Mphahlele',
+      champion: '',
+      abbr: 'SCM'
+    },
+    { 
+      id: 13, 
+      businessUnit: 'Human Resources',
+      riskOwner: 'Dineo Mphahlele',
+      champion: '',
+      abbr: 'HRS'
+    },
+    { 
+      id: 14, 
+      businessUnit: 'Finance',
+      riskOwner: 'Dineo Mphahlele',
+      champion: '',
+      abbr: 'FIN'
+    },
+    { 
+      id: 15, 
+      businessUnit: 'Inspections',
+      riskOwner: 'Dineo Mphahlele',
+      champion: '',
+      abbr: 'INS'
+    },
+    { 
+      id: 16, 
+      businessUnit: 'Property Sector Transformation',
+      riskOwner: 'Dineo Mphahlele',
+      champion: '',
+      abbr: 'PST'
+    },
+    { 
+      id: 17, 
+      businessUnit: 'Stakeholder Engagement',
+      riskOwner: 'Dineo Mphahlele',
+      champion: '',
+      abbr: 'STE'
+    },
+    { 
+      id: 18, 
+      businessUnit: 'Risk Management',
+      riskOwner: 'Dineo Mphahlele',
+      champion: '',
+      abbr: 'RMG'
+    },
+    { 
+      id: 19, 
+      businessUnit: 'Information Communication Technology',
+      riskOwner: 'Dineo Mphahlele',
+      champion: '',
+      abbr: 'ICT'
+    },
+    { 
+      id: 20, 
+      businessUnit: 'Investigations and Enforcement',
+      riskOwner: 'Dineo Mphahlele',
+      champion: '',
+      abbr: 'INE'
+    },
+    { 
+      id: 21, 
+      businessUnit: 'Licencing and Registration',
+      riskOwner: 'Dineo Mphahlele',
+      champion: '',
+      abbr: 'LRG'
+    },
+    { 
+      id: 22, 
+      businessUnit: 'SPME',
+      riskOwner: 'Dineo Mphahlele',
+      champion: '',
+      abbr: 'SPM'
+    },
+    { 
+      id: 23, 
+      businessUnit: 'Fidelity Fund',
+      riskOwner: 'Dineo Mphahlele',
+      champion: '',
+      abbr: 'FIF'
+    },
+    { 
+      id: 24, 
+      businessUnit: 'Research',
+      riskOwner: 'Dineo Mphahlele',
+      champion: '',
+      abbr: 'RES'
     }
   ]
 

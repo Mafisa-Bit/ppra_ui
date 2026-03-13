@@ -21,6 +21,7 @@ import { MatTooltipModule } from '@angular/material/tooltip';
 import { Router, RouterModule } from '@angular/router';
 import { modalService } from 'src/app/services/modal/modal.service';
 import { annualPerformancePlanService } from 'src/app/services/pages/annual-performance-plan/annual-performance-plan.service';
+import { ObjectivesService } from 'src/app/services/pages/objectives/objectives.service';
 import { riskRegistersService } from 'src/app/services/pages/risk-registers/risk-registers.service';
 import { StrategicPlanService } from 'src/app/services/pages/strategic-plan/strategic-plan.service';
 import { BusinessUnitsService } from 'src/app/services/store-service/business-units/business-units.service';
@@ -75,7 +76,8 @@ export class DefinitionDetailsComponent {
     public strategicPlanService: StrategicPlanService,
     public businessUnitsService: BusinessUnitsService,
     public financialYearsService: FinancialYearsService,
-    public riskCategoriesService: RiskCategoriesService
+    public riskCategoriesService: RiskCategoriesService,
+    public objectivesService: ObjectivesService
   ) {}
 
   isDisabled: boolean = false;
@@ -86,8 +88,8 @@ export class DefinitionDetailsComponent {
   initFormGroup() {
     let definitionDetails = this.riskRegistersService.riskRegisterData['definitionDetails'];
     this.form = this.FormBuilder.group({
-      strategicPlan: new FormControl(definitionDetails?.strategicPlan || '', [Validators.nullValidator]),
-      annualPerformancePlan: new FormControl(definitionDetails?.annualPerformancePlan || '', [Validators.nullValidator]),
+      linkedStrategicPlan: new FormControl(definitionDetails?.linkedStrategicPlan || '', [Validators.nullValidator]),
+      linkedStrategicObjective: new FormControl(definitionDetails?.linkedStrategicObjective || '', [Validators.nullValidator]),
       businessUnit: new FormControl(definitionDetails?.businessUnit || '', [Validators.nullValidator]),
       riskTitle: new FormControl(definitionDetails?.riskTitle || '', [Validators.nullValidator]),
       riskCategory: new FormControl(definitionDetails?.riskCategory || '', [Validators.nullValidator]),
@@ -95,6 +97,7 @@ export class DefinitionDetailsComponent {
       riskStatement: new FormControl(definitionDetails?.riskStatement || '', [Validators.nullValidator]),
       rootCauses: new FormControl(definitionDetails?.rootCauses || '', [Validators.nullValidator]),
       consequences: new FormControl(definitionDetails?.consequences || '', [Validators.nullValidator]),
+      keyRiskIndicators: new FormControl(definitionDetails?.keyRiskIndicators || '', [Validators.nullValidator]),
     });
 
     // Subscribe to businessUnit changes to auto-populate owner
@@ -106,27 +109,6 @@ export class DefinitionDetailsComponent {
         }
       }
     });
-  }
-
-  handleStrategicPlanSelect(value: any){
-    let selectedApp = value;
-    let item = this.getAnnualPerformancePlanByStrategicPlanId(selectedApp);
-    if(item){
-      this.form.get('annualPerformancePlan').setValue(item.id);
-    } else {
-      let dialogRef = this.modal.openFeedbackModal('No annual performance plan found for the selected strategic plan', 'fa-light fa-circle-exclamation text-primary');
-      dialogRef.afterClosed().subscribe((r: any) => {
-        this.form.get('annualPerformancePlan').setValue('');
-      });
-    }
-  }
-
-  getAnnualPerformancePlanByStrategicPlanId(strategicPlanId: number){
-    let item = this.annualPerformancePlanService.annualPerformancePlanList.find((o: any) => o.strategicPlanId === strategicPlanId);
-    return item;
-  }
-  getAnnualPerformancePlanListByStrategicPlanId(strategicPlanId: number){
-    return this.annualPerformancePlanService.annualPerformancePlanList.filter((o: any) => o.strategicPlanId === strategicPlanId);
   }
 
   goBack(){

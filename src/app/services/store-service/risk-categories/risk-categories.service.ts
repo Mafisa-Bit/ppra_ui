@@ -9,31 +9,31 @@ export class RiskCategoriesService {
   riskCategoryList: any = [
     { 
       id: 1, 
-      description: 'Strategic Risk',
+      description: 'Strategic',
     },
     { 
       id: 2, 
-      description: 'Operational Risk',
+      description: 'Operational',
     },
     { 
       id: 3, 
-      description: 'Financial Risk',
+      description: 'Financial',
     },
     { 
       id: 4, 
-      description: 'Compliance / Legal Risk',
+      description: 'Compliance/Legal',
     },
     {
       id: 5,
-      description: 'Reputational Risk',
+      description: 'Reputational',
     },
     {
       id: 6,
-      description: 'Environmental Risk',
+      description: 'Environmental',
     },
     {
       id: 7,
-      description: 'Technological / Cyber Risk',
+      description: 'Technology/Cyber',
     }
   ]
 

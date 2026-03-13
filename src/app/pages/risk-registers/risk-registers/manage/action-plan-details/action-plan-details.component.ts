@@ -145,6 +145,48 @@ export class ActionPlanDetailsComponent {
     });
   }
 
+  // calculates the average of all milestone completion rates using the formula: (M1% + M2% + ...) / total number of milestones.
+  getAverage(){
+    if (this.actionPlanList.length === 0) {
+      return 0
+    };
+    return this.actionPlanList.reduce((acc: number, item: any) => acc + item.completionRate, 0) / this.actionPlanList.length;
+  }
+
+  getAverageStatus(){
+    let average = this.getAverage();
+    if(average === 0) {
+      return 'Not Started';
+    } else if (average >= 1 && average <= 25) {
+      return 'Just started';
+    } else if (average >= 26 && average <= 75) {
+      return 'In Progress';
+    } else if (average >= 76 && average <= 99) {
+      return 'Almost Complete';
+    } else if (average === 100) {
+      return 'Completed';
+    } else {
+      return 'No status / % completion feedback provided (NF)';
+    }
+  }
+
+  getAverageStatusClass(){
+    let average = this.getAverage();
+    if(average === 0) {
+      return 'status-not-started';
+    } else if (average >= 1 && average <= 25) {
+      return 'status-just-started';
+    } else if (average >= 26 && average <= 75) {
+      return 'status-in-progress';
+    } else if (average >= 76 && average <= 99) {
+      return 'status-almost-complete';
+    } else if (average === 100) {
+      return 'status-completed';
+    } else {
+      return 'status-no-feedback';
+    }
+  }
+
   goBack(){
     this.location.back();
   }

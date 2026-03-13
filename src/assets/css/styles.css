@@ -574,6 +574,8 @@ i {
 .mat-accordion .mat-action-row button.mdc-button {
   min-width: unset;
   margin-right: 25px;
+  border: 0px;
+  padding: 0px;
 }
 .mat-expansion-panel {
   box-shadow: unset !important;
