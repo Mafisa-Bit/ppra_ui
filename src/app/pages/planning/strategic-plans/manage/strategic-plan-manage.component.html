@@ -92,9 +92,11 @@
                     <i class="fa-regular fa-circle-plus text-primary"></i>Add {{ strategicOutcomeList.length > 0 ? 'another' : '' }} strategic goals
                 </button>
             </div>
-             <div class="pagination-buttons">
+             <div class="pagination-buttons" >
                 <a mat-flat-button color="secondary" class="mybtn" (click)="goBack()">Back </a>
-                <button mat-flat-button color="primary" class="mybtn" type="submit" (click)="saveForm()">{{getId() === '' ? 'Add Plan' : 'Update Plan'}}</button>
+                <ng-container *ngIf="!isDisabled">
+                    <button mat-flat-button color="primary" class="mybtn" type="submit" (click)="saveForm()">{{getId() === '' ? 'Add Plan' : 'Update Plan'}}</button>
+                </ng-container>
             </div>
         </form>
 

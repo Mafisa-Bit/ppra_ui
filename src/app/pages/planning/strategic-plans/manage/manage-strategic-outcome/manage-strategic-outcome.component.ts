@@ -67,19 +67,21 @@ export class ManageStrategicOutcomeComponent {
   ) {}
 
 
+  isDisabled = false;
   form: any;
   initFormGroup() {
 
     let formData = null;
-    if(this.data.id !== ''){
-      formData = this.data;
+    if(this.data.r.id !== ''){
+      formData = this.data.r;
     }
+    this.isDisabled = this.data.isDisabled;
 
     this.form = this.FormBuilder.group({
-      strategicGoal: new FormControl(formData?.strategicGoal || '', [Validators.required]),
-      goalStatement: new FormControl(formData?.goalStatement || '', [Validators.required]),
-      goalOwner: new FormControl(formData?.goalOwner || '', [Validators.required]),
-      priority: new FormControl(formData?.priority || '', [Validators.required]),
+      strategicGoal: new FormControl({value: formData?.strategicGoal || '', disabled: this.isDisabled }, [Validators.required]),
+      goalStatement: new FormControl({value: formData?.goalStatement || '', disabled: this.isDisabled }, [Validators.required]),
+      goalOwner: new FormControl({value: formData?.goalOwner || '', disabled: this.isDisabled }, [Validators.required]),
+      priority: new FormControl({value: formData?.priority || '', disabled: this.isDisabled }, [Validators.required]),
     });
   }
 

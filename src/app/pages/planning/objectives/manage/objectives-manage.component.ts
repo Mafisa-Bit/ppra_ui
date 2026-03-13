@@ -92,12 +92,15 @@ export class ObjectivesManageComponent {
   initFormGroup() {
     let formData = this.objectivesService.objectiveList.find((o: any) => o.id.toString() == this.getId().toString());
 
+    if(formData){
+      this.isDisabled = formData.locked;
+    }
     this.form = this.FormBuilder.group({
-      strategicPlan: new FormControl({value: formData?.strategicPlan || '', disabled: false }, [Validators.required]),
-      goal: new FormControl({value: formData?.goal || '', disabled: false }, [Validators.required]),
-      objectiveHeading: new FormControl({value: formData?.objectiveHeading || '', disabled: false }, [Validators.required]),
-      objectiveDescription: new FormControl({value: formData?.objectiveDescription || '', disabled: false }, [Validators.required]),
-      goalOwner: new FormControl({value: formData?.goalOwner || '', disabled: false }, [Validators.required]),
+      strategicPlan: new FormControl({value: formData?.strategicPlan || '', disabled: this.isDisabled }, [Validators.required]),
+      goal: new FormControl({value: formData?.goal || '', disabled: this.isDisabled }, [Validators.required]),
+      objectiveHeading: new FormControl({value: formData?.objectiveHeading || '', disabled: this.isDisabled }, [Validators.required]),
+      objectiveDescription: new FormControl({value: formData?.objectiveDescription || '', disabled: this.isDisabled }, [Validators.required]),
+      goalOwner: new FormControl({value: formData?.goalOwner || '', disabled: this.isDisabled }, [Validators.required]),
     });
 
   
@@ -176,6 +179,7 @@ export class ObjectivesManageComponent {
       let newId = this.objectivesService.objectiveList.length + 1;
       newData['id'] =  newId;
       newData['objectiveId'] = 'SOP-00-' + newId;
+      newData['locked'] = false;
       newData['dateCreated'] = this.dateUtilsService.getCurrentDate();
 
       console.log('Payload: ', newData);

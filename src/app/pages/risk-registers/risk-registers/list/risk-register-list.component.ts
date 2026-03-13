@@ -80,6 +80,15 @@ constructor(
     return item;
   }
 
+  lockRecord(r: any){
+    r.locked = !r.locked;
+    if(r.locked){
+      this.modal.openFeedbackModal('Successfully locked the record', 'fa-light fa-light fa-lock-keyhole text-primary');
+      return;
+    }
+    this.modal.openFeedbackModal('Successfully unlocked the record', 'fa-light fa-light fa-unlock-keyhole text-primary');
+  }
+
 
 
   applyFilter(){

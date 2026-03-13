@@ -112,6 +112,7 @@ export class EmergingRisksManageComponent {
       let newData = this.form.getRawValue();
       newData['id'] =  this.emergingRisksService.emergingRiskList.length + 1;
       newData['status'] = 'Under Review';
+      newData['locked'] = false;
       newData['dateCreated'] = this.dateUtilsService.getCurrentDate();
       this.emergingRisksService.emergingRiskList.push(newData);
       return;

@@ -1523,9 +1523,26 @@ html body {
   font-weight: 600!important;
   text-align: start;
 }
+.mat-mdc-table .action-buttons{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
 .mat-mdc-table .action-buttons .mdc-button {
   height: 34px;
   padding: 0px 10px;
+}
+.mat-mdc-table .action-buttons .icon-button{
+  width: 38px;
+  min-width: 38px;
+}
+.mat-mdc-table .action-buttons .icon-button i{
+  font-size: 16px;
+  transition: 0.4s;
+}
+.mat-mdc-table .action-buttons .icon-button i.active{
+  color: var(--primary);
 }
 .mat-mdc-table .action-buttons .mdc-button .mdc-button__label{
   font-size: 13px!important;

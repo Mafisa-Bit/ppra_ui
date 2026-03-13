@@ -2,7 +2,7 @@
   <div class="myModal">
     <div class="myhead">
         <div class="lft">
-            <p>{{data.id === '' ? 'Adding' : 'Updating'}}</p>
+            <p>{{data.r.id === '' ? 'Adding' : 'Updating'}}</p>
             <div class="close-btn">
                 <button mat-icon-button color="primary" (click)="closeModal()">
                     <mat-icon>close</mat-icon>
@@ -20,7 +20,7 @@
                   <div class="col-12 col-lg-12">
                         <div class="htitle line mb-15">
                             <div class="lft">
-                                <p class="mb-0 text-primary"><b>You are {{data.id === '' ? 'adding' : 'editing'}} a strategic goal and goal statement</b></p>
+                                <p class="mb-0 text-primary"><b>You are {{data.r.id === '' ? 'adding' : 'editing'}} a strategic goal and goal statement</b></p>
                             </div>
                         </div>
                     </div>
@@ -67,8 +67,11 @@
                     
                 </div>
                 <hr class="mt-0 mb-3"/>
-                <div class="btns">
-                    <button mat-flat-button color="primary" type="submit" (click)="saveChanges()">{{data.id === '' ? 'Add' : 'Update'}} Strategic Goals </button>
+                <div class="btns" *ngIf="!isDisabled">
+                    <button mat-flat-button color="primary" type="submit" (click)="saveChanges()">{{data.r.id === '' ? 'Add' : 'Update'}} Strategic Goals </button>
+                </div>
+                 <div class="btns" *ngIf="isDisabled">
+                    <button mat-flat-button color="primary" type="button" [disabled]="true"> Update Strategic Goals </button>
                 </div>
             </div>
         </div>

@@ -131,12 +131,14 @@ export class StrategicPlanManageComponent {
     if(formData !== undefined){
       this.strategicOutcomeList = formData.strategicOutcomeList;
       isFinancialYearFieldDisabled = true;
+
+      this.isDisabled = formData.locked;
     }
     
     // Convert financialYearStart from DD/MM/YYYY string to Date object for datepicker
     
     this.form = this.FormBuilder.group({
-      financialYearStart: new FormControl({value: formData?.financialYearStart || '', disabled: false }, [Validators.required]),
+      financialYearStart: new FormControl({value: formData?.financialYearStart || '', disabled: this.isDisabled }, [Validators.required]),
       financialYearEnd: new FormControl({value: formData?.financialYearEnd || '', disabled: true }, [Validators.required]),
     });
 
@@ -162,7 +164,10 @@ export class StrategicPlanManageComponent {
   addNewItem(){
     const dialogRef = this.dialog.open(ManageStrategicOutcomeComponent, {
           data: {
-            id: '',
+            r: {
+              id: '',
+            },
+            isDisabled: this.isDisabled
           },
           panelClass: 'modal-md',
           autoFocus: false,
@@ -182,7 +187,10 @@ export class StrategicPlanManageComponent {
   updateItem(index: number){
     let r = this.strategicOutcomeList[index];
     const dialogRef = this.dialog.open(ManageStrategicOutcomeComponent, {
-      data: r,
+      data: {
+        r: r,
+        isDisabled: this.isDisabled
+      },
       panelClass: 'modal-md',
       autoFocus: false,
     });
@@ -262,6 +270,7 @@ export class StrategicPlanManageComponent {
       newData['id'] =  newId;
       newData['strategicPlanId'] = strategicPlanId;
       newData['strategicOutcomeList'] = this.strategicOutcomeList;
+      newData['locked'] = false;
       newData['dateCreated'] = this.dateUtilsService.getCurrentDate();
 
       console.log('Payload: ', newData);

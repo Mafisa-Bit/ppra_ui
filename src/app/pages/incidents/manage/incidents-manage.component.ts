@@ -125,6 +125,7 @@ export class IncidentsManageComponent {
       let newData = this.form.getRawValue();
       newData['id'] =  this.incidentsService.incidentList.length + 1;
       newData['status'] = 'Under Review';
+      newData['locked'] = false;
       newData['dateCreated'] = this.dateUtilsService.getCurrentDate();
       this.incidentsService.incidentList.push(newData);
       return;

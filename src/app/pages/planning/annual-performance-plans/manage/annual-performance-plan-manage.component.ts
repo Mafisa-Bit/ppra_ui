@@ -133,9 +133,10 @@ export class AnnualPerformancePlanManageComponent {
     if(formData !== undefined){
       this.strategicOutcomeList = formData.strategicOutcomeList;
       isStrategicPlanIdFieldDisabled = true;
+      this.isDisabled = formData.locked;
     }
     this.form = this.FormBuilder.group({
-      strategicPlanId: new FormControl({value: formData?.strategicPlanId || '', disabled: false }, [Validators.required]),
+      strategicPlanId: new FormControl({value: formData?.strategicPlanId || '', disabled: this.isDisabled }, [Validators.required]),
       strategicOutcomeList: this.FormBuilder.array(this.initAccordionFormBuilder()),
     });
     
@@ -352,6 +353,7 @@ export class AnnualPerformancePlanManageComponent {
       let newId = this.annualPerformancePlanService.annualPerformancePlanList.length + 1;
       newData['id'] =  newId;
       newData['planId'] = 'APP-' + newId;
+      newData['locked'] = false;
       newData['dateCreated'] = this.dateUtilsService.getCurrentDate();
 
       console.log('Payload: ', newData);

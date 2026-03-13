@@ -68,7 +68,9 @@
             </div>
              <div class="pagination-buttons">
                 <a mat-flat-button color="secondary" class="mybtn" (click)="goBack()">Back </a>
-                <button mat-flat-button color="primary" class="mybtn" type="submit" (click)="saveForm()">{{getId() === '' ? 'Add Objective' : 'Update Objective'}}</button>
+                <ng-container *ngIf="!isDisabled">
+                    <button mat-flat-button color="primary" class="mybtn" type="submit" (click)="saveForm()">{{getId() === '' ? 'Add Objective' : 'Update Objective'}}</button>
+                </ng-container>
             </div>
         </form>
 

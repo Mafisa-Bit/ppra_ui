@@ -34,6 +34,7 @@ export class riskRegistersService {
           "actionPlanList": []
       },
       "status": "Draft",
+      "locked": false,
       "dateCreated": ""
   };
 
