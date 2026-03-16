@@ -312,6 +312,7 @@ export class AnnualPerformancePlanManageComponent {
         data: {},
         panelClass: 'modal-lg',
         autoFocus: false,
+        restoreFocus: false
       });
       dialogRef.afterClosed().subscribe((r: any) => {
        

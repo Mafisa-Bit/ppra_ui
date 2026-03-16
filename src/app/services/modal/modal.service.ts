@@ -26,7 +26,8 @@ export class modalService {
         icon: icon,
       },
       panelClass: 'modal-sm',
-      autoFocus: false
+      autoFocus: false,
+      restoreFocus: false
     });
     return dialogRef;
   }
@@ -45,6 +46,7 @@ export class modalService {
       },
       panelClass: 'modal-sm',
       autoFocus: false,
+      restoreFocus: false
     });
 
     return dialogRef;

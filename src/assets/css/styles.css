@@ -566,6 +566,7 @@ i {
 .mat-mdc-menu-item:last-child {
   border-bottom: 0 !important;
 }
+
 .mat-accordion {
   margin-top: 15px;
   margin-bottom: 15px;
@@ -840,7 +841,7 @@ hr {
 button.mdc-button,
 a.mdc-button  {
 
-  height: 38px;
+  height: 40px;
 }
 
 .myform .mybtn {
@@ -1676,6 +1677,7 @@ html body {
 }
 .filter-mat-menu .mybtn{
   width: 100%;
+  margin-top: 0px;
 }
 .mychart {
   height: 218px;

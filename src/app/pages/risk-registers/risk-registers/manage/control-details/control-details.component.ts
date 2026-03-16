@@ -107,6 +107,7 @@ export class ControlDetailsComponent {
           },
           panelClass: 'modal-md',
           autoFocus: false,
+          restoreFocus: false
       });
       dialogRef.afterClosed().subscribe((r: any) => {
         if (r && r.isConfirmed) {
@@ -125,6 +126,7 @@ export class ControlDetailsComponent {
       data: r,
       panelClass: 'modal-md',
       autoFocus: false,
+      restoreFocus: false
     });
     dialogRef.afterClosed().subscribe((r: any) => {
       if (r && r.isConfirmed) {

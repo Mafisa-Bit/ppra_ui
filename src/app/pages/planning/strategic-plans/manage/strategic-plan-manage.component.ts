@@ -171,6 +171,7 @@ export class StrategicPlanManageComponent {
           },
           panelClass: 'modal-md',
           autoFocus: false,
+          restoreFocus: false
       });
       dialogRef.afterClosed().subscribe((r: any) => {
         if (r && r.isConfirmed) {
@@ -193,6 +194,7 @@ export class StrategicPlanManageComponent {
       },
       panelClass: 'modal-md',
       autoFocus: false,
+      restoreFocus: false
     });
     dialogRef.afterClosed().subscribe((r: any) => {
       if (r && r.isConfirmed) {
