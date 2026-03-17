@@ -27,6 +27,7 @@ import { StrategicPlanService } from 'src/app/services/pages/strategic-plan/stra
 import { BusinessUnitsService } from 'src/app/services/store-service/business-units/business-units.service';
 import { FinancialYearsService } from 'src/app/services/store-service/finacial-years/financial-years.service';
 import { RiskCategoriesService } from 'src/app/services/store-service/risk-categories/risk-categories.service';
+import { RiskRegisterTypesService } from 'src/app/services/store-service/risk-register-types/risk-register-types.service';
 export const MY_FORMATS = {
   parse: {
     dateInput: 'YYYY-MM-DD',
@@ -77,7 +78,8 @@ export class DefinitionDetailsComponent {
     public businessUnitsService: BusinessUnitsService,
     public financialYearsService: FinancialYearsService,
     public riskCategoriesService: RiskCategoriesService,
-    public objectivesService: ObjectivesService
+    public riskRegisterTypesService: RiskRegisterTypesService,
+    public objectivesService: ObjectivesService,
   ) {}
 
   isDisabled: boolean = false;
@@ -91,6 +93,7 @@ export class DefinitionDetailsComponent {
       linkedStrategicPlan: new FormControl(definitionDetails?.linkedStrategicPlan || '', [Validators.nullValidator]),
       linkedStrategicObjective: new FormControl(definitionDetails?.linkedStrategicObjective || '', [Validators.nullValidator]),
       businessUnit: new FormControl(definitionDetails?.businessUnit || '', [Validators.nullValidator]),
+      riskRegisterType: new FormControl(definitionDetails?.riskRegisterType || '', [Validators.nullValidator]),
       riskTitle: new FormControl(definitionDetails?.riskTitle || '', [Validators.nullValidator]),
       riskCategory: new FormControl(definitionDetails?.riskCategory || '', [Validators.nullValidator]),
       owner: new FormControl({value: definitionDetails?.owner || '', disabled: true}, [Validators.nullValidator]),

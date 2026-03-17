@@ -14,14 +14,17 @@
             <div class="detailed-table mb-20 mt-10">
               <table>
                 <tr>
-                  <th>Strategic Plan</th>
+                  <th>Strategic Plan:</th>
                   <td>{{ data['definitionDetails'] && data['definitionDetails']['linkedStrategicPlan'] !== '' ? strategicPlanService.getStrategicPlanDataById(data['definitionDetails']['linkedStrategicPlan'])?.strategicPlanId : 'Not provided' }}</td>
                 </tr>
                 <tr>
                   <th>Strategic Objectives:</th>
                   <td>{{ data['definitionDetails'] && data['definitionDetails']['linkedStrategicObjective'] !== '' ? objectivesService.getObjectiveDataById(data['definitionDetails']['linkedStrategicObjective'])?.objectiveId : 'Not provided' }}</td>
                 </tr>
-               
+                <tr>
+                  <th>Risk Register Type:</th>
+                  <td>{{ data['definitionDetails'] && data['definitionDetails']['riskRegisterType'] !== '' ? data['definitionDetails']['riskRegisterType'] : 'Not provided' }}</td>
+                </tr>
               </table>
             </div>
 

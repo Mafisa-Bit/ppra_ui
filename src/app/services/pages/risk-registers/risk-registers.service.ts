@@ -14,6 +14,7 @@ export class riskRegistersService {
           "outputIndicator": "",
           "annualTarget": "",
           "businessUnit": "",
+          "riskRegisterType": "",
           "riskTitle": "",
           "riskCategory": "",
           "owner": "",
