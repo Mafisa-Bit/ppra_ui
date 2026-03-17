@@ -1626,6 +1626,7 @@ html body {
 /* Ensure full width for no-data row */
 .mat-mdc-table .mat-row .mat-cell {
   border-bottom: none;
+  padding: 0px;
 }
 
 .mat-mdc-table .no-data-container .mat-cell {
