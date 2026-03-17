@@ -80,81 +80,83 @@
           </div>
 
         <!-- Material Table -->
-        <table mat-table [dataSource]="getRiskRegisterList()" class="mat-elevation-8" matSort>
-              <ng-container matColumnDef="riskId">
-                  <th mat-header-cell *matHeaderCellDef mat-sort-header>#</th>
-                  <td mat-cell *matCellDef="let r"> {{r['riskId']}} </td>
-              </ng-container>
+        <div class="mytable">
+            <table mat-table [dataSource]="getRiskRegisterList()" class="mat-elevation-8" matSort>
+                <ng-container matColumnDef="riskId">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header>#</th>
+                    <td mat-cell *matCellDef="let r"> {{r['riskId']}} </td>
+                </ng-container>
 
-              <ng-container matColumnDef="riskTitle">
-                  <th mat-header-cell *matHeaderCellDef mat-sort-header>Title</th>
-                  <td mat-cell *matCellDef="let r"> {{r['definitionDetails']?.['riskTitle'] || ''}} </td>
-              </ng-container>
+                <ng-container matColumnDef="riskTitle">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header>Title</th>
+                    <td mat-cell *matCellDef="let r"> {{r['definitionDetails']?.['riskTitle'] || ''}} </td>
+                </ng-container>
 
-              <ng-container matColumnDef="riskCategory">
-                  <th mat-header-cell *matHeaderCellDef mat-sort-header>Category</th>
-                  <td mat-cell *matCellDef="let r"> {{riskCategoriesService.getRiskCategoryDataById(r['definitionDetails']?.['riskCategory'])?.['description'] || ''}} </td>
-              </ng-container>
-              <ng-container matColumnDef="annualPerformancePlan">
-                  <th mat-header-cell *matHeaderCellDef mat-sort-header>APP</th>
-                  <td mat-cell *matCellDef="let r"> 
-                    
-                        <a [routerLink]="getAnnualPerformancePlanByStrategicPlanId(r['definitionDetails']?.['strategicPlan']) ? '/planning/annual-performance-plans/manage' : null" [queryParams]="{id: getAnnualPerformancePlanByStrategicPlanId(r['definitionDetails']?.['strategicPlan'])?.id}" class="text-primary">
-                            {{getAnnualPerformancePlanByStrategicPlanId(r['definitionDetails']?.['strategicPlan'])?.planId || 'Not provided'}}
-                        </a>
+                <ng-container matColumnDef="riskCategory">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header>Category</th>
+                    <td mat-cell *matCellDef="let r"> {{riskCategoriesService.getRiskCategoryDataById(r['definitionDetails']?.['riskCategory'])?.['description'] || ''}} </td>
+                </ng-container>
+                <ng-container matColumnDef="annualPerformancePlan">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header>APP</th>
+                    <td mat-cell *matCellDef="let r"> 
+                        
+                            <a [routerLink]="getAnnualPerformancePlanByStrategicPlanId(r['definitionDetails']?.['strategicPlan']) ? '/planning/annual-performance-plans/manage' : null" [queryParams]="{id: getAnnualPerformancePlanByStrategicPlanId(r['definitionDetails']?.['strategicPlan'])?.id}" class="text-primary">
+                                {{getAnnualPerformancePlanByStrategicPlanId(r['definitionDetails']?.['strategicPlan'])?.planId || 'Not provided'}}
+                            </a>
+                        </td>
+                </ng-container>
+                <ng-container matColumnDef="owner">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header>Owner</th>
+                    <td mat-cell *matCellDef="let r"> {{r['definitionDetails']?.['owner'] || ''}} </td>
+                </ng-container>
+                <ng-container matColumnDef="riskInheritant">
+                        <th mat-header-cell *matHeaderCellDef mat-sort-header>Inheritant</th>
+                        <td mat-cell *matCellDef="let r"> <div class="badge" [ngClass]="ratingsService.getRatingColorClass(ratingsService.getRatingTotalScore(r['assessmentDetails']?.['likelihood'], r['assessmentDetails']?.['impact']))"><p>{{ getAssessmentTotalScore(r['assessmentDetails']?.['likelihood'], r['assessmentDetails']?.['impact']) }}</p></div></td>
+                </ng-container>
+                <ng-container matColumnDef="riskResidual">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header>Residual</th>
+                    <td mat-cell *matCellDef="let r">{{ratingsService.getOverallEffectiveness(r['controlDetails']?.['controlList'])}} </td>
+                </ng-container>
+                <ng-container matColumnDef="status">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header>Status</th>
+                    <td mat-cell *matCellDef="let r"> {{r['status'] || ''}} </td>
+                </ng-container>
+                <ng-container matColumnDef="dateCreated">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header>Created</th>
+                    <td mat-cell *matCellDef="let r"> {{r['dateCreated'] || ''}} </td>
+                </ng-container>
+
+                <ng-container matColumnDef="actions">   
+                    <th mat-header-cell *matHeaderCellDef> Actions </th>
+                    <td mat-cell *matCellDef="let r">
+                        <div class="action-buttons">
+                            <a mat-stroked-button color="" matTooltip="Manage Details" matTooltipPosition="above" routerLink="/risk-and-assurance/risk-registers/manage" [queryParams]="{id: r.id}">
+                                Manage
+                            </a>
+                            <button mat-stroked-button type="button" color="" matTooltip="Lock to prevent editing" matTooltipPosition="above" class="icon-button" (click)="lockRecord(r)">
+                                <i *ngIf="r.locked" class="fa-light fa-lock-keyhole active" ></i>
+                                <i *ngIf="!r.locked" class="fa-light fa-unlock-keyhole" ></i>
+                            </button>
+                        </div>
                     </td>
-              </ng-container>
-              <ng-container matColumnDef="owner">
-                  <th mat-header-cell *matHeaderCellDef mat-sort-header>Owner</th>
-                  <td mat-cell *matCellDef="let r"> {{r['definitionDetails']?.['owner'] || ''}} </td>
-              </ng-container>
-              <ng-container matColumnDef="riskInheritant">
-                    <th mat-header-cell *matHeaderCellDef mat-sort-header>Inheritant</th>
-                    <td mat-cell *matCellDef="let r"> <div class="badge" [ngClass]="ratingsService.getRatingColorClass(ratingsService.getRatingTotalScore(r['assessmentDetails']?.['likelihood'], r['assessmentDetails']?.['impact']))"><p>{{ getAssessmentTotalScore(r['assessmentDetails']?.['likelihood'], r['assessmentDetails']?.['impact']) }}</p></div></td>
-              </ng-container>
-              <ng-container matColumnDef="riskResidual">
-                  <th mat-header-cell *matHeaderCellDef mat-sort-header>Residual</th>
-                  <td mat-cell *matCellDef="let r">{{ratingsService.getOverallEffectiveness(r['controlDetails']?.['controlList'])}} </td>
-              </ng-container>
-              <ng-container matColumnDef="status">
-                  <th mat-header-cell *matHeaderCellDef mat-sort-header>Status</th>
-                  <td mat-cell *matCellDef="let r"> {{r['status'] || ''}} </td>
-              </ng-container>
-              <ng-container matColumnDef="dateCreated">
-                  <th mat-header-cell *matHeaderCellDef mat-sort-header>Created</th>
-                  <td mat-cell *matCellDef="let r"> {{r['dateCreated'] || ''}} </td>
-              </ng-container>
+                </ng-container>
 
-              <ng-container matColumnDef="actions">   
-                  <th mat-header-cell *matHeaderCellDef> Actions </th>
-                  <td mat-cell *matCellDef="let r">
-                      <div class="action-buttons">
-                        <a mat-stroked-button color="" matTooltip="Manage Details" matTooltipPosition="above" routerLink="/risk-and-assurance/risk-registers/manage" [queryParams]="{id: r.id}">
-                            Manage
-                        </a>
-                        <button mat-stroked-button type="button" color="" matTooltip="Lock to prevent editing" matTooltipPosition="above" class="icon-button" (click)="lockRecord(r)">
-                            <i *ngIf="r.locked" class="fa-light fa-lock-keyhole active" ></i>
-                            <i *ngIf="!r.locked" class="fa-light fa-unlock-keyhole" ></i>
-                        </button>
-                      </div>
-                  </td>
-              </ng-container>
+                <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
 
-              <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-              <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
-
-              <!-- No data row -->
-              <tr class="mat-row" *matNoDataRow>
-                  <td class="mat-cell" [attr.colspan]="displayedColumns.length">
-                      <div class="no-data-container">
-                          <div class="no-data-icon"><i class="fa-light fa-folder"></i></div>
-                          <p class="no-data-text">No risk registers found</p>
-                          <p class="no-data-subtext">Could be that you have not created any risk registers yet.</p>
-                      </div>
-                  </td>
-              </tr>
-              
-        </table>
+                <!-- No data row -->
+                <tr class="mat-row" *matNoDataRow>
+                    <td class="mat-cell" [attr.colspan]="displayedColumns.length">
+                        <div class="no-data-container">
+                            <div class="no-data-icon"><i class="fa-light fa-folder"></i></div>
+                            <p class="no-data-text">No risk registers found</p>
+                            <p class="no-data-subtext">Could be that you have not created any risk registers yet.</p>
+                        </div>
+                    </td>
+                </tr>
+                
+            </table>
+        </div>
 
         <!-- Paginator -->
         <!-- <mat-paginator [pageSizeOptions]="[5, 10, 20]" showFirstLastButtons aria-label="Select page of leaves">

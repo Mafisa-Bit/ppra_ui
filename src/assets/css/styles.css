@@ -1574,6 +1574,10 @@ html body {
   text-overflow: ellipsis;
   max-width: 200px; /* Adjust as needed */
 }
+.mytable{
+  width: 100%;
+  overflow: scroll;
+}
 /* No Data Styling */
 .no-data-container {
   display: flex;

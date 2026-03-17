@@ -48,15 +48,14 @@
          <div class="col-12 col-lg-12">
             <div class="htitle line mb-3 mt-3">
                 <div class="lft">
-                    <p class="text-primary"><b>Select Risk Register</b></p>
+                    <p class="text-primary"><b>Risk Register</b></p>
                 </div>
             </div>
         </div>
       
         <div class="col-12 col-lg-12" >
             <mat-form-field appearance="outline" hideRequiredMarker>
-                <mat-label>Risk Register</mat-label>
-                <mat-select placeholder="Select Option" formControlName="riskRegisterType">
+                <mat-select formControlName="riskRegisterType" placeholder="Select Risk Register">
                      <mat-option *ngFor="let r of riskRegisterTypesService.riskRegisterTypeList" [value]="r.description">{{r.description}}</mat-option>
                      <mat-option *ngIf="riskRegisterTypesService.riskRegisterTypeList.length === 0" value="">No risk register types available</mat-option>
                 </mat-select>
