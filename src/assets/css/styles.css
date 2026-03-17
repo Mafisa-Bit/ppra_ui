@@ -362,7 +362,7 @@ input[type="number"] {
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
-  background-color: #ededed;
+  background-color: transparent;
 }
 ::-webkit-scrollbar-thumb {
   background-color: #b9b9b9;
@@ -379,6 +379,7 @@ input[type="number"] {
 *:hover::-webkit-scrollbar-thumb {
   visibility: visible;
 }
+
 .ng2-pdf-viewer-container {
   overflow-x: unset;
 }
