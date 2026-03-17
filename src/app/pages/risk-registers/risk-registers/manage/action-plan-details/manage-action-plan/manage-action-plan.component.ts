@@ -79,7 +79,7 @@ export class ManageActionPlanComponent {
       type: '',
       owner: '',
     }
-    completionRateOptions: number[] = Array.from({ length: 100 }, (_, i) => i + 1);
+    completionRateOptions: number[] = Array.from({ length: 101 }, (_, i) => i);
 
     isShowReason:boolean = false;
    

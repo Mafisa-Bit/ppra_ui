@@ -93,7 +93,7 @@ export class AnnualPerformancePlanManageComponent {
   isDisabled: boolean = false;
   isQuarterStatusDisabled: boolean = true;
 
-  completionRateOptions: number[] = Array.from({ length: 100 }, (_, i) => i + 1);
+  completionRateOptions: number[] = Array.from({ length: 101 }, (_, i) => i);
    
 
   strategicOutcomeList: any = [];

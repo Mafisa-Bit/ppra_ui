@@ -43,24 +43,6 @@
                     </div>
                     <div class="col-12 col-lg-6" >
                         <mat-form-field appearance="outline" hideRequiredMarker>
-                            <mat-label>Start Date</mat-label>
-                            <input
-                                (keydown)="$event.preventDefault()"
-                                placeholder="Ex. DD/MM/YYYY"
-                                matInput
-                                [matDatepicker]="startDate"
-                                formControlName="startDate"
-                            />
-                            <!-- <mat-hint>MM/DD/YYYY</mat-hint> -->
-                            <mat-datepicker-toggle
-                            matIconSuffix
-                            [for]="startDate"
-                            ></mat-datepicker-toggle>
-                            <mat-datepicker #startDate></mat-datepicker>
-                        </mat-form-field>
-                    </div>
-                    <div class="col-12 col-lg-6" >
-                        <mat-form-field appearance="outline" hideRequiredMarker>
                             <mat-label>Due Date</mat-label>
                             <input
                                 (keydown)="$event.preventDefault()"
@@ -77,7 +59,24 @@
                             <mat-datepicker #dueDate></mat-datepicker>
                         </mat-form-field>
                     </div>
-
+                    <div class="col-12 col-lg-6" >
+                        <mat-form-field appearance="outline" hideRequiredMarker>
+                            <mat-label>Start Date</mat-label>
+                            <input
+                                (keydown)="$event.preventDefault()"
+                                placeholder="Ex. DD/MM/YYYY"
+                                matInput
+                                [matDatepicker]="startDate"
+                                formControlName="startDate"
+                            />
+                            <!-- <mat-hint>MM/DD/YYYY</mat-hint> -->
+                            <mat-datepicker-toggle
+                            matIconSuffix
+                            [for]="startDate"
+                            ></mat-datepicker-toggle>
+                            <mat-datepicker #startDate></mat-datepicker>
+                        </mat-form-field>
+                    </div>
                     <div class="col-12 col-lg-12" >
                         <div class="htitle line mb-0 mt-10">
                             <div class="lft">
@@ -85,7 +84,6 @@
                             </div>
                         </div>
                     </div>
-
                     <div class="col-12 col-lg-12" >
                         <mat-accordion class="example-headers-align mb-0 mt-10" formArrayName="raciList">
                             <mat-expansion-panel hideToggle *ngFor="let r of raciList; let i = index" [ngClass]="'itemCard'+(i + 1)" [formGroupName]="i">
@@ -151,7 +149,8 @@
                         <div class="col-12 col-lg-6" >
                             <mat-form-field appearance="outline" hideRequiredMarker>
                                 <mat-label>Costs</mat-label>
-                                <input type="number" matInput placeholder="Ex. 10 000" formControlName="costs" >
+                                <span matTextPrefix>R&nbsp;</span>
+                                <input type="number" matInput placeholder="10 000.00" formControlName="costs" step="0.01" min="0">
                             </mat-form-field>
                         </div>
                         <div class="col-12 col-lg-6" >

@@ -16,31 +16,37 @@
             </style>
         </head>
         <body style="background-color:#c5c5c5;min-height:100vh;margin: 0px;font-family: sans-serif;color: #7b7676;box-sizing: border-box;">
-            <div style="max-width:800px;margin:0 auto;box-sizing: border-box;background-color:#fff;">
+            <div style="max-width:700px;margin:0 auto;box-sizing: border-box;background-color:#fff;">
                     <div style="padding: 40px 30px; background-color: #1F384C;">
                         <a href="https://tippfocus.vercel.app/" style="display: block;">
                             <img style="width: 150px;" src="https://tippfocus-uam.vercel.app/assets/images/logo-white.png" />
                         </a>
                     </div>
 
-                    <div style="margin-top: 0px;box-sizing: border-box;padding: 40px;padding-bottom: 0px;">
-                        <h4 style="display: block; color: #69262D; margin-bottom: 0px; font-weight: 600; border-bottom: 1px solid #ccc; padding-bottom: 10px; margin-top: 5px;">
+                    <div style="margin-top: 0px;box-sizing: border-box;padding: 40px;padding-bottom: 0px;padding-top: 15px;">
+                        <h4 style="display: block; color: #69262D; margin-bottom: 0px; font-weight: 400; border-bottom: 1px solid #ccc; padding-bottom: 10px; margin-top: 5px;">
                             Hi EmployeeName
                         </h4>
                         <p style="font-size: 14px;color: #7b7676;margin-top: 20px;margin-bottom: 0px;font-weight: 300;">
-                            We would like to inform you that your access to the system has been successfully created.<br/><br/><br/>
 
-                            <b style="color: #377793;">Below are your new login details:</b><br/><br/>
+                            Dear {{First Name}},<br/>
+                            Welcome to Tipp Focus!<br/><br/>
 
-                            Username: [Username]<br/>
-                            Temporary Password: [TemporaryPassword]<br/>
-                            Login URL: [SystemURL]<br/><br/><br/>
+                            Your Offer Letter has been successfully processed, and we are excited to begin your onboarding journey.
+                            To complete your onboarding, please click the link below and log in using the temporary credentials provided.<br/><br/>
+                            
+                            <b style="color: #7b7676;font-weight: 400;">Onboarding Link:</b><br/>
+                            <a href="{{Onboarding Link}}" style="color: #69262D;font-weight: 400;">{{Onboarding Link}}</a><br/><br/>
+                            <b style="color: #7b7676;font-weight: 400;">Temporary Password:</b><br/>
+                            {{Temporary Password}}<br/><br/>
+                            
+                            <b style="color: #7b7676;font-weight: 400;">For security reasons:</b><br/>
+                            • You will be required to change your password on first login<br/>
+                            • This link will expire in {{X}} days<br/><br/>
+                            If you experience any issues, please contact HR at {{HR Email}}.<br/>
+                            We look forward to welcoming you onboard.<br/><br/>
+                            Kind regards,<br/><br/>
 
-                            For security reasons, please log in as soon as possible and change your password immediately.<br/><br/><br/>
-
-                            Welcome aboard, and we wish you success in your role.<br/><br/><br/>
-                            Kind regards,
-                            <br/><br/>
                         </p>
                         <a style="background-color: #69262D; color: #fff;font-weight: 600;padding: 14px; font-size: 13px; text-align: center;border-radius: 3px;display: block;width: 100%;box-sizing: border-box;">
                             Login

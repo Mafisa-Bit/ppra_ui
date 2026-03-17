@@ -1567,6 +1567,13 @@ html body {
   position: relative;
   z-index: 2;
 }
+.mat-mdc-table td,
+.mat-mdc-table th {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 200px; /* Adjust as needed */
+}
 /* No Data Styling */
 .no-data-container {
   display: flex;
