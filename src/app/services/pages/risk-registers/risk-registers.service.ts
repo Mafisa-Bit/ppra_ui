@@ -11,8 +11,6 @@ export class riskRegistersService {
     "definitionDetails": {
           "linkedStrategicPlan": "",
           "linkedStrategicObjective": "",
-          "outputIndicator": "",
-          "annualTarget": "",
           "businessUnit": "",
           "riskRegisterType": "",
           "riskTitle": "",
@@ -21,22 +19,22 @@ export class riskRegistersService {
           "riskStatement": "",
           "rootCauses": "",
           "consequences": "",
-          "keyRiskIndicators": ""
-      },
-      "assessmentDetails": {
-          "likelihood": "",
-          "impact": ""
-      },
-      "controlDetails": {
-          "overallControlEffectiveness": "",
-          "controlList": []
-      },
-      "actionPlanDetails": {
-          "actionPlanList": []
-      },
-      "status": "Draft",
-      "locked": false,
-      "dateCreated": ""
+        "keyRiskIndicators": ""
+    },
+    "assessmentDetails": {
+        "likelihood": "",
+        "impact": ""
+    },
+    "controlDetails": {
+        "overallControlEffectiveness": "",
+        "controlList": []
+    },
+    "actionPlanDetails": {
+        "actionPlanList": []
+    },
+    "status": "Draft",
+    "locked": false,
+    "dateCreated": ""
   };
 
   // List of all the risk registers
@@ -46,29 +44,33 @@ export class riskRegistersService {
   // Clear Data
   clearData() {
     this.riskRegisterData = {
-      "controlDetails": {
-          "overallControlEffectiveness": "",
-          "controlList": []
-      },
-      "actionPlanDetails": {
-          "actionPlanList": []
-      },
-      "definitionDetails": {
-          "annualPerformancePlan": "",
-          "outputIndicator": "",
-          "annualTarget": "",
-          "businessUnit": "HR",
-          "riskTitle": "",
-          "riskCategory": "",
-          "owner": "",
-          "riskStatement": "",
-          "rootCauses": "",
-          "consequences": ""
-      },
-      "assessmentDetails": {
-          "likelihood": "",
-          "impact": ""
-      }
+         "definitionDetails": {
+            "linkedStrategicPlan": "",
+            "linkedStrategicObjective": "",
+            "businessUnit": "",
+            "riskRegisterType": "",
+            "riskTitle": "",
+            "riskCategory": "",
+            "owner": "",
+            "riskStatement": "",
+            "rootCauses": "",
+            "consequences": "",
+            "keyRiskIndicators": ""
+        },
+        "assessmentDetails": {
+            "likelihood": "",
+            "impact": ""
+        },
+        "controlDetails": {
+            "overallControlEffectiveness": "",
+            "controlList": []
+        },
+        "actionPlanDetails": {
+            "actionPlanList": []
+        },
+        "status": "Draft",
+        "locked": false,
+        "dateCreated": ""
     }
 
   }
