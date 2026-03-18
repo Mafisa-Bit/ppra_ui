@@ -26,42 +26,42 @@ export class BusinessUnitsService {
       businessUnit: 'Company Secretariat',
       riskOwner: 'Dineo Mphahlele',
       champion: '',
-      abbr: 'CSC'
+      abbr: 'COS'
     },
     { 
       id: 4, 
       businessUnit: 'Corporate Legal Services',
       riskOwner: 'Dineo Mphahlele',
       champion: '',
-      abbr: 'CLS'
+      abbr: 'LEG'
     },
     { 
       id: 5, 
       businessUnit: 'Education, Professionalisation',
       riskOwner: 'Dineo Mphahlele',
       champion: '',
-      abbr: 'EDP'
+      abbr: 'EPD'
     },
     { 
       id: 6, 
       businessUnit: 'CPD',
       riskOwner: 'Dineo Mphahlele',
       champion: '',
-      abbr: 'CPD'
+      abbr: 'EPC'
     },
     { 
       id: 7, 
       businessUnit: 'Customer Relations',
       riskOwner: 'Dineo Mphahlele',
       champion: '',
-      abbr: 'CRL'
+      abbr: 'CRM'
     },
     { 
       id: 8, 
       businessUnit: 'Debtors & Recoveries',
       riskOwner: 'Dineo Mphahlele',
       champion: '',
-      abbr: 'DRC'
+      abbr: 'DM'
     },
     { 
       id: 9, 
@@ -75,14 +75,14 @@ export class BusinessUnitsService {
       businessUnit: 'Facilities and Maintenance',
       riskOwner: 'Dineo Mphahlele',
       champion: '',
-      abbr: 'FAM'
+      abbr: 'FM'
     },
     { 
       id: 11, 
       businessUnit: 'Marketing and Communications',
       riskOwner: 'Dineo Mphahlele',
       champion: '',
-      abbr: 'MAC'
+      abbr: 'MKT'
     },
     { 
       id: 12, 
@@ -96,7 +96,7 @@ export class BusinessUnitsService {
       businessUnit: 'Human Resources',
       riskOwner: 'Dineo Mphahlele',
       champion: '',
-      abbr: 'HRS'
+      abbr: 'HRM'
     },
     { 
       id: 14, 
@@ -124,14 +124,14 @@ export class BusinessUnitsService {
       businessUnit: 'Stakeholder Engagement',
       riskOwner: 'Dineo Mphahlele',
       champion: '',
-      abbr: 'STE'
+      abbr: 'SRM'
     },
     { 
       id: 18, 
       businessUnit: 'Risk Management',
       riskOwner: 'Dineo Mphahlele',
       champion: '',
-      abbr: 'RMG'
+      abbr: 'RCM'
     },
     { 
       id: 19, 
@@ -145,28 +145,28 @@ export class BusinessUnitsService {
       businessUnit: 'Investigations and Enforcement',
       riskOwner: 'Dineo Mphahlele',
       champion: '',
-      abbr: 'INE'
+      abbr: 'INV'
     },
     { 
       id: 21, 
       businessUnit: 'Licencing and Registration',
       riskOwner: 'Dineo Mphahlele',
       champion: '',
-      abbr: 'LRG'
+      abbr: 'REG'
     },
     { 
       id: 22, 
       businessUnit: 'SPME',
       riskOwner: 'Dineo Mphahlele',
       champion: '',
-      abbr: 'SPM'
+      abbr: 'SPME'
     },
     { 
       id: 23, 
       businessUnit: 'Fidelity Fund',
       riskOwner: 'Dineo Mphahlele',
       champion: '',
-      abbr: 'FIF'
+      abbr: 'FF'
     },
     { 
       id: 24, 
