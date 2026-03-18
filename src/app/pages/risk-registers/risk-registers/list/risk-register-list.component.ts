@@ -66,7 +66,7 @@ constructor(
     'riskResidual',
     'owner',
     'status',
-    'dateCreated',
+    // 'dateCreated',
     'actions', 
   ];
   getRiskRegisterList(){
