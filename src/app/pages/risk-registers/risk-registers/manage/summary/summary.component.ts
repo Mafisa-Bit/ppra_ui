@@ -209,6 +209,16 @@ export class SummaryComponent implements DoCheck {
     return item;
   }
 
+  getNewRiskRef(){
+    let businessUnitData = this.businessUnitsService.getBusinessUnitDataById(this.riskRegistersService.riskRegisterData.businessUnitId);
+    let newId = this.riskRegistersService.riskRegisterList.length + 1;
+    let abbr = ''
+    if(businessUnitData.abbr !== ''){
+      abbr = businessUnitData.abbr.toUpperCase();
+    }
+    return `R${newId.toString().padStart(3, '0')}-${abbr}`;
+  }
+
 
   submitRisk() {
     console.log('Risk Register Data: ', this.riskRegistersService.riskRegisterData);
@@ -221,7 +231,7 @@ export class SummaryComponent implements DoCheck {
       let newData = this.riskRegistersService.riskRegisterData;
       let newId = this.riskRegistersService.riskRegisterList.length + 1;
       newData['id'] = newId;
-      newData['riskId'] = `R${newId.toString().padStart(3, '0')}-ICT`;
+      newData['riskId'] = this.getNewRiskRef();
       newData['locked'] = false;
       newData['dateCreated'] = this.dateUtilsService.getCurrentDate();
       newData['status'] = 'Submitted';

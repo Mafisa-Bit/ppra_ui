@@ -100,8 +100,8 @@
                     <th mat-header-cell *matHeaderCellDef mat-sort-header>APP</th>
                     <td mat-cell *matCellDef="let r"> 
                         
-                            <a [routerLink]="getAnnualPerformancePlanByStrategicPlanId(r['definitionDetails']?.['strategicPlan']) ? '/planning/annual-performance-plans/manage' : null" [queryParams]="{id: getAnnualPerformancePlanByStrategicPlanId(r['definitionDetails']?.['strategicPlan'])?.id}" class="text-primary">
-                                {{getAnnualPerformancePlanByStrategicPlanId(r['definitionDetails']?.['strategicPlan'])?.planId || 'Not provided'}}
+                            <a [routerLink]="null" class="text-primary">
+                                {{strategicPlanService.getStrategicPlanDataById(r['definitionDetails']?.['linkedStrategicPlan'])?.strategicPlanId || 'Not provided'}}
                             </a>
                         </td>
                 </ng-container>

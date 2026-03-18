@@ -16,6 +16,7 @@ import { Router, RouterModule } from '@angular/router';
 import { modalService } from 'src/app/services/modal/modal.service';
 import { annualPerformancePlanService } from 'src/app/services/pages/annual-performance-plan/annual-performance-plan.service';
 import { riskRegistersService } from 'src/app/services/pages/risk-registers/risk-registers.service';
+import { StrategicPlanService } from 'src/app/services/pages/strategic-plan/strategic-plan.service';
 import { RatingsService } from 'src/app/services/ratings/ratings.service';
 import { RiskCategoriesService } from 'src/app/services/store-service/risk-categories/risk-categories.service';
 import { userService } from 'src/app/services/user/user.service';
@@ -51,6 +52,7 @@ constructor(
     private annualPerformancePlanService: annualPerformancePlanService,
     public ratingsService: RatingsService,
     public riskCategoriesService: RiskCategoriesService,
+    public strategicPlanService: StrategicPlanService,
   ) {}
 
 

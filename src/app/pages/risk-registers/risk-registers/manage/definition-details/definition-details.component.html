@@ -32,7 +32,7 @@
                     <mat-form-field appearance="outline" hideRequiredMarker>
                         <mat-label>Strategic Objective</mat-label>
                         <mat-select placeholder="Select Option" formControlName="linkedStrategicObjective" [placeholder]="objectivesService.objectiveList.length === 0 ? 'No objectives available' : 'Select option'">
-                            <mat-option *ngFor="let r of objectivesService.objectiveList" [value]="r.id">{{r.objectiveId}}</mat-option>
+                            <mat-option *ngFor="let r of objectivesService.objectiveList" [value]="r.id">{{r.objectiveId + ' - ' + r.objectiveHeading}}</mat-option>
                         </mat-select>
                     </mat-form-field>
                 </div>
