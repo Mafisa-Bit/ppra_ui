@@ -111,7 +111,7 @@ export class RiskRegisterManageComponent {
     let id = this.getId();
     let data = this.riskRegistersService.riskRegisterList.find((o: any) => o.id.toString() == id.toString());
     if(data && data.riskId){
-      return "Ref No: " +  data.riskId;
+      return  data.riskId;
     } 
     return '';
   }
