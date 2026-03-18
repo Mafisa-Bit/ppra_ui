@@ -179,7 +179,7 @@ export class BusinessUnitsService {
 
 
   getBusinessUnitDataById(id: number) {
-    let businessUnitData = this.businessUnitList.find((businessUnit: any) => businessUnit.id === id);
+    let businessUnitData = this.businessUnitList.find((businessUnit: any) => businessUnit.id.toString() === id.toString());
     if(!businessUnitData){
       // Handle case when business unit is not found
       return {
