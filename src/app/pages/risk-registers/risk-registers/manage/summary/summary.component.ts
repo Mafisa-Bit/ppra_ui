@@ -210,7 +210,7 @@ export class SummaryComponent implements DoCheck {
   }
 
   getNewRiskRef(){
-    let businessUnitData = this.businessUnitsService.getBusinessUnitDataById(this.riskRegistersService.riskRegisterData.businessUnitId);
+    let businessUnitData = this.businessUnitsService.getBusinessUnitDataById(this.riskRegistersService.riskRegisterData.businessUnit);
     let newId = this.riskRegistersService.riskRegisterList.length + 1;
     let abbr = ''
     if(businessUnitData.abbr !== ''){
