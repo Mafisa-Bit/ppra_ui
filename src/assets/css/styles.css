@@ -1003,9 +1003,7 @@ html body {
 }
 
 
-.myform
-  .mat-mdc-text-field-wrapper.mdc-text-field--outlined
-  .mdc-text-field__input,
+.myform .mat-mdc-text-field-wrapper.mdc-text-field--outlined .mdc-text-field__input,
 .myform .mat-mdc-form-field-text-prefix {
   position: relative;
   top: 2px;
@@ -1975,6 +1973,10 @@ html body {
 }
 @media (max-width: 1600px) {
 
+  .myform .mat-mdc-text-field-wrapper.mdc-text-field--outlined .mdc-text-field__input, .myform .mat-mdc-form-field-text-prefix {
+      position: relative;
+      top: 2px;
+  }
   .detailed-table table th {
     padding-right: 30px;
     min-width: 277px;
