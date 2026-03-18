@@ -1006,7 +1006,10 @@ html body {
 .myform .mat-mdc-text-field-wrapper.mdc-text-field--outlined .mdc-text-field__input,
 .myform .mat-mdc-form-field-text-prefix {
   position: relative;
-  top: 2px;
+  top: 3px;
+}
+.myform .mat-mdc-form-field-text-prefix span {
+    font-weight: 600;
 }
 .myform .mat-mdc-form-field .mdc-text-field .mdc-floating-label {
   transform: translateY(-51%);
@@ -1135,7 +1138,7 @@ html body {
 .mycontainer > .mywrapper, 
  .banner .mywrapper{
   padding-top: 25px;
-  padding-left: 30px;
+  padding-left: 100px;
   max-width: 1200px;
   margin: 0px auto;
 }

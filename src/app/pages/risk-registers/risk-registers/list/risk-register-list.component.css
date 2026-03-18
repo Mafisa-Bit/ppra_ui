@@ -2,3 +2,6 @@ tr th:last-child,
 tr td:last-child{
     width: 100px;
 }
+.mycontainer > .mywrapper{
+    max-width: 1920px;
+ }
