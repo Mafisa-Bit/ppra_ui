@@ -12,3 +12,6 @@
 p{
     text-align: left;
 }
+.myfeedback {
+    min-height: unset;
+}

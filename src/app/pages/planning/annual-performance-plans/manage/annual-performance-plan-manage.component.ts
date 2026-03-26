@@ -314,17 +314,17 @@ export class AnnualPerformancePlanManageComponent {
   }
 
   openActionDetailedReport(){
-      const dialogRef = this.dialog.open(ActionPlanReportComponent, {
-        data: {},
-        panelClass: 'modal-lg',
-        autoFocus: false,
-        restoreFocus: false
-      });
-      dialogRef.afterClosed().subscribe((r: any) => {
-       
-        
-      });
-    }
+    const dialogRef = this.dialog.open(ActionPlanReportComponent, {
+      data: {},
+      panelClass: 'modal-lg',
+      autoFocus: false,
+      restoreFocus: false
+    });
+    dialogRef.afterClosed().subscribe((r: any) => {
+      
+      
+    });
+  }
 
   goBack(){
     this.location.back();
@@ -372,6 +372,7 @@ export class AnnualPerformancePlanManageComponent {
     this.annualPerformancePlanService.annualPerformancePlanList = this.annualPerformancePlanService.annualPerformancePlanList.map((o: any) => {
       if(o.id.toString() == this.getId().toString()){
         let updatedData = this.form.getRawValue();
+        updatedData['locked'] = true;
         return { ...o, ...updatedData };
       }
       return o;

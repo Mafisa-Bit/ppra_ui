@@ -122,6 +122,7 @@ export class EmergingRisksManageComponent {
     this.emergingRisksService.emergingRiskList = this.emergingRisksService.emergingRiskList.map((o: any) => {
       if(o.id.toString() == this.getId().toString()){
         let updatedData = this.form.getRawValue();
+        updatedData['locked'] = true;
         return { ...o, ...updatedData };
       }
       return o;

@@ -327,6 +327,7 @@ export class StrategicPlanManageComponent {
         updatedData['strategicPlanId'] = strategicPlanId;
 
         updatedData['strategicOutcomeList'] = this.strategicOutcomeList;
+        updatedData['locked'] = true;
         return { ...o, ...updatedData };
       }
       return o;

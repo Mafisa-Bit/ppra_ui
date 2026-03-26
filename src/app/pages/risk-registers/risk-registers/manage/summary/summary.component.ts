@@ -253,6 +253,7 @@ export class SummaryComponent implements DoCheck {
         // Update existing item
         this.riskRegistersService.riskRegisterList = this.riskRegistersService.riskRegisterList.map((o: any) => {
           if(o.id.toString() == updatedData.id.toString()){
+            updatedData['locked'] = true;
             return { ...o, ...updatedData };
           }
           return o;

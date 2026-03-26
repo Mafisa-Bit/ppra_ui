@@ -2,7 +2,7 @@ import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
-import { MatDialogModule } from '@angular/material/dialog';
+import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIcon } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
@@ -13,6 +13,7 @@ import { MatSortModule } from '@angular/material/sort';
 import { MatTableModule } from '@angular/material/table';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { Router, RouterModule } from '@angular/router';
+import { ReasonForEditComponent } from 'src/app/core/modals/reason-for-edit/reason-for-edit.component';
 import { dateUtilsService } from 'src/app/services/dateUtils/dateUtils.service';
 import { modalService } from 'src/app/services/modal/modal.service';
 import { EmergingRiskService } from 'src/app/services/pages/risk-registers/emerging-risk.service';
@@ -48,6 +49,7 @@ constructor(
     private router: Router,
     public userService: userService,
     private modal: modalService,
+    private dialog: MatDialog,
     public dateUtilsService: dateUtilsService,
     private emergingRiskService: EmergingRiskService,
     public ratingsService: RatingsService
@@ -68,13 +70,24 @@ constructor(
     return this.emergingRiskService.emergingRiskList;
   }
 
-  lockRecord(r: any){
-    r.locked = !r.locked;
-    if(r.locked){
+  lockRecord(x: any){
+    if(!x.locked){
+      x.locked = true;
       this.modal.openFeedbackModal('Successfully locked the record', 'fa-light fa-light fa-lock-keyhole text-primary');
       return;
     }
-    this.modal.openFeedbackModal('Successfully unlocked the record', 'fa-light fa-light fa-unlock-keyhole text-primary');
+    const dialogRef = this.dialog.open(ReasonForEditComponent, {
+      data: {},
+      panelClass: 'modal-md',
+      autoFocus: false,
+      restoreFocus: false
+    });
+    dialogRef.afterClosed().subscribe((r: any) => {
+      if(r.isConfirmed){
+        x.locked = false;
+        this.modal.openFeedbackModal('Successfully unlocked the record', 'fa-light fa-light fa-unlock-keyhole text-primary');
+      }
+    });
   }
 
 

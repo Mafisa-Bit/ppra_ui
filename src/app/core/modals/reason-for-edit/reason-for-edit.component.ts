@@ -32,7 +32,7 @@ export const MY_FORMATS = {
 };
 
 @Component({
-  selector: 'app-manage-strategic-outcome',
+  selector: 'app-reason-for-edit',
   standalone: true,
   imports: [CommonModule, 
     MatIconModule, 
@@ -46,8 +46,8 @@ export const MY_FORMATS = {
     MatDatepickerModule,
     MatNativeDateModule
   ],
-  templateUrl: './manage-strategic-outcome.component.html',
-  styleUrl: './manage-strategic-outcome.component.css',
+  templateUrl: './reason-for-edit.component.html',
+  styleUrl: './reason-for-edit.component.css',
   providers: [
     {
       provide: DateAdapter,
@@ -57,9 +57,9 @@ export const MY_FORMATS = {
     { provide: MAT_DATE_FORMATS, useValue: MY_FORMATS },
   ],
 })
-export class ManageStrategicOutcomeComponent {
+export class ReasonForEditComponent {
   constructor(
-    public dialogRef: MatDialogRef<ManageStrategicOutcomeComponent>,
+    public dialogRef: MatDialogRef<ReasonForEditComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
     private FormBuilder: FormBuilder,
     public programmesService: ProgrammesService,
@@ -70,18 +70,8 @@ export class ManageStrategicOutcomeComponent {
   isDisabled = false;
   form: any;
   initFormGroup() {
-
-    let formData = null;
-    if(this.data.r.id !== ''){
-      formData = this.data.r;
-    }
-    this.isDisabled = this.data.isDisabled;
-
     this.form = this.FormBuilder.group({
-      strategicGoal: new FormControl({value: formData?.strategicGoal || '', disabled: this.isDisabled }, [Validators.required]),
-      goalStatement: new FormControl({value: formData?.goalStatement || '', disabled: this.isDisabled }, [Validators.required]),
-      goalOwner: new FormControl({value: formData?.goalOwner || '', disabled: this.isDisabled }, [Validators.required]),
-      priority: new FormControl({value: formData?.priority || '', disabled: this.isDisabled }, [Validators.required]),
+      reason: new FormControl({value: '', disabled: this.isDisabled }, [Validators.required]),
     });
   }
 

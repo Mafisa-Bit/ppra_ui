@@ -135,6 +135,7 @@ export class IncidentsManageComponent {
     this.incidentsService.incidentList = this.incidentsService.incidentList.map((o: any) => {
       if(o.id.toString() == this.getId().toString()){
         let updatedData = this.form.getRawValue();
+        updatedData['locked'] = true;
         return { ...o, ...updatedData };
       }
       return o;
