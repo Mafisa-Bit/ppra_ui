@@ -32,6 +32,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { ObjectivesService } from 'src/app/services/pages/objectives/objectives.service';
 import { ManageAppActionPlanComponent } from './manage-action-plan/manage-app-action-plan.component';
 import { BusinessUnitsService } from 'src/app/services/store-service/business-units/business-units.service';
+import { userService } from 'src/app/services/user/user.service';
 
 export const MY_FORMATS = {
   parse: {
@@ -82,6 +83,7 @@ export class AnnualPerformancePlanManageComponent {
     public objectivesService: ObjectivesService,
     public businessUnitsService: BusinessUnitsService,
     private dateUtilsService: dateUtilsService,
+    private userService: userService,
     private dialog: MatDialog,
     private location: Location
   ) {}
@@ -134,6 +136,10 @@ export class AnnualPerformancePlanManageComponent {
       this.strategicOutcomeList = formData.strategicOutcomeList;
       isStrategicPlanIdFieldDisabled = true;
       this.isDisabled = formData.locked;
+    }
+
+    if(!this.userService.isStrategy()){
+      this.isDisabled = true;
     }
     this.form = this.FormBuilder.group({
       strategicPlanId: new FormControl({value: formData?.strategicPlanId || '', disabled: this.isDisabled }, [Validators.required]),
@@ -354,7 +360,7 @@ export class AnnualPerformancePlanManageComponent {
       let newId = this.annualPerformancePlanService.annualPerformancePlanList.length + 1;
       newData['id'] =  newId;
       newData['planId'] = 'APP-' + newId;
-      newData['locked'] = false;
+      newData['locked'] = true;
       newData['dateCreated'] = this.dateUtilsService.getCurrentDate();
 
       console.log('Payload: ', newData);

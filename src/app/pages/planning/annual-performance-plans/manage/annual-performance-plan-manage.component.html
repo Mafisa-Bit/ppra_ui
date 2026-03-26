@@ -534,8 +534,8 @@
                         </mat-tab-group>
 
                      
-                    <mat-action-row *ngIf="!isDisabled">
-                        <button mat-stroked-button color="warn" type="button" (click)="deleteitem(i)">Delete <mat-icon>delete</mat-icon></button>
+                    <mat-action-row>
+                        <button mat-stroked-button color="warn" type="button" (click)="deleteitem(i)" [disabled]="isDisabled">Delete <mat-icon>delete</mat-icon></button>
                     </mat-action-row>
                 </mat-expansion-panel>
             </mat-accordion>

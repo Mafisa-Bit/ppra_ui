@@ -95,14 +95,15 @@
                                 </mat-form-field>
                             </div>
                         </div>
-                        <mat-action-row *ngIf="!isDisabled">
-                            <button mat-stroked-button color="warn" type="button" (click)="deleteitem(i)">Delete <mat-icon>delete</mat-icon></button>
+                        <mat-action-row>
+                            <button mat-stroked-button color="warn" type="button" (click)="deleteitem(i)" [disabled]="isDisabled">Delete <mat-icon>delete</mat-icon></button>
                         </mat-action-row>
                     </mat-expansion-panel>
                 </mat-accordion>
             </div>
-            <div class="col-12 mt-10" *ngIf="!isDisabled">
-                <button mat-stroked-button class="addmore mb-20" color="" type="button" (click)="addNewItem()" *ngIf="raciList.length < 10">
+
+            <div class="col-12 mt-10">
+                <button mat-stroked-button class="addmore mb-20" color="" type="button" (click)="addNewItem()" *ngIf="raciList.length < 10" [disabled]="isDisabled">
                     <i class="fa-regular fa-circle-plus text-primary"></i>Add {{ raciList.length > 0 ? 'another' : '' }} RACI
                 </button>
             </div>
@@ -113,7 +114,7 @@
                         <p class="text-primary"><b>Evidence to support progress status</b></p>
                     </div>
                 </div>
-                <label class="upload-field" for="fileInput">
+                <label class="upload-field" for="fileInput" [ngClass]="isDisabled ? 'disabled' : ''">
                     <p>File: {{file ? file.name : 'No file chosen'}}</p>
                     <button mat-stroked-button color="" class="" type="button">Upload File</button>
                     <input type="file" id="fileInput" (change)="onFileSelected($event)" />

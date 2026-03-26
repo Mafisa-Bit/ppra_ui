@@ -11,7 +11,7 @@
                 </p>
             </div>
             <div class="rgt">
-                <ng-container>
+                <ng-container *ngIf="userService.isStrategy()">
                     <a mat-flat-button color="primary" matTooltip="Create new strategic plan" matTooltipPosition="above" routerLink="/planning/strategic-plans/manage">
                         Add New Plan
                     </a>
@@ -101,10 +101,12 @@
                             <a mat-stroked-button color="" matTooltip="Manage Details" matTooltipPosition="above" routerLink="/planning/strategic-plans/manage" [queryParams]="{id: r.id}">
                                 Manage
                             </a>
-                            <button mat-stroked-button type="button" color="" matTooltip="Lock to prevent editing" matTooltipPosition="above" class="icon-button" (click)="lockRecord(r)">
-                                <i *ngIf="r.locked" class="fa-light fa-lock-keyhole active" ></i>
-                                <i *ngIf="!r.locked" class="fa-light fa-unlock-keyhole" ></i>
-                            </button>
+                            <ng-container *ngIf="userService.isStrategy()">
+                                <button mat-stroked-button type="button" color="" matTooltip="Lock to prevent editing" matTooltipPosition="above" class="icon-button" (click)="lockRecord(r)">
+                                    <i *ngIf="r.locked" class="fa-light fa-lock-keyhole active" ></i>
+                                    <i *ngIf="!r.locked" class="fa-light fa-unlock-keyhole" ></i>
+                                </button>
+                            </ng-container>
                         </div>
                     </td>
                 </ng-container>

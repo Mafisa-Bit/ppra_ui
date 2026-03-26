@@ -19,6 +19,7 @@ import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatExpansionModule } from '@angular/material/expansion';
 import { modalService } from 'src/app/services/modal/modal.service';
 import { BusinessUnitsService } from 'src/app/services/store-service/business-units/business-units.service';
+import { userService } from 'src/app/services/user/user.service';
 
 export const MY_FORMATS = {
   parse: {
@@ -62,7 +63,8 @@ export class ManageAppActionPlanComponent {
   constructor(
     private FormBuilder: FormBuilder,
     private modal: modalService,
-    public businessUnitsService: BusinessUnitsService
+    public businessUnitsService: BusinessUnitsService,
+    private userService: userService,
   ) {}
 
   
@@ -81,6 +83,10 @@ export class ManageAppActionPlanComponent {
     form!: FormGroup;
     initFormGroup() {
       let formData:any = null;
+
+      if(this.userService.isStrategy()){
+        this.isDisabled = true;
+      }
 
       
       this.form = this.FormBuilder.group({
@@ -116,6 +122,9 @@ export class ManageAppActionPlanComponent {
     }
   
     addNewItem() {
+      if(this.isDisabled){
+        return;
+      }
       const newObj = JSON.parse(JSON.stringify(this.itemData));
       this.raciList.push(newObj);
   
@@ -137,11 +146,17 @@ export class ManageAppActionPlanComponent {
   
   
     deleteitem(index: any) {
+      if(this.isDisabled){
+        return;
+      }
       this.raciList.splice(index, 1);
       (this.form.get('raciList') as FormArray).removeAt(index)
     }
   
     onFileSelected(event: any) {
+      if(this.isDisabled){
+        return;
+      }
       const file: File = event.target.files[0];
       if (file) {
         this.file = file;

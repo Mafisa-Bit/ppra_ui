@@ -462,6 +462,10 @@ th {
   margin: 10px;
 }
 
+.mat-mdc-outlined-button:disabled .mdc-button__label i{
+  opacity: 0.6;
+}
+
 button.addmore{
   width: 100%;
   justify-content: flex-start;
@@ -880,6 +884,11 @@ a.mdc-button  {
     cursor: pointer;
     transition: 0.2s;
 }
+.upload-field.disabled{
+  filter: grayscale(1);
+  cursor: not-allowed;
+  pointer-events: none;
+}
 .upload-field:active{
     background: rgb(233 238 240 / 100%);
 }
@@ -900,6 +909,9 @@ a.mdc-button  {
 }
 .upload-field button .mdc-button__label{
     color: var(--primary);
+}
+.upload-field.disabled button .mdc-button__label {
+    color: #a3a3a3;
 }
 .upload-field button{
    border: 0px;

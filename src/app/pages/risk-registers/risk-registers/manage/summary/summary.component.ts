@@ -232,7 +232,7 @@ export class SummaryComponent implements DoCheck {
       let newId = this.riskRegistersService.riskRegisterList.length + 1;
       newData['id'] = newId;
       newData['riskId'] = this.getNewRiskRef();
-      newData['locked'] = false;
+      newData['locked'] = true;
       newData['dateCreated'] = this.dateUtilsService.getCurrentDate();
       newData['status'] = 'Submitted';
       

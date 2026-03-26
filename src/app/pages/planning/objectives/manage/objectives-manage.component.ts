@@ -30,6 +30,7 @@ import { ProgrammesService } from 'src/app/services/store-service/programmes/pro
 import { FinancialYearsService } from 'src/app/services/store-service/finacial-years/financial-years.service';
 import { StrategicPlanService } from 'src/app/services/pages/strategic-plan/strategic-plan.service';
 import { BusinessUnitsService } from 'src/app/services/store-service/business-units/business-units.service';
+import { userService } from 'src/app/services/user/user.service';
 
 export const MY_FORMATS = {
   parse: {
@@ -81,8 +82,8 @@ export class ObjectivesManageComponent {
       public programmesService: ProgrammesService,
       public financialYearsService: FinancialYearsService,
       public strategicPlanService: StrategicPlanService,
-      public businessUnitsService: BusinessUnitsService
-    
+      public businessUnitsService: BusinessUnitsService,
+      private userService: userService
   ) {}
 
   isDisabled: boolean = false;
@@ -94,6 +95,9 @@ export class ObjectivesManageComponent {
 
     if(formData){
       this.isDisabled = formData.locked;
+    }
+    if(!this.userService.isStrategy()){
+      this.isDisabled = true;
     }
     this.form = this.FormBuilder.group({
       strategicPlan: new FormControl({value: formData?.strategicPlan || '', disabled: this.isDisabled }, [Validators.required]),
@@ -179,7 +183,7 @@ export class ObjectivesManageComponent {
       let newId = this.objectivesService.objectiveList.length + 1;
       newData['id'] =  newId;
       newData['objectiveId'] = 'SOP-00-' + newId;
-      newData['locked'] = false;
+      newData['locked'] = true;
       newData['dateCreated'] = this.dateUtilsService.getCurrentDate();
 
       console.log('Payload: ', newData);

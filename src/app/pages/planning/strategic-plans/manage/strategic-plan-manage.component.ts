@@ -12,24 +12,21 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatNativeDateModule, MAT_DATE_FORMATS, DateAdapter, NativeDateAdapter } from '@angular/material/core';
 import { MatDatepickerModule } from '@angular/material/datepicker';
-import { MatDialog } from '@angular/material/dialog';
 import { MatExpansionModule } from '@angular/material/expansion';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatRadioModule } from '@angular/material/radio';
 import { MatSelectModule } from '@angular/material/select';
+import { TextFieldModule } from '@angular/cdk/text-field';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { dateUtilsService } from 'src/app/services/dateUtils/dateUtils.service';
 import { modalService } from 'src/app/services/modal/modal.service';
-import { ManageStrategicOutcomeComponent } from './manage-strategic-outcome/manage-strategic-outcome.component';
-import { MatTableModule } from '@angular/material/table';
-import { MatPaginatorModule } from '@angular/material/paginator';
-import { MatSortModule } from '@angular/material/sort';
 import { ProgrammesService } from 'src/app/services/store-service/programmes/programmes.service';
 import { FinancialYearsService } from 'src/app/services/store-service/finacial-years/financial-years.service';
 import { StrategicPlanService } from 'src/app/services/pages/strategic-plan/strategic-plan.service';
 import { BusinessUnitsService } from 'src/app/services/store-service/business-units/business-units.service';
+import { userService } from 'src/app/services/user/user.service';
 
 export const MY_FORMATS = {
   parse: {
@@ -83,9 +80,7 @@ export class CustomDateAdapter extends NativeDateAdapter {
     MatButtonModule,
     MatCheckboxModule,
     MatExpansionModule,
-    MatTableModule,
-    MatPaginatorModule,
-    MatSortModule,
+    TextFieldModule,
   ],
   providers: [
     { provide: MAT_DATE_FORMATS, useValue: MY_FORMATS },
@@ -100,26 +95,19 @@ export class StrategicPlanManageComponent {
       private FormBuilder: FormBuilder,
       private modal: modalService,
       private router: Router,
-      private dialog: MatDialog,
       private location: Location,
       private route: ActivatedRoute,
       private strategicPlanService: StrategicPlanService,
       private dateUtilsService: dateUtilsService,
+      private userService: userService,
       public financialYearsService: FinancialYearsService,
       public businessUnitsService: BusinessUnitsService
     
   ) {}
 
-  isDisabled: boolean = false;
+  @ViewChild('containerElement') containerElement: any;
 
-   // Table columns
-  displayedColumns: string[] = [
-    'id',
-    'strategicGoal', 
-    'goalStatement', 
-    'goalOwner',
-    'actions', 
-  ];
+  isDisabled: boolean = false;
 
   strategicOutcomeList:any = [];
 
@@ -134,12 +122,17 @@ export class StrategicPlanManageComponent {
 
       this.isDisabled = formData.locked;
     }
+
+    if(!this.userService.isStrategy()){
+      this.isDisabled = true;
+    }
     
     // Convert financialYearStart from DD/MM/YYYY string to Date object for datepicker
     
     this.form = this.FormBuilder.group({
       financialYearStart: new FormControl({value: formData?.financialYearStart || '', disabled: this.isDisabled }, [Validators.required]),
       financialYearEnd: new FormControl({value: formData?.financialYearEnd || '', disabled: true }, [Validators.required]),
+      strategicOutcomeList: this.FormBuilder.array(this.initAccordionFormBuilder()),
     });
 
     // Subscribe to financialYearStart changes to autopopulate financialYearEnd (5-year plan)
@@ -160,51 +153,74 @@ export class StrategicPlanManageComponent {
       }
     });
   }
- 
-  addNewItem(){
-    const dialogRef = this.dialog.open(ManageStrategicOutcomeComponent, {
-          data: {
-            r: {
-              id: '',
-            },
-            isDisabled: this.isDisabled
-          },
-          panelClass: 'modal-md',
-          autoFocus: false,
-          restoreFocus: false
+
+  // Initialise accordion validators
+  initAccordionFormBuilder() {
+    let list:any = [];
+    for (var i = 0; i < this.strategicOutcomeList.length; i++) {
+      let item = this.strategicOutcomeList[i];
+
+      let accordion =  this.FormBuilder.group({
+          strategicGoal: new FormControl({value: item.strategicGoal || '', disabled: this.isDisabled }, [Validators.required]),
+          goalStatement: new FormControl({value: item.goalStatement || '', disabled: this.isDisabled }, [Validators.required]),
+          goalOwner: new FormControl({value: item.goalOwner || '', disabled: this.isDisabled }, [Validators.required]),
+          priority: new FormControl({value: item.priority || '', disabled: this.isDisabled }, [Validators.required]),
       });
-      dialogRef.afterClosed().subscribe((r: any) => {
-        if (r && r.isConfirmed) {
-          console.log('New Control: ', r.formData);
-          let id = this.strategicOutcomeList.length + 1;
-          r.formData['id'] = id;
-          r.formData['uniqueId'] = this.generateUniqueGoalId();
-          this.strategicOutcomeList = [...this.strategicOutcomeList, r.formData];
-          console.log('strategicOutcomeList: ', this.strategicOutcomeList);
-        }
-      });
+      list.push(accordion);
+    }
+    return list;
   }
 
-  updateItem(index: number){
-    let r = this.strategicOutcomeList[index];
-    const dialogRef = this.dialog.open(ManageStrategicOutcomeComponent, {
-      data: {
-        r: r,
-        isDisabled: this.isDisabled
-      },
-      panelClass: 'modal-md',
-      autoFocus: false,
-      restoreFocus: false
-    });
-    dialogRef.afterClosed().subscribe((r: any) => {
-      if (r && r.isConfirmed) {
-        console.log('Updated Control: ', r.formData);
-        this.strategicOutcomeList = this.strategicOutcomeList.map((item: any, i: number) => 
-          i === index ? { ...item, ...r.formData } : item
-        );
-        console.log('strategicOutcomeList: ', this.strategicOutcomeList);
+  // Single accordion list default validators
+  getNewFormGroupField(){
+    return this.FormBuilder.group({
+      strategicGoal: new FormControl({ value: '', disabled: this.isDisabled }, [Validators.required]),
+      goalStatement: new FormControl({ value: '', disabled: this.isDisabled }, [Validators.required]),
+      goalOwner: new FormControl({ value: '', disabled: this.isDisabled }, [Validators.required]),
+      priority: new FormControl({ value: '', disabled: this.isDisabled }, [Validators.required]),
+    })
+  }
+ 
+  addNewItem(){
+    if(this.isDisabled){
+      return;
+    }
+    let id = this.strategicOutcomeList.length + 1;
+    let uniqueId = this.generateUniqueGoalId();
+    
+    const newItem = {
+      id: id,
+      uniqueId: uniqueId,
+      strategicGoal: '',
+      goalStatement: '',
+      goalOwner: '',
+      priority: ''
+    };
+    
+    this.strategicOutcomeList.push(newItem);
+
+    const control = <FormArray>this.form.controls['strategicOutcomeList'];
+    control.push(this.getNewFormGroupField());
+
+    setTimeout(() => {
+      let count = this.strategicOutcomeList.length;
+      if (
+        this.containerElement.nativeElement.querySelector('.itemCard' + count + ' mat-expansion-panel-header.mat-expanded') == null
+      ) {
+        (
+          this.containerElement.nativeElement.querySelector('.itemCard' + count + ' mat-expansion-panel-header'
+          ) as HTMLInputElement
+        ).click();
       }
-    });
+    }, 500);
+  }
+
+  deleteitem(index: any) {
+    if(this.isDisabled){
+      return;
+    }
+    this.strategicOutcomeList.splice(index, 1);
+    (this.form.get('strategicOutcomeList') as FormArray).removeAt(index)
   }
 
   
@@ -254,6 +270,13 @@ export class StrategicPlanManageComponent {
         this.modal.openFeedbackModal('Add at least one strategic outcome', 'fa-light fa-circle-exclamation text-primary');
         return;
     }
+
+    // Sync form data to strategicOutcomeList before saving
+    const formArrayData = this.form.getRawValue().strategicOutcomeList;
+    this.strategicOutcomeList = this.strategicOutcomeList.map((item: any, index: number) => ({
+      ...item,
+      ...formArrayData[index]
+    }));
       
     // Add item
     if(this.getId() === ''){
@@ -272,7 +295,7 @@ export class StrategicPlanManageComponent {
       newData['id'] =  newId;
       newData['strategicPlanId'] = strategicPlanId;
       newData['strategicOutcomeList'] = this.strategicOutcomeList;
-      newData['locked'] = false;
+      newData['locked'] = true;
       newData['dateCreated'] = this.dateUtilsService.getCurrentDate();
 
       console.log('Payload: ', newData);

@@ -39,9 +39,20 @@ export class userService {
       data.username = 'John Doe';
       data.role = 'Executive';
     }
+
+
+    if(role === 'Strategy') {
+      data.username = 'Londolani';
+      data.role = 'Strategy';
+    }
     this.storeUser(data);
   }
 
+  isStrategy(): boolean {
+    const user = this.getUser();
+    return user?.role === 'Strategy';
+  }
+  
   isRiskChampion(): boolean {
     const user = this.getUser();
     return user?.role === 'Risk Champion';
@@ -51,6 +62,7 @@ export class userService {
     const user = this.getUser();
     return user?.role === 'Executive';
   }
+  
   
 }
 
