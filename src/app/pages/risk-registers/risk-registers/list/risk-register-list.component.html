@@ -83,7 +83,7 @@
         <div class="mytable">
             <table mat-table [dataSource]="getRiskRegisterList()" class="mat-elevation-8" matSort>
                 <ng-container matColumnDef="riskId">
-                    <th mat-header-cell *matHeaderCellDef mat-sort-header>#</th>
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header>Reference</th>
                     <td mat-cell *matCellDef="let r"> {{r['riskId']}} </td>
                 </ng-container>
 

@@ -82,7 +82,7 @@
         <div class="mytable">
             <table mat-table [dataSource]="getStrategicPlanList()" class="mat-elevation-8" matSort>
                 <ng-container matColumnDef="objectiveId">
-                    <th mat-header-cell *matHeaderCellDef mat-sort-header>#</th>
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header>Reference</th>
                     <td mat-cell *matCellDef="let r"> {{r.objectiveId}} </td>
                 </ng-container>
                 <ng-container matColumnDef="objectiveHeading">
