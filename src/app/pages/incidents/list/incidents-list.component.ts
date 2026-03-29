@@ -71,23 +71,19 @@ constructor(
   }
 
   lockRecord(x: any){
+    const completeToggle = () => {
+      this.incidentService.toggleLock(x).subscribe({
+        next: (updated: any) => {
+          this.modal.openFeedbackModal(updated.locked ? 'Successfully locked the record' : 'Successfully unlocked the record', updated.locked ? 'fa-light fa-light fa-lock-keyhole text-primary' : 'fa-light fa-light fa-unlock-keyhole text-primary');
+        }
+      });
+    };
     if(!x.locked){
-      x.locked = true;
-      this.modal.openFeedbackModal('Successfully locked the record', 'fa-light fa-light fa-lock-keyhole text-primary');
+      completeToggle();
       return;
     }
-    const dialogRef = this.dialog.open(ReasonForEditComponent, {
-      data: {},
-      panelClass: 'modal-md',
-      autoFocus: false,
-      restoreFocus: false
-    });
-    dialogRef.afterClosed().subscribe((r: any) => {
-      if(r.isConfirmed){
-        x.locked = false;
-        this.modal.openFeedbackModal('Successfully unlocked the record', 'fa-light fa-light fa-unlock-keyhole text-primary');
-      }
-    });
+    const dialogRef = this.dialog.open(ReasonForEditComponent, { data: {}, panelClass: 'modal-md', autoFocus: false, restoreFocus: false });
+    dialogRef.afterClosed().subscribe((r: any) => { if(r.isConfirmed){ completeToggle(); } });
   }
 
 
@@ -96,5 +92,9 @@ constructor(
 
   applyFilter(){
 
+  }
+
+  ngOnInit() {
+    this.incidentService.loadIncidents().subscribe();
   }
 }

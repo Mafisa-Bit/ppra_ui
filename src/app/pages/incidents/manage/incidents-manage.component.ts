@@ -116,33 +116,29 @@ export class IncidentsManageComponent {
       
     // Add item
     if(this.getId() === ''){
-      let dialogRef =  this.modal.openFeedbackModal(`You have successfully created the incident`, 'fa-light fa-circle-check text-primary');
-      dialogRef.afterClosed().subscribe((r: any) => {
-        this.router.navigate(['/risk-and-assurance/incidents']);
-      });
-
-
       let newData = this.form.getRawValue();
-      newData['id'] =  this.incidentsService.incidentList.length + 1;
       newData['status'] = 'Under Review';
       newData['locked'] = true;
-      newData['dateCreated'] = this.dateUtilsService.getCurrentDate();
-      this.incidentsService.incidentList.push(newData);
+      this.incidentsService.saveIncident(newData).subscribe({
+        next: () => {
+          let dialogRef =  this.modal.openFeedbackModal(`You have successfully created the incident`, 'fa-light fa-circle-check text-primary');
+          dialogRef.afterClosed().subscribe(() => {
+            this.router.navigate(['/risk-and-assurance/incidents']);
+          });
+        }
+      });
       return;
     }
 
-    // Update existing item
-    this.incidentsService.incidentList = this.incidentsService.incidentList.map((o: any) => {
-      if(o.id.toString() == this.getId().toString()){
-        let updatedData = this.form.getRawValue();
-        updatedData['locked'] = true;
-        return { ...o, ...updatedData };
+    let updatedData = this.form.getRawValue();
+    updatedData['locked'] = true;
+    this.incidentsService.saveIncident(updatedData, Number(this.getId())).subscribe({
+      next: () => {
+        let dialogRef =  this.modal.openFeedbackModal(`You have successfully updated the incident`, 'fa-light fa-circle-check text-primary');
+        dialogRef.afterClosed().subscribe(() => {
+          this.router.navigate(['/risk-and-assurance/incidents']);
+        });
       }
-      return o;
-    });
-    let dialogRef =  this.modal.openFeedbackModal(`You have successfully updated the incident`, 'fa-light fa-circle-check text-primary');
-    dialogRef.afterClosed().subscribe((r: any) => {
-      this.router.navigate(['/risk-and-assurance/incidents']);
     });
   }
 
@@ -151,14 +147,20 @@ export class IncidentsManageComponent {
   }
 
   ngOnInit() {
-    this.initFormGroup()
-
-    this.riskList = this.riskRegistersService.riskRegisterList.map((o: any) => {
-      return {
+    const setRiskList = () => {
+      this.riskList = this.riskRegistersService.riskRegisterList.map((o: any) => ({
         id: o.id,
         riskId: o.riskId,
         riskTitle: o.definitionDetails.riskTitle
-      }
-    });
+      }));
+    };
+    this.riskRegistersService.loadRiskRegisters().subscribe({ next: () => setRiskList() });
+    if (this.getId() !== '') {
+      this.incidentsService.fetchIncident(Number(this.getId())).subscribe({
+        next: () => this.initFormGroup()
+      });
+      return;
+    }
+    this.initFormGroup()
   }
 }

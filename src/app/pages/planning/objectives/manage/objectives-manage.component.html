@@ -28,7 +28,7 @@
                     <mat-form-field appearance="outline" hideRequiredMarker>
                         <mat-label>Link Goals </mat-label>
                         <mat-select placeholder="Select Option" formControlName="goal" [multiple]="true" [placeholder]="getGoalList().length === 0 ? 'No goals available' : 'Select options'">
-                            <mat-option *ngFor="let r of getGoalList()" [value]="r.uniqueId">{{r.uniqueId + ' - ' + r.strategicGoal}}</mat-option>
+                            <mat-option *ngFor="let r of getGoalList()" [value]="r.id">{{r.uniqueId + ' - ' + r.strategicGoal}}</mat-option>
                         </mat-select>
                     </mat-form-field>
                 </div>

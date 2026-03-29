@@ -349,41 +349,38 @@ export class AnnualPerformancePlanManageComponent {
         this.modal.openFeedbackModal('An annual performance plan for the selected financial year already exists', 'fa-light fa-circle-exclamation text-primary');
         return;
       }
-      
-      let dialogRef =  this.modal.openFeedbackModal(`You have successfully created the annual performance plan`, 'fa-light fa-circle-check text-primary');
-      dialogRef.afterClosed().subscribe((r: any) => {
-        this.router.navigate(['/planning/annual-performance-plans']);
-      });
-
-
       let newData = this.form.getRawValue();
-      let newId = this.annualPerformancePlanService.annualPerformancePlanList.length + 1;
-      newData['id'] =  newId;
-      newData['planId'] = 'APP-' + newId;
       newData['locked'] = true;
-      newData['dateCreated'] = this.dateUtilsService.getCurrentDate();
-
-      console.log('Payload: ', newData);
-      this.annualPerformancePlanService.annualPerformancePlanList.push(newData);
+      this.annualPerformancePlanService.saveAnnualPerformancePlan(newData).subscribe({
+        next: () => {
+          let dialogRef =  this.modal.openFeedbackModal(`You have successfully created the annual performance plan`, 'fa-light fa-circle-check text-primary');
+          dialogRef.afterClosed().subscribe(() => {
+            this.router.navigate(['/planning/annual-performance-plans']);
+          });
+        }
+      });
       return;
     }
 
-    // Update existing item
-    this.annualPerformancePlanService.annualPerformancePlanList = this.annualPerformancePlanService.annualPerformancePlanList.map((o: any) => {
-      if(o.id.toString() == this.getId().toString()){
-        let updatedData = this.form.getRawValue();
-        updatedData['locked'] = true;
-        return { ...o, ...updatedData };
+    let updatedData = this.form.getRawValue();
+    updatedData['locked'] = true;
+    this.annualPerformancePlanService.saveAnnualPerformancePlan(updatedData, Number(this.getId())).subscribe({
+      next: () => {
+        let dialogRef =  this.modal.openFeedbackModal(`You have successfully updated the annual performance plan`, 'fa-light fa-circle-check text-primary');
+        dialogRef.afterClosed().subscribe(() => {
+          this.router.navigate(['/planning/annual-performance-plans']);
+        });
       }
-      return o;
-    });
-    let dialogRef =  this.modal.openFeedbackModal(`You have successfully updated the annual performance plan`, 'fa-light fa-circle-check text-primary');
-    dialogRef.afterClosed().subscribe((r: any) => {
-      this.router.navigate(['/planning/annual-performance-plans']);
     });
   }
 
   ngOnInit() {
+    if (this.getId() !== '') {
+      this.annualPerformancePlanService.fetchAnnualPerformancePlan(Number(this.getId())).subscribe({
+        next: () => this.initFormGroup()
+      });
+      return;
+    }
     this.initFormGroup()
   }
 }

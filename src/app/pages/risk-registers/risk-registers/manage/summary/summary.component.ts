@@ -144,31 +144,29 @@ export class SummaryComponent implements DoCheck {
 
   approveRisk(){
     let updatedData = this.riskRegistersService.riskRegisterData;
-      let dialogRef =  this.modal.openFeedbackModal('The risk has been successfully approved.', 'fa-light fa-circle-check text-primary');
-      dialogRef.afterClosed().subscribe((r: any) => {
-        let index = this.riskRegistersService.riskRegisterList.findIndex((item: any) => item.id === updatedData.id);
-        if(index !== -1){
-          updatedData['status'] = 'Approved';
-          this.riskRegistersService.riskRegisterList[index] = updatedData;
-          console.log('Updated Risk Register List: ', this.riskRegistersService.riskRegisterList);
+      updatedData['status'] = 'Approved';
+      this.riskRegistersService.saveRiskRegister(updatedData, updatedData.id).subscribe({
+        next: () => {
+          let dialogRef =  this.modal.openFeedbackModal('The risk has been successfully approved.', 'fa-light fa-circle-check text-primary');
+          dialogRef.afterClosed().subscribe(() => {
+            this.router.navigate(['/risk-and-assurance/risk-registers']);
+            this.riskRegistersService.clearData()
+          });
         }
-        this.router.navigate(['/risk-and-assurance/risk-registers']);
-        this.riskRegistersService.clearData()
       });
   }
 
   declineRisk(){
     let updatedData = this.riskRegistersService.riskRegisterData;
-    let dialogRef = this.modal.openFeedbackModal('The risk has been successfully declined.', 'fa-light fa-circle-check text-primary');
-    dialogRef.afterClosed().subscribe((r: any) => {
-      let index = this.riskRegistersService.riskRegisterList.findIndex((item: any) => item.id === updatedData.id);
-      if(index !== -1){
-        updatedData['status'] = 'Declined';
-        this.riskRegistersService.riskRegisterList[index] = updatedData;
-        console.log('Updated Risk Register List: ', this.riskRegistersService.riskRegisterList);
+    updatedData['status'] = 'Declined';
+    this.riskRegistersService.saveRiskRegister(updatedData, updatedData.id).subscribe({
+      next: () => {
+        let dialogRef = this.modal.openFeedbackModal('The risk has been successfully declined.', 'fa-light fa-circle-check text-primary');
+        dialogRef.afterClosed().subscribe(() => {
+          this.router.navigate(['/risk-and-assurance/risk-registers']);
+          this.riskRegistersService.clearData()
+        });
       }
-      this.router.navigate(['/risk-and-assurance/risk-registers']);
-      this.riskRegistersService.clearData()
     });
   }
 
@@ -229,37 +227,31 @@ export class SummaryComponent implements DoCheck {
     }
 
       let newData = this.riskRegistersService.riskRegisterData;
-      let newId = this.riskRegistersService.riskRegisterList.length + 1;
-      newData['id'] = newId;
-      newData['riskId'] = this.getNewRiskRef();
       newData['locked'] = true;
-      newData['dateCreated'] = this.dateUtilsService.getCurrentDate();
       newData['status'] = 'Submitted';
-      
-      let dialogRef =  this.modal.openFeedbackModal('The risk has been successfully created and registered in the system. <br/><br/> <b class="text-primary">Risk ID: '+ newData['riskId'] +'</b>', 'fa-light fa-circle-check text-primary');
-      dialogRef.afterClosed().subscribe((r: any) => {
-        this.riskRegistersService.riskRegisterList = [...this.riskRegistersService.riskRegisterList, newData];
-        console.log('Updated Risk Register List: ', this.riskRegistersService.riskRegisterList);
-        this.router.navigate(['/risk-and-assurance/risk-registers']);
-        this.riskRegistersService.clearData()
+      this.riskRegistersService.saveRiskRegister(newData).subscribe({
+        next: (saved: any) => {
+          let dialogRef =  this.modal.openFeedbackModal('The risk has been successfully created and registered in the system. <br/><br/> <b class="text-primary">Risk ID: '+ saved['riskId'] +'</b>', 'fa-light fa-circle-check text-primary');
+          dialogRef.afterClosed().subscribe(() => {
+            this.router.navigate(['/risk-and-assurance/risk-registers']);
+            this.riskRegistersService.clearData()
+          });
+        }
       });
 
   }
 
   updateRisk() {
       let updatedData = this.riskRegistersService.riskRegisterData;
-      let dialogRef =  this.modal.openFeedbackModal('The risk has been successfully updated.', 'fa-light fa-circle-check text-primary');
-      dialogRef.afterClosed().subscribe((r: any) => {
-        // Update existing item
-        this.riskRegistersService.riskRegisterList = this.riskRegistersService.riskRegisterList.map((o: any) => {
-          if(o.id.toString() == updatedData.id.toString()){
-            updatedData['locked'] = true;
-            return { ...o, ...updatedData };
-          }
-          return o;
-        });
-        this.router.navigate(['/risk-and-assurance/risk-registers']);
-        this.riskRegistersService.clearData()
+      updatedData['locked'] = true;
+      this.riskRegistersService.saveRiskRegister(updatedData, updatedData.id).subscribe({
+        next: () => {
+          let dialogRef =  this.modal.openFeedbackModal('The risk has been successfully updated.', 'fa-light fa-circle-check text-primary');
+          dialogRef.afterClosed().subscribe(() => {
+            this.router.navigate(['/risk-and-assurance/risk-registers']);
+            this.riskRegistersService.clearData()
+          });
+        }
       });
   }
 

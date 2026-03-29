@@ -1,9 +1,15 @@
 import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { API_BASE_URL } from '../../api/api.config';
 
 @Injectable({
   providedIn: 'root'
 })
 export class BusinessUnitsService {
+  private readonly url = `${API_BASE_URL}/reference/business-units`;
+  constructor(private http: HttpClient) {
+    this.load();
+  }
 
   
   businessUnitList: any = [
@@ -177,6 +183,20 @@ export class BusinessUnitsService {
     }
   ]
 
+  load() {
+    this.http.get<any>(this.url).subscribe({
+      next: (response) => {
+        this.businessUnitList = response.items.map((item: any) => ({
+          id: item.id,
+          businessUnit: item.name,
+          riskOwner: item.extra?.risk_owner || '',
+          champion: item.extra?.champion || '',
+          abbr: item.code || ''
+        }));
+      }
+    });
+  }
+
 
   getBusinessUnitDataById(id: number) {
     let businessUnitData = this.businessUnitList.find((businessUnit: any) => businessUnit.id.toString() === id.toString());
@@ -194,5 +214,3 @@ export class BusinessUnitsService {
   }
 
 }
-
-

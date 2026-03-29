@@ -1,9 +1,15 @@
 import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { API_BASE_URL } from '../../api/api.config';
 
 @Injectable({
   providedIn: 'root'
 })
 export class ProgrammesService {
+  private readonly url = `${API_BASE_URL}/reference/programmes`;
+  constructor(private http: HttpClient) {
+    this.load();
+  }
 
   
   programmeList: any = [
@@ -49,6 +55,18 @@ export class ProgrammesService {
     }
   ]
 
+  load() {
+    this.http.get<any>(this.url).subscribe({
+      next: (response) => {
+        this.programmeList = response.items.map((item: any) => ({
+          id: item.id,
+          name: item.name,
+          description: item.description
+        }));
+      }
+    });
+  }
+
 
   getProgrammeDataById(id: number) {
     let programmeData = this.programmeList.find((programme: any) => programme.id === id);
@@ -64,5 +82,4 @@ export class ProgrammesService {
   }
 
 }
-
 

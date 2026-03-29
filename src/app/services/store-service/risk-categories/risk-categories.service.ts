@@ -1,9 +1,15 @@
 import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { API_BASE_URL } from '../../api/api.config';
 
 @Injectable({
   providedIn: 'root'
 })
 export class RiskCategoriesService {
+  private readonly url = `${API_BASE_URL}/reference/risk-categories`;
+  constructor(private http: HttpClient) {
+    this.load();
+  }
 
   
   riskCategoryList: any = [
@@ -37,6 +43,17 @@ export class RiskCategoriesService {
     }
   ]
 
+  load() {
+    this.http.get<any>(this.url).subscribe({
+      next: (response) => {
+        this.riskCategoryList = response.items.map((item: any) => ({
+          id: item.id,
+          description: item.name
+        }));
+      }
+    });
+  }
+
 
   getRiskCategoryDataById(id: number) {
     let riskCategoryData = this.riskCategoryList.find((riskCategory: any) => riskCategory.id === id);
@@ -51,5 +68,4 @@ export class RiskCategoriesService {
   }
 
 }
-
 

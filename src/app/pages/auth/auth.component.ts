@@ -78,8 +78,14 @@ export class AuthComponent {
   submit() {
     console.log('Payload: ', this.form.getRawValue());
     if (this.form.valid) {
-      this.userService.switchRole('Risk Champion');
-      this.router.navigate(['/dashboard']);
+      this.userService.login(this.form.getRawValue()).subscribe({
+        next: () => {
+          this.router.navigate(['/dashboard']);
+        },
+        error: () => {
+          this.modal.openFeedbackModal('Invalid username or password.', 'fa-light fa-circle-exclamation text-danger');
+        }
+      });
       return;
     }
     this.modal.openFeedbackModal('Provide username and password.', 'fa-light fa-circle-exclamation text-danger');

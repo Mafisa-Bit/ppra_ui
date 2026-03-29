@@ -280,7 +280,6 @@ export class StrategicPlanManageComponent {
       
     // Add item
     if(this.getId() === ''){
-      let newId = this.strategicPlanService.strategicPlanList.length + 1;
       let newData = this.form.getRawValue();
  
       // Format dates to YYYY-MM-DD
@@ -288,57 +287,45 @@ export class StrategicPlanManageComponent {
       newData.financialYearEnd = this.dateUtilsService.getStandardDateFormat(newData.financialYearEnd, false);
 
            
-      let startYear = newData.financialYearStart.substring(2, 4)
-      let endYear = newData.financialYearEnd.substring(2, 4);
-      let strategicPlanId = `SP-FY${startYear}/${endYear}`;
-
-      newData['id'] =  newId;
-      newData['strategicPlanId'] = strategicPlanId;
       newData['strategicOutcomeList'] = this.strategicOutcomeList;
       newData['locked'] = true;
-      newData['dateCreated'] = this.dateUtilsService.getCurrentDate();
 
-      console.log('Payload: ', newData);
-      this.strategicPlanService.strategicPlanList.push(newData);
-
-      let dialogRef =  this.modal.openFeedbackModal(`You have successfully created the strategic plan`, 'fa-light fa-circle-check text-primary');
-      dialogRef.afterClosed().subscribe((r: any) => {
-        this.router.navigate(['/planning/strategic-plans']);
+      this.strategicPlanService.saveStrategicPlan(newData).subscribe({
+        next: () => {
+          let dialogRef =  this.modal.openFeedbackModal(`You have successfully created the strategic plan`, 'fa-light fa-circle-check text-primary');
+          dialogRef.afterClosed().subscribe(() => {
+            this.router.navigate(['/planning/strategic-plans']);
+          });
+        }
       });
-
-
       return;
     }
 
 
 
     // Update existing item
-    this.strategicPlanService.strategicPlanList = this.strategicPlanService.strategicPlanList.map((o: any) => {
-      if(o.id.toString() == this.getId().toString()){
-        let updatedData = this.form.getRawValue();
-        // Format dates to YYYY-MM-DD
-        updatedData.financialYearStart = this.dateUtilsService.getStandardDateFormat(updatedData.financialYearStart, false);
-        updatedData.financialYearEnd = this.dateUtilsService.getStandardDateFormat(updatedData.financialYearEnd, false);
-
-            
-        let startYear = updatedData.financialYearStart.substring(2, 4)
-        let endYear = updatedData.financialYearEnd.substring(2, 4);
-        let strategicPlanId = `SP-FY${startYear}/${endYear}`;
-        updatedData['strategicPlanId'] = strategicPlanId;
-
-        updatedData['strategicOutcomeList'] = this.strategicOutcomeList;
-        updatedData['locked'] = true;
-        return { ...o, ...updatedData };
+    const updatedData = this.form.getRawValue();
+    updatedData.financialYearStart = this.dateUtilsService.getStandardDateFormat(updatedData.financialYearStart, false);
+    updatedData.financialYearEnd = this.dateUtilsService.getStandardDateFormat(updatedData.financialYearEnd, false);
+    updatedData['strategicOutcomeList'] = this.strategicOutcomeList;
+    updatedData['locked'] = true;
+    this.strategicPlanService.saveStrategicPlan(updatedData, Number(this.getId())).subscribe({
+      next: () => {
+        let dialogRef =  this.modal.openFeedbackModal(`You have successfully updated the strategic plan`, 'fa-light fa-circle-check text-primary');
+        dialogRef.afterClosed().subscribe(() => {
+          this.router.navigate(['/planning/strategic-plans']);
+        });
       }
-      return o;
-    });
-    let dialogRef =  this.modal.openFeedbackModal(`You have successfully updated the strategic plan`, 'fa-light fa-circle-check text-primary');
-    dialogRef.afterClosed().subscribe((r: any) => {
-      this.router.navigate(['/planning/strategic-plans']);
     });
   }
 
   ngOnInit() {
+    if (this.getId() !== '') {
+      this.strategicPlanService.fetchStrategicPlan(Number(this.getId())).subscribe({
+        next: () => this.initFormGroup()
+      });
+      return;
+    }
     this.initFormGroup();
   }
 }

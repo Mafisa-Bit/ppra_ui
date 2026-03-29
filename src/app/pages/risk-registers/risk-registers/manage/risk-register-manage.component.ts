@@ -132,6 +132,12 @@ export class RiskRegisterManageComponent {
   }
 
   ngOnInit() {
+    if (this.getId() !== '') {
+      this.riskRegistersService.fetchRiskRegister(Number(this.getId())).subscribe({
+        next: () => this.setRiskData()
+      });
+      return;
+    }
     this.setRiskData();
   }
 }

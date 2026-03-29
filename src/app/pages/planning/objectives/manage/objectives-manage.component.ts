@@ -177,43 +177,38 @@ export class ObjectivesManageComponent {
     if(this.getId() === ''){
   
       // Check if strategic plan for the selected financial year already exists
-      let existingPlan = this.objectivesService.objectiveList.find((o: any) => o.financialYear === this.form.value.financialYear);
-    
       let newData = this.form.getRawValue();
-      let newId = this.objectivesService.objectiveList.length + 1;
-      newData['id'] =  newId;
-      newData['objectiveId'] = 'SOP-00-' + newId;
       newData['locked'] = true;
-      newData['dateCreated'] = this.dateUtilsService.getCurrentDate();
-
-      console.log('Payload: ', newData);
-      this.objectivesService.objectiveList.push(newData);
-
-      let dialogRef =  this.modal.openFeedbackModal(`You have successfully created the objective`, 'fa-light fa-circle-check text-primary');
-      dialogRef.afterClosed().subscribe((r: any) => {
-        this.router.navigate(['/planning/objectives']);
+      this.objectivesService.saveObjective(newData).subscribe({
+        next: () => {
+          let dialogRef =  this.modal.openFeedbackModal(`You have successfully created the objective`, 'fa-light fa-circle-check text-primary');
+          dialogRef.afterClosed().subscribe(() => {
+            this.router.navigate(['/planning/objectives']);
+          });
+        }
       });
-
-
       return;
     }
 
-    // Update existing item
-    this.objectivesService.objectiveList = this.objectivesService.objectiveList.map((o: any) => {
-      if(o.id.toString() == this.getId().toString()){
-        let updatedData = this.form.getRawValue();
-        updatedData['locked'] = true;
-        return { ...o, ...updatedData };
+    let updatedData = this.form.getRawValue();
+    updatedData['locked'] = true;
+    this.objectivesService.saveObjective(updatedData, Number(this.getId())).subscribe({
+      next: () => {
+        let dialogRef =  this.modal.openFeedbackModal(`You have successfully updated the objective`, 'fa-light fa-circle-check text-primary');
+        dialogRef.afterClosed().subscribe(() => {
+          this.router.navigate(['/planning/objectives']);
+        });
       }
-      return o;
-    });
-    let dialogRef =  this.modal.openFeedbackModal(`You have successfully updated the objective`, 'fa-light fa-circle-check text-primary');
-    dialogRef.afterClosed().subscribe((r: any) => {
-      this.router.navigate(['/planning/objectives']);
     });
   }
 
   ngOnInit() {
+    if (this.getId() !== '') {
+      this.objectivesService.fetchObjective(Number(this.getId())).subscribe({
+        next: () => this.initFormGroup()
+      });
+      return;
+    }
     this.initFormGroup();
   }
 }

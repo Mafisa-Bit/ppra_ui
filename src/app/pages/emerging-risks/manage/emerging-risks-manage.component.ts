@@ -103,33 +103,29 @@ export class EmergingRisksManageComponent {
       
     // Add item
     if(this.getId() === ''){
-      let dialogRef =  this.modal.openFeedbackModal(`You have successfully created the emerging risk`, 'fa-light fa-circle-check text-primary');
-      dialogRef.afterClosed().subscribe((r: any) => {
-        this.router.navigate(['/risk-and-assurance/emerging-risks']);
-      });
-
-
       let newData = this.form.getRawValue();
-      newData['id'] =  this.emergingRisksService.emergingRiskList.length + 1;
       newData['status'] = 'Under Review';
       newData['locked'] = true;
-      newData['dateCreated'] = this.dateUtilsService.getCurrentDate();
-      this.emergingRisksService.emergingRiskList.push(newData);
+      this.emergingRisksService.saveEmergingRisk(newData).subscribe({
+        next: () => {
+          let dialogRef =  this.modal.openFeedbackModal(`You have successfully created the emerging risk`, 'fa-light fa-circle-check text-primary');
+          dialogRef.afterClosed().subscribe(() => {
+            this.router.navigate(['/risk-and-assurance/emerging-risks']);
+          });
+        }
+      });
       return;
     }
 
-    // Update existing item
-    this.emergingRisksService.emergingRiskList = this.emergingRisksService.emergingRiskList.map((o: any) => {
-      if(o.id.toString() == this.getId().toString()){
-        let updatedData = this.form.getRawValue();
-        updatedData['locked'] = true;
-        return { ...o, ...updatedData };
+    let updatedData = this.form.getRawValue();
+    updatedData['locked'] = true;
+    this.emergingRisksService.saveEmergingRisk(updatedData, Number(this.getId())).subscribe({
+      next: () => {
+        let dialogRef =  this.modal.openFeedbackModal(`You have successfully updated the emerging risk`, 'fa-light fa-circle-check text-primary');
+        dialogRef.afterClosed().subscribe(() => {
+          this.router.navigate(['/risk-and-assurance/emerging-risks']);
+        });
       }
-      return o;
-    });
-    let dialogRef =  this.modal.openFeedbackModal(`You have successfully updated the emerging risk`, 'fa-light fa-circle-check text-primary');
-    dialogRef.afterClosed().subscribe((r: any) => {
-      this.router.navigate(['/risk-and-assurance/emerging-risks']);
     });
   }
 
@@ -139,6 +135,12 @@ export class EmergingRisksManageComponent {
 
 
   ngOnInit() {
+    if (this.getId() !== '') {
+      this.emergingRisksService.fetchEmergingRisk(Number(this.getId())).subscribe({
+        next: () => this.initFormGroup()
+      });
+      return;
+    }
     this.initFormGroup()
   }
 }

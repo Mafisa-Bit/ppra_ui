@@ -1,9 +1,15 @@
 import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { API_BASE_URL } from '../../api/api.config';
 
 @Injectable({
   providedIn: 'root'
 })
 export class RiskRegisterTypesService {
+  private readonly url = `${API_BASE_URL}/reference/risk-register-types`;
+  constructor(private http: HttpClient) {
+    this.load();
+  }
 
   
   riskRegisterTypeList: any = [
@@ -21,6 +27,17 @@ export class RiskRegisterTypesService {
     },
   ]
 
+  load() {
+    this.http.get<any>(this.url).subscribe({
+      next: (response) => {
+        this.riskRegisterTypeList = response.items.map((item: any) => ({
+          id: item.id,
+          description: item.name
+        }));
+      }
+    });
+  }
+
 
   getRiskRegisterTypeDataById(id: number) {
     let riskRegisterTypeData = this.riskRegisterTypeList.find((r: any) => r.id === id);
@@ -35,5 +52,4 @@ export class RiskRegisterTypesService {
   }
 
 }
-
 
